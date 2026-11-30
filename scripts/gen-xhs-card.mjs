@@ -208,6 +208,9 @@ function sanitize(s) {
     .replace(/代金券/g, '券')
     // 2026-11-26 复读残留补清洗：新入库 Miora 标题的「注册送」领取动词中性化
     .replace(/注册送/g, '含')
+    // 2026-11-29 复读残留补清洗：名单日期（M-D）与「申请后」动作表述中性化
+    .replace(/\d{1,2}-\d{1,2}\s*官方名单/g, '官方名单')
+    .replace(/申请后/g, '开通后')
   return t.replace(/\s{2,}/g, ' ').replace(/^[\s·、/／-]+/, '').replace(/（\s*）|\(\s*\)/g, '').trim()
 }
 
