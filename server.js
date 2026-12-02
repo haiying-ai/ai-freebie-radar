@@ -57,6 +57,24 @@ function absUrl(pathname = '/', withShare = true) {
 }
 const OG_IMAGE = () => absUrl('/og-cover.png')
 
+/* ---------------- 本地快照兜底 ----------------
+ * 原则：页面展示类路由不依赖数据库可用性。数据库被隔离/不可用时，
+ * 自动降级读取 data/ 下的本地快照（每日定时任务落盘），站点照常可访问。
+ */
+function localSnapshot(file) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', file), 'utf8'))
+  } catch { return null }
+}
+function localActivities() {
+  const snap = localSnapshot('activities.json')
+  return Array.isArray(snap?.data) ? snap.data : []
+}
+function localDigests() {
+  const snap = localSnapshot('digests.json')
+  return Array.isArray(snap?.data) ? snap.data : []
+}
+
 /* ---------------- 通知说明 ----------------
  * 收录申请的通知与回复审批，由站外的「邮件助理」定时任务负责：
  *   Agent Mail 发信 → 站长回复「同意/拒绝」→ 调用 svc_review_by_prefix 生效。
@@ -530,10 +548,18 @@ ${itemXml}
 
     if (p === '/sitemap.xml') {
       const xml = await cached('sitemap', 600_000, async () => {
-        const [{ data: acts }, { data: digs }] = await Promise.all([
-          cloud.database.from('activities').select('id,last_updated').limit(500),
-          cloud.database.from('daily_digest').select('digest_date,updated_at').limit(180),
-        ])
+        let acts = [], digs = []
+        try {
+          const [{ data: a1 }, { data: d1 }] = await Promise.all([
+            cloud.database.from('activities').select('id,last_updated').limit(500),
+            cloud.database.from('daily_digest').select('digest_date,updated_at').limit(180),
+          ])
+          acts = a1 || []
+          digs = d1 || []
+        } catch {
+          acts = localActivities().map(a => ({ id: a.id, last_updated: a.last_updated }))
+          digs = localDigests().map(d => ({ digest_date: d.digest_date, updated_at: d.updated_at }))
+        }
         const urls = [
           { loc: absUrl('/'), lastmod: new Date().toISOString(), priority: '1.0', freq: 'daily' },
           { loc: absUrl('/daily'), lastmod: new Date().toISOString(), priority: '0.8', freq: 'daily' },
@@ -555,16 +581,26 @@ ${urls.map(u => `  <url><loc>${escapeHtml(u.loc)}</loc><lastmod>${new Date(u.las
       return res.end(txt)
     }
 
-    // 活动详情页（每活动一个 SEO 落地页，5 分钟内存缓存）
+    // 活动详情页（每活动一个 SEO 落地页，5 分钟内存缓存；数据库不可用时回退本地快照）
     const actMatch = p.match(/^\/a\/(\d+)\/?$/)
     if (actMatch && req.method === 'GET') {
       const id = Number(actMatch[1])
       const html = await cached(`page_a_${id}`, 300_000, async () => {
-        const { data: rows } = await cloud.database.from('activities').select('*').eq('id', id).limit(1)
-        const a = rows?.[0]
+        let a = null, relRows = []
+        try {
+          const { data: rows } = await cloud.database.from('activities').select('*').eq('id', id).limit(1)
+          a = rows?.[0]
+          if (a) {
+            const { data: r2 } = await cloud.database.from('activities')
+              .select('id,platform,title,credit_value,category,status').eq('status', 'active').limit(200)
+            relRows = r2 || []
+          }
+        } catch {
+          const all = localActivities()
+          a = all.find(x => Number(x.id) === id)
+          relRows = all.filter(x => x.status === 'active')
+        }
         if (!a) return null
-        const { data: relRows } = await cloud.database.from('activities')
-          .select('id,platform,title,credit_value,category,status').eq('status', 'active').limit(200)
         const related = (relRows || [])
           .filter(r => r.id !== a.id && (!a.category || r.category === a.category))
           .slice(0, 5)
@@ -583,12 +619,18 @@ ${urls.map(u => `  <url><loc>${escapeHtml(u.loc)}</loc><lastmod>${new Date(u.las
       return res.end(html)
     }
 
-    // 日报列表（5 分钟内存缓存）
+    // 日报列表（5 分钟内存缓存；数据库不可用时回退本地快照）
     if (p === '/daily' || p === '/daily/') {
       const html = await cached('page_daily', 300_000, async () => {
-        const { data } = await cloud.database.from('daily_digest')
-          .select('digest_date,title,body').order('digest_date', { ascending: false }).limit(60)
-        return dailyIndexPage(data || [], {
+        let data = []
+        try {
+          const { data: d } = await cloud.database.from('daily_digest')
+            .select('digest_date,title,body').order('digest_date', { ascending: false }).limit(60)
+          data = d || []
+        } catch {
+          data = localDigests().map(d => ({ digest_date: d.digest_date, title: d.title, body: d.body }))
+        }
+        return dailyIndexPage(data, {
           canonical: absUrl('/daily'), ogImage: OG_IMAGE(), homeUrl: absUrl('/'),
         })
       })
@@ -599,33 +641,49 @@ ${urls.map(u => `  <url><loc>${escapeHtml(u.loc)}</loc><lastmod>${new Date(u.las
     // 单篇日报
     const dayMatch = p.match(/^\/daily\/(\d{4}-\d{2}-\d{2})\/?$/)
     if (dayMatch) {
-      const { data } = await cloud.database.from('daily_digest')
-        .select('*').eq('digest_date', dayMatch[1]).limit(1)
-      if (!data?.[0]) {
+      let post = null
+      try {
+        const { data } = await cloud.database.from('daily_digest')
+          .select('*').eq('digest_date', dayMatch[1]).limit(1)
+        post = data?.[0] || null
+      } catch {
+        post = localDigests().find(d => String(d.digest_date).slice(0, 10) === dayMatch[1]) || null
+      }
+      if (!post) {
         res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' })
         return res.end(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>日报不存在</title></head><body style="background:#0b0f1a;color:#e6eaf2;font-family:sans-serif;text-align:center;padding:80px"><h2>该日报不存在</h2><p><a href="${escapeHtml(absUrl('/daily'))}" style="color:#22d3ee">查看全部日报</a></p></body></html>`)
       }
-      const html = dailyPostPage(data[0], {
+      const html = dailyPostPage(post, {
         canonical: absUrl(`/daily/${dayMatch[1]}`), ogImage: OG_IMAGE(), homeUrl: absUrl('/'),
       })
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' })
       return res.end(html)
     }
 
-    // 最新日报（前端/后台读取，供复制成推文）
+    // 最新日报（前端/后台读取，供复制成推文；数据库不可用时回退本地快照）
     if (p === '/api/digest') {
-      const { data, error } = await cloud.database.from('daily_digest')
-        .select('*').order('digest_date', { ascending: false }).limit(20)
-      if (error) return sendJson(res, 500, { error: error.message })
-      return sendJson(res, 200, { data: data || [] })
+      let data = []
+      try {
+        const { data: d, error } = await cloud.database.from('daily_digest')
+          .select('*').order('digest_date', { ascending: false }).limit(20)
+        if (error) throw new Error(error.message)
+        data = d || []
+      } catch {
+        data = localDigests().slice(0, 20)
+      }
+      return sendJson(res, 200, { data })
     }
 
-    // 活动列表（服务端代理，浏览器无需直连）
+    // 活动列表（服务端代理，浏览器无需直连；数据库不可用时回退本地快照）
     if (p === '/api/activities' && req.method === 'GET') {
       const rows = await cached('activities_all', 60_000, async () => {
-        const { data, error } = await cloud.database.from('activities').select('*').order('last_updated', { ascending: false }).limit(300)
-        if (error) throw new Error(error.message)
-        return data || []
+        try {
+          const { data, error } = await cloud.database.from('activities').select('*').order('last_updated', { ascending: false }).limit(300)
+          if (error) throw new Error(error.message)
+          return data || []
+        } catch {
+          return localActivities()
+        }
       })
       return sendJson(res, 200, { data: rows, syncedAt: lastSyncAt ? new Date(lastSyncAt).toISOString() : null })
     }
