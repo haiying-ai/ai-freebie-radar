@@ -373,16 +373,19 @@ ctx.fillStyle = '#8b98b8'
 ctx.font = F(30)
 ctx.fillText('每天人工核对 · 规则以官方页面为准', 82, 352)
 
-// 数据条（2026-11-19 起不再展示跨平台统计：68/63/77 这类「覆盖平台 N 个」会被读成聚合其他平台）
-// 改为一行中性说明，无数字、无平台数
+// 数据条（按用户 2026-12-01 要求恢复旧版三栏统计；此前 11-19 曾因聚合观感移除）
 ctx.fillStyle = 'rgba(255,94,140,.13)'
 roundRect(ctx, 82, 396, 916, 112, 18); ctx.fill()
-ctx.fillStyle = '#ffffff'
-ctx.font = F(34, '800')
-ctx.fillText('每天早上更新 · 信息持续人工核对', 118, 448)
-ctx.fillStyle = '#8b98b8'
-ctx.font = F(24)
-ctx.fillText('规则以官方页面为准', 118, 486)
+const stats = [['进行中活动', actives.length], ['覆盖平台', platCnt], ['收录总数', activities.length]]
+stats.forEach(([label, val], i) => {
+  const x = 82 + 36 + i * 300
+  ctx.fillStyle = '#ffffff'
+  ctx.font = F(44, '800')
+  ctx.fillText(String(val), x, 458)
+  ctx.fillStyle = '#8b98b8'
+  ctx.font = F(23)
+  ctx.fillText(label, x, 490)
+})
 
 // 「今天值得领」6 条
 ctx.fillStyle = '#ff5e8c'
