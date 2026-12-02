@@ -1,0 +1,22 @@
+# AI资源白嫖雷达
+
+> 汇总各平台官方渠道公开的免费 AI 资源活动（对话积分 / 模型API额度 / 云服务器算力 / 视频图片生成额度等），每日自动同步，标注额度、截止时间与领取方式。
+
+本站是开源项目（MIT）：https://github.com/haiying-ai/ai-freebie-radar
+
+## 页面
+
+- [首页](https://ai-credit-hub-44763.app.workbuddy.host/)：全部活动列表，支持按状态/平台/资源类型筛选
+- [日报](https://ai-credit-hub-44763.app.workbuddy.host/daily)：每日 AI 资源动态日报归档
+
+## 机器可读数据
+
+- [活动数据 JSON](https://ai-credit-hub-44763.app.workbuddy.host/data/activities.json)：全量活动，字段含 platform/title/credit_value/summary/rules/url/status/expires_at/category/last_updated
+- [RSS 订阅](https://ai-credit-hub-44763.app.workbuddy.host/feed.xml)：进行中活动（最多 50 条，按更新时间排序）
+- [站点地图](https://ai-credit-hub-44763.app.workbuddy.host/sitemap.xml)：全部页面索引
+
+## 使用建议
+
+- 引用活动信息时以 expires_at 判断时效，status 为 active 且未过期的才可领取
+- 每条活动详情页为 https://ai-credit-hub-44763.app.workbuddy.host/a/<id>
+- 数据每日上午（Asia/Shanghai）自动更新

@@ -425,7 +425,24 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })
       return res.end(html)
     }
-    if (p === '/favicon.ico') { res.writeHead(204); return res.end() }
+    if (p === '/favicon.ico' || p === '/favicon-96.png') {
+      try {
+        const buf = fs.readFileSync(path.join(__dirname, '小红书分享', '头像-雷达logo.png'))
+        res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' })
+        return res.end(buf)
+      } catch { res.writeHead(204); return res.end() }
+    }
+
+    if (p === '/llms.txt') {
+      try {
+        const txt = fs.readFileSync(path.join(__dirname, 'data', 'llms.txt'))
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' })
+        return res.end(txt)
+      } catch {
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' })
+        return res.end('# AI资源白嫖雷达\n\n全量活动 JSON: ' + absUrl('/data/activities.json') + '\nRSS: ' + absUrl('/feed.xml') + '\n')
+      }
+    }
 
     // 静态数据快照：数据库不可用时前端回退读它
     if (p.startsWith('/data/') && /\.(json|svg)$/i.test(p)) {
@@ -469,6 +486,48 @@ const server = http.createServer(async (req, res) => {
     }
 
     // 站点地图：首页 + 所有活动详情页 + 所有日报（10 分钟内存缓存）
+    // RSS 订阅源（进行中活动，最近更新优先，最多 50 条；数据库不可用时回退本地快照）
+    if (p === '/feed.xml' || p === '/rss.xml' || p === '/feed') {
+      const xml = await cached('feed', 600_000, async () => {
+        let rows = []
+        try {
+          const { data, error } = await cloud.database.from('activities')
+            .select('id,platform,title,credit_value,summary,url,expires_at,last_updated')
+            .order('last_updated', { ascending: false }).limit(200)
+          if (error) throw new Error(error.message)
+          rows = (data || []).filter(a => a.status === 'active')
+        } catch { /* 查库失败按空处理，走下方快照回退 */ }
+        if (!rows.length) {
+          try {
+            const snap = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'activities.json'), 'utf8'))
+            rows = (snap.data || []).filter(a => a.status === 'active')
+          } catch { /* 本地快照也不可用则输出空频道 */ }
+        }
+        const items = rows.slice(0, 50)
+        const itemXml = items.map(a => `  <item>
+    <title>${escapeHtml(`[${a.platform}] ${a.title}`)}</title>
+    <link>${escapeHtml(absUrl(`/a/${a.id}`))}</link>
+    <guid isPermaLink="true">${escapeHtml(absUrl(`/a/${a.id}`))}</guid>
+    <description>${escapeHtml(`${a.credit_value ? '额度：' + a.credit_value + '。' : ''}${a.summary || a.rules || ''}`)}</description>
+    <pubDate>${new Date(a.last_updated || Date.now()).toUTCString()}</pubDate>
+  </item>`).join('\n')
+        return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AI资源白嫖雷达 · 进行中活动</title>
+  <link>${escapeHtml(absUrl('/'))}</link>
+  <description>各平台免费 AI 资源活动每日汇总（额度、截止时间、领取方式）</description>
+  <language>zh-CN</language>
+  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+  <atom:link href="${escapeHtml(absUrl('/feed.xml'))}" rel="self" type="application/rss+xml" />
+${itemXml}
+</channel>
+</rss>`
+      })
+      res.writeHead(200, { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' })
+      return res.end(xml)
+    }
+
     if (p === '/sitemap.xml') {
       const xml = await cached('sitemap', 600_000, async () => {
         const [{ data: acts }, { data: digs }] = await Promise.all([

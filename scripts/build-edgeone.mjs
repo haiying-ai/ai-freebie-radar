@@ -134,9 +134,56 @@ ${urls.map(u => `  <url><loc>${escapeHtml(u.loc)}</loc><lastmod>${new Date(u.las
 </urlset>`)
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 
+  /* ---------- RSS / llms.txt ---------- */
+  const feedItems = active.slice(0, 50).map(a => `  <item>
+    <title>${escapeHtml(`[${a.platform}] ${a.title}`)}</title>
+    <link>${escapeHtml(`${SITE_URL}/a/${a.id}`)}</link>
+    <guid isPermaLink="true">${escapeHtml(`${SITE_URL}/a/${a.id}`)}</guid>
+    <description>${escapeHtml(`${a.credit_value ? '额度：' + a.credit_value + '。' : ''}${a.summary || a.rules || ''}`)}</description>
+    <pubDate>${new Date(a.last_updated || nowIso).toUTCString()}</pubDate>
+  </item>`).join('\n')
+  write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AI资源白嫖雷达 · 进行中活动</title>
+  <link>${escapeHtml(SITE_URL + '/')}</link>
+  <description>各平台免费 AI 资源活动每日汇总（额度、截止时间、领取方式）</description>
+  <language>zh-CN</language>
+  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+  <atom:link href="${escapeHtml(`${SITE_URL}/feed.xml`)}" rel="self" type="application/rss+xml" />
+${feedItems}
+</channel>
+</rss>`)
+  write('llms.txt', `# AI资源白嫖雷达
+
+> 汇总各平台官方渠道公开的免费 AI 资源活动（对话积分 / 模型API额度 / 云服务器算力 / 视频图片生成额度等），每日自动同步，标注额度、截止时间与领取方式。
+
+本站是开源项目（MIT）：https://github.com/haiying-ai/ai-freebie-radar
+
+## 页面
+
+- [首页](${SITE_URL}/)：全部活动列表，支持按状态/平台/资源类型筛选
+- [日报](${SITE_URL}/daily)：每日 AI 资源动态日报归档
+
+## 机器可读数据
+
+- [活动数据 JSON](${SITE_URL}/data/activities.json)：全量活动，字段含 platform/title/credit_value/summary/rules/url/status/expires_at/category/last_updated
+- [RSS 订阅](${SITE_URL}/feed.xml)：进行中活动（最多 50 条，按更新时间排序）
+- [站点地图](${SITE_URL}/sitemap.xml)：全部页面索引
+
+## 使用建议
+
+- 引用活动信息时以 expires_at 判断时效，status 为 active 且未过期的才可领取
+- 每条活动详情页为 ${SITE_URL}/a/<id>
+- 数据每日上午（Asia/Shanghai）自动更新
+`)
+  log('feed.xml + llms.txt 生成')
+
   /* ---------- 静态资源 ---------- */
   const cover = path.join(ROOT, 'article-images', 'cover-2.35x1.png')
   if (fs.existsSync(cover)) write('og-cover.png', fs.readFileSync(cover))
+  const logo = path.join(ROOT, '小红书分享', '头像-雷达logo.png')
+  if (fs.existsSync(logo)) write('favicon-96.png', fs.readFileSync(logo))
 
   const qr = await QRCode.toString(`${SITE_URL}/`, {
     type: 'svg', margin: 1, width: 480, errorCorrectionLevel: 'M',

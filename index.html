@@ -7,6 +7,8 @@
 <meta name="description" content="聚合 25+ 平台的免费 AI 资源：算力、服务器、模型 API 额度、对话积分、视频生图等，每日定时更新、到期自动下架，标注活动规则与更新时间，合法合规白嫖 AI 资源。">
 <meta name="keywords" content="AI资源白嫖,免费算力,免费服务器,免费GPU,模型API额度,积分签到,AI积分攻略,免费AI额度">
 <link rel="canonical" href="https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN">
+<link rel="icon" type="image/png" href="favicon-96.png">
+<link rel="alternate" type="application/rss+xml" title="AI资源白嫖雷达 · 进行中活动" href="/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI资源白嫖雷达">
 <meta property="og:title" content="专业白嫖 AI 资源，收藏这一个网站就够了">
@@ -113,6 +115,9 @@
     background: var(--card); border: 1px solid var(--border); color: var(--text-dim);
   }
   .tab.active { background: rgba(99,102,241,.18); border-color: var(--accent); color: #c7d2fe; }
+  .new-toggle { margin-left: 8px; user-select: none; }
+  .new-toggle.active { background: rgba(34,211,238,.15); border-color: var(--accent2); color: #a5f3fc; }
+  #newCount { opacity: .8; }
 
   /* Cards */
   #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; padding-bottom: 40px; }
@@ -135,6 +140,8 @@
   .card h3 { font-size: 17px; line-height: 1.4; }
   .credit { font-size: 14px; font-weight: 700; color: var(--accent2); }
   .card .summary { font-size: 13.5px; color: var(--text-dim); }
+  .card .why { font-size: 12.5px; color: #fbbf24; opacity: .85; }
+  .badge-new { background: rgba(34,197,94,.16); color: #4ade80; border-color: rgba(34,197,94,.4); }
   .rules-toggle {
     background: none; border: none; color: var(--accent2); font-size: 13px; cursor: pointer;
     padding: 0; text-align: left; width: fit-content;
@@ -322,6 +329,7 @@
         <div class="tab" data-status="active">进行中</div>
         <div class="tab" data-status="inactive">已失效</div>
       </div>
+      <button class="tab new-toggle" id="newToggle" type="button" title="只显示你上次来访后有更新的活动">只看新增 <span id="newCount"></span></button>
       <input class="search" id="searchInput" type="search" placeholder="搜索活动 / 平台关键词…">
       <select class="search" id="platformSelect"><option value="">全部平台</option></select>
       <select class="search" id="categorySelect"><option value="">全部资源类型</option></select>
@@ -353,6 +361,7 @@
     <p><b>免责声明：</b>本站仅为信息聚合工具，不售卖任何账号、积分或代充服务，不参与任何交易。所有积分领取均发生在各官方平台，请遵守官方活动规则；活动内容、奖励数量与有效期以官方最新页面为准。</p>
     <p>AI资源白嫖雷达 · 让每一分免费 AI 资源都不被浪费</p>
     <p>开源地址：<a href="https://github.com/haiying-ai/ai-freebie-radar" target="_blank" rel="noopener">github.com/haiying-ai/ai-freebie-radar</a> · MIT License · 部署方式见 <a href="#deploy">「一句话部署」</a></p>
+    <p>订阅更新：<a href="/feed.xml">RSS</a> · AI 工具接入：<a href="/llms.txt">llms.txt</a></p>
   </div>
 </footer>
 
@@ -392,6 +401,11 @@
   let curStatus = 'all'
   let curKeyword = ''
   let curPlatform = ''
+
+  // 「只看新增」：记录上次来访时间，回访只看有更新的活动
+  const LS_SEEN = 'radar_last_seen'
+  const lastSeenAtLoad = Number(localStorage.getItem(LS_SEEN) || 0)
+  let onlyNew = false
   let curCategory = ''
   let curPtype = ''
   const SC = new URLSearchParams(location.search).get('sharecode') || ''
@@ -480,6 +494,37 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
   }
 
+  function isNew(a) {
+    const t = new Date(a.last_updated).getTime()
+    return lastSeenAtLoad > 0 && t > lastSeenAtLoad
+  }
+
+  // 「为什么值得领」：基于活动字段自动评估，仅供参考
+  function reasonFor(a) {
+    if (liveStatus(a) !== 'active') return ''
+    const parts = []
+    const exp = a.expires_at ? new Date(a.expires_at) : null
+    if (exp && !isNaN(exp)) {
+      const days = Math.ceil((exp.getTime() - Date.now()) / 86400000)
+      if (days <= 0) return ''
+      if (days <= 3) parts.push(days === 1 ? '明天截止' : days + ' 天后截止')
+      else if (days <= 7) parts.push('一周内截止')
+    } else {
+      parts.push('长期可领')
+    }
+    const num = (String(a.credit_value || '').replace(/,/g, '').match(/\d+(\.\d+)?/) || [])[0]
+    if (num) {
+      const n = Number(num)
+      if (n >= 1000000) parts.push('大额度')
+      else if (n >= 10000) parts.push('额度可观')
+    }
+    const rules = String(a.rules || '')
+    if (/无需|免注册|免绑卡|不限制|无需绑定/.test(rules)) parts.push('低门槛')
+    else if (/签到/.test(rules)) parts.push('签到可得')
+    else if (/新人|首次|新用户|注册/.test(rules)) parts.push('新用户可领')
+    return parts.slice(0, 3).join(' · ')
+  }
+
   function render() {
     const grid = document.getElementById('grid')
     const kw = curKeyword.trim().toLowerCase()
@@ -487,6 +532,7 @@
       const st = liveStatus(a)
       if (curStatus === 'active' && st !== 'active') return false
       if (curStatus === 'inactive' && st === 'active') return false
+      if (onlyNew && !isNew(a)) return false
       if (curPlatform && a.platform !== curPlatform) return false
       if (curCategory && (a.category || '') !== curCategory) return false
       if (curPtype && (a.platform_type || '') !== curPtype) return false
@@ -503,15 +549,18 @@
     grid.innerHTML = list.map(a => {
       const st = liveStatus(a)
       const inactive = st !== 'active'
+      const reason = reasonFor(a)
       const rulesId = 'rules-' + a.id
       return `<div class="card${inactive ? ' inactive' : ''}">
         <div class="card-top">
           <span class="platform">${esc(a.platform)}</span>
           ${a.category ? `<span class="badge">${esc(a.category)}</span>` : ''}
+          ${isNew(a) ? '<span class="badge badge-new">新</span>' : ''}
           <span class="status ${STATUS_CLS[st]}">${STATUS_TXT[st]}</span>
         </div>
         <h3><a href="/a/${a.id}${location.search}" class="card-link">${esc(a.title)}</a></h3>
         <div class="credit">🎁 ${esc(a.credit_value || '见规则')}</div>
+        ${reason ? `<div class="why">💡 ${esc(reason)}</div>` : ''}
         <p class="summary">${esc(a.summary || '')}</p>
         <button class="rules-toggle" onclick="toggleRules('${rulesId}', this)">📋 查看活动规则 ▾</button>
         <div class="rules" id="${rulesId}">${esc(a.rules || '暂无详细规则，请以官方页面为准。')}</div>
@@ -588,6 +637,15 @@
       (fallback ? '数据快照 ' : '最近同步 ') + timeAgo(j.syncedAt).replace('更新', '')
     renderStats()
     render()
+    updateNewCount()
+    // 本次访问已记录，下次来访起算「新增」（页面停留期间不刷新基准）
+    localStorage.setItem(LS_SEEN, String(Date.now()))
+  }
+
+  function updateNewCount() {
+    const n = activities.filter(isNew).length
+    const el = document.getElementById('newCount')
+    el.textContent = n ? `(${n})` : ''
   }
 
   // 筛选交互
@@ -597,6 +655,11 @@
     document.querySelectorAll('#statusTabs .tab').forEach(t => t.classList.remove('active'))
     tab.classList.add('active')
     curStatus = tab.dataset.status
+    render()
+  })
+  document.getElementById('newToggle').addEventListener('click', () => {
+    onlyNew = !onlyNew
+    document.getElementById('newToggle').classList.toggle('active', onlyNew)
     render()
   })
   document.getElementById('searchInput').addEventListener('input', e => { curKeyword = e.target.value; render() })
