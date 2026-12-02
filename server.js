@@ -681,18 +681,25 @@ ${urls.map(u => `  <url><loc>${escapeHtml(u.loc)}</loc><lastmod>${new Date(u.las
       return sendJson(res, 200, { data })
     }
 
-    // 活动列表（服务端代理，浏览器无需直连；数据库不可用时回退本地快照）
+    // 活动列表（服务端代理，浏览器无需直连）
+    // 权威源 = 每日定时任务落盘的本地快照；云数据库降级为备份。
+    // 2026-12-02 修复双源分叉：11-16 数据库被隔离后写入端改道快照，而本接口仍优先读云库旧数据，
+    // 导致网站显示 79/62/63、快照与小红书图却是 93/72/72。反转优先级后三处统一到快照。
     if (p === '/api/activities' && req.method === 'GET') {
+      const snap = localSnapshot('activities.json')
       const rows = await cached('activities_all', 60_000, async () => {
+        if (Array.isArray(snap?.data) && snap.data.length) return snap.data
+        // 快照缺失/为空才降级读云数据库
         try {
           const { data, error } = await cloud.database.from('activities').select('*').order('last_updated', { ascending: false }).limit(300)
           if (error) throw new Error(error.message)
           return data || []
         } catch {
-          return localActivities()
+          return []
         }
       })
-      return sendJson(res, 200, { data: rows, syncedAt: lastSyncAt ? new Date(lastSyncAt).toISOString() : null })
+      const syncedAt = snap?.syncedAt || (lastSyncAt ? new Date(lastSyncAt).toISOString() : null)
+      return sendJson(res, 200, { data: rows, syncedAt, source: Array.isArray(snap?.data) ? 'snapshot' : 'database' })
     }
 
     // 访问统计：新会话 +1（前端用 sessionStorage 判定，刷新不重复、关闭重开计新会话）

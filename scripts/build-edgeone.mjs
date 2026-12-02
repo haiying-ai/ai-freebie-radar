@@ -54,16 +54,21 @@ function dayOf(v) { return String(v || '').slice(0, 10) }
 async function main() {
   log('站点地址:', SITE_URL)
   log('拉取线上数据…')
-  // 数据库被隔离时回退到本地对齐快照 data/*.json（由 scripts/align-data.mjs 生成）
+  // 权威源 = 本地快照 data/*.json（每日定时任务落盘）；线上接口仅作备份。
+  // 2026-12-02 修复双源分叉：之前线上接口优先，数据库被隔离后只回填到旧数据（79 条），
+  // 静态站因此与小红书快照（93 条）不一致。改为快照优先，云库降级。
   async function getData(apiPath, localFile) {
-    try {
-      return await getJson(`${BACKEND}${apiPath}?sharecode=${SHARE}`)
-    } catch (e) {
-      const p = path.join(ROOT, localFile)
-      if (!fs.existsSync(p)) throw e
-      log(`线上接口失败（${e.message}），回退本地 ${localFile}`)
-      return JSON.parse(fs.readFileSync(p, 'utf8'))
+    const p = path.join(ROOT, localFile)
+    if (fs.existsSync(p)) {
+      try {
+        const local = JSON.parse(fs.readFileSync(p, 'utf8'))
+        if (Array.isArray(local?.data) && local.data.length) {
+          log(`使用本地权威快照 ${localFile}（${local.data.length} 条）`)
+          return local
+        }
+      } catch (e) { log(`本地快照 ${localFile} 解析失败，降级线上：${e.message}`) }
     }
+    return await getJson(`${BACKEND}${apiPath}?sharecode=${SHARE}`)
   }
   const actsRes = await getData('/api/activities', 'data/activities.json')
   const digRes = await getData('/api/digest', 'data/digests.json')
@@ -95,7 +100,7 @@ async function main() {
   /* ---------- 数据快照 ---------- */
   write('data/activities.json', JSON.stringify({
     data: activities,
-    syncedAt: new Date().toISOString(),
+    syncedAt: actsRes?.syncedAt || new Date().toISOString(),
   }, null, 0))
   write('data/digests.json', JSON.stringify({ data: digests }, null, 0))
 
