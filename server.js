@@ -443,6 +443,12 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })
       return res.end(html)
     }
+    // 每周盘点（独立静态页，数据走 /data/activities.json 快照，不依赖数据库）
+    if (p === '/weekly' || p === '/weekly.html') {
+      const html = fs.readFileSync(path.join(__dirname, 'weekly.html'))
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })
+      return res.end(html)
+    }
     if (p === '/favicon.ico' || p === '/favicon-96.png') {
       try {
         const buf = fs.readFileSync(path.join(__dirname, '小红书分享', '头像-雷达logo.png'))
@@ -563,6 +569,7 @@ ${itemXml}
         const urls = [
           { loc: absUrl('/'), lastmod: new Date().toISOString(), priority: '1.0', freq: 'daily' },
           { loc: absUrl('/daily'), lastmod: new Date().toISOString(), priority: '0.8', freq: 'daily' },
+          { loc: absUrl('/weekly'), lastmod: new Date().toISOString(), priority: '0.7', freq: 'weekly' },
           ...(acts || []).map(a => ({ loc: absUrl(`/a/${a.id}`), lastmod: a.last_updated || new Date().toISOString(), priority: '0.7', freq: 'weekly' })),
           ...(digs || []).map(d => ({ loc: absUrl(`/daily/${String(d.digest_date).slice(0, 10)}`), lastmod: d.updated_at || new Date().toISOString(), priority: '0.6', freq: 'monthly' })),
         ]

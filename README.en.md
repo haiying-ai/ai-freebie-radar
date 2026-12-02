@@ -32,8 +32,14 @@ A scheduled job verifies every listed offer once a day at 09:30 — it re-checks
 | Module | Description |
 |---|---|
 | Five-way filter | Status, keyword, platform, resource type (compute / API / tools / video), platform category |
+| Value sorting | Offers ranked by a composite score of quota / threshold / deadline / category / freshness, with a 🔥 badge; one click to switch back to "recently updated" |
+| New-only | Remembers your last visit and filters offers updated since, with a "new" badge |
+| Worth-claiming hints | Each card auto-generates a "💡 why it's worth claiming" line: deadline urgency, quota tier, claim threshold |
+| Weekly recap | Standalone `/weekly` page: this week's updates, closing soon, top-10 value picks, platform distribution — recomputed each Monday |
+| Light / dark theme | One-click theme switch with local preference; exported posters stay dark |
 | Daily sync | Built-in scheduler verifies links and status, delists expired offers |
-| SEO ready | Per-offer landing pages at `/a/<id>`, daily digest pages, `sitemap.xml`, JSON-LD, OG cards |
+| SEO ready | Per-offer landing pages at `/a/<id>`, daily digest pages, `/weekly`, `sitemap.xml`, JSON-LD, OG cards |
+| RSS / llms.txt | `/feed.xml` subscribes active offers; `/llms.txt` exposes site data to AI tools |
 | Submission review | Anyone can submit an offer; approval happens through a tokenized link, no admin login needed |
 | Admin console | `/admin?key=<secret>` — pending queue, manual sync, stats |
 | Share poster | Client-side Canvas poster at 1080×1440 with QR code |

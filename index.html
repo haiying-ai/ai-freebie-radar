@@ -35,7 +35,54 @@
     --green: #34d399;
     --orange: #fbbf24;
     --red: #f87171;
+    --header-bg: rgba(11,15,26,.85);
+    --hero-g1: #a5b4fc;
+    --hero-g2: #22d3ee;
+    --hero-g3: #34d399;
+    --rules-bg: rgba(0,0,0,.25);
+    --toast-bg: #1f2937;
+    --code-bg: rgba(11,15,26,.75);
+    --overlay: rgba(0,0,0,.6);
   }
+  /* 浅色主题：覆盖语义变量，海报画布仍保持深色（导出图片不变） */
+  body.light {
+    --bg: #f4f6fb;
+    --bg-soft: #ffffff;
+    --card: #ffffff;
+    --card-hover: #f0f3fa;
+    --border: #dfe4ee;
+    --text: #1a2233;
+    --text-dim: #5a677d;
+    --accent: #4f46e5;
+    --accent2: #0e7490;
+    --green: #059669;
+    --orange: #b45309;
+    --red: #dc2626;
+    --header-bg: rgba(255,255,255,.88);
+    --hero-g1: #4338ca;
+    --hero-g2: #0e7490;
+    --hero-g3: #059669;
+    --rules-bg: rgba(0,0,0,.035);
+    --toast-bg: #1f2937;
+    --code-bg: #f1f5f9;
+    --overlay: rgba(15,23,42,.45);
+  }
+  /* 浅色下：把深色主题里的亮色文字调深，保证对比度 */
+  body.light .badge { color: #0e7490; background: rgba(8,145,178,.1); border-color: rgba(8,145,178,.28); }
+  body.light .badge-new { color: #047857; background: rgba(5,150,105,.12); border-color: rgba(5,150,105,.35); }
+  body.light .badge-value { color: #b45309; background: rgba(217,119,6,.12); border-color: rgba(217,119,6,.35); }
+  body.light .platform { color: #4338ca; background: rgba(79,70,229,.1); border-color: rgba(79,70,229,.28); }
+  body.light .card .why { color: #b45309; }
+  body.light .tab.active { color: #4338ca; background: rgba(79,70,229,.1); }
+  body.light .new-toggle.active { color: #0e7490; background: rgba(8,145,178,.1); }
+  body.light .credit { color: #0e7490; }
+  body.light .go { color: #0e7490; background: rgba(8,145,178,.08); border-color: rgba(8,145,178,.3); }
+  body.light .st-active { color: #047857; }
+  body.light .st-expired { color: #b45309; }
+  body.light .st-offline { color: #b91c1c; }
+  body.light .stat b, body.light .visit-line b { color: #0e7490; }
+  body.light .newbie-tip { background: rgba(8,145,178,.06); border-color: rgba(8,145,178,.35); }
+  body.light .faq-item, body.light .copy-line code { box-shadow: 0 1px 3px rgba(15,23,42,.05); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     background: var(--bg);
@@ -50,7 +97,7 @@
   /* Header */
   header {
     position: sticky; top: 0; z-index: 50;
-    background: rgba(11,15,26,.85);
+    background: var(--header-bg);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
@@ -80,7 +127,7 @@
   .hero { padding: 56px 0 32px; text-align: center; }
   .hero h1 {
     font-size: 40px; font-weight: 800; line-height: 1.25;
-    background: linear-gradient(120deg, #a5b4fc, var(--accent2) 55%, #34d399);
+    background: linear-gradient(120deg, var(--hero-g1), var(--hero-g2) 55%, var(--hero-g3));
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .hero p { color: var(--text-dim); max-width: 720px; margin: 14px auto 0; font-size: 16px; }
@@ -142,13 +189,15 @@
   .card .summary { font-size: 13.5px; color: var(--text-dim); }
   .card .why { font-size: 12.5px; color: #fbbf24; opacity: .85; }
   .badge-new { background: rgba(34,197,94,.16); color: #4ade80; border-color: rgba(34,197,94,.4); }
+  .badge-value { background: rgba(251,191,36,.14); color: #fcd34d; border-color: rgba(251,191,36,.35); }
+  .sort-toggle { margin-left: 4px; user-select: none; }
   .rules-toggle {
     background: none; border: none; color: var(--accent2); font-size: 13px; cursor: pointer;
     padding: 0; text-align: left; width: fit-content;
   }
   .rules {
     display: none; font-size: 13px; color: var(--text-dim);
-    background: rgba(0,0,0,.25); border: 1px dashed var(--border);
+    background: var(--rules-bg); border: 1px dashed var(--border);
     border-radius: 10px; padding: 12px 14px;
   }
   .rules.open { display: block; }
@@ -200,7 +249,7 @@
   /* Modal */
   .modal-mask {
     display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(0,0,0,.6); backdrop-filter: blur(4px);
+    background: var(--overlay); backdrop-filter: blur(4px);
     align-items: center; justify-content: center; padding: 20px;
   }
   .modal-mask.show { display: flex; }
@@ -225,7 +274,7 @@
   /* Toast */
   #toast {
     position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: #1f2937; color: var(--text); padding: 12px 22px; border-radius: 12px;
+    background: var(--toast-bg); color: #fff; padding: 12px 22px; border-radius: 12px;
     font-size: 14px; border: 1px solid var(--border); opacity: 0; pointer-events: none;
     transition: all .3s; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,.5);
   }
@@ -244,7 +293,7 @@
   .deploy-box p { font-size: 13.5px; color: var(--text-dim); margin-bottom: 10px; }
   .copy-line { display: flex; gap: 10px; align-items: stretch; }
   .copy-line code {
-    flex: 1; background: rgba(11,15,26,.75); border: 1px solid var(--border); border-radius: 8px;
+    flex: 1; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
     padding: 10px 12px; font-size: 12.5px; color: var(--accent2); line-height: 1.7;
     word-break: break-all; font-family: ui-monospace, Consolas, monospace;
   }
@@ -294,8 +343,10 @@
     <div class="logo"><div class="radar">📡</div><span class="txt">AI资源白嫖雷达</span></div>
     <div class="nav-actions">
       <a class="btn btn-ghost" href="/daily" id="dailyLink">📅 日报</a>
+      <a class="btn btn-ghost" href="/weekly" id="weeklyLink">📊 周报</a>
       <button class="btn btn-ghost" onclick="openPoster()">📤 分享海报</button>
       <a class="btn btn-ghost" href="#faq">常见问题</a>
+      <button class="btn btn-ghost theme-btn" id="themeBtn" type="button" title="切换浅色 / 深色主题" onclick="toggleTheme()">🌙</button>
       <a class="btn btn-ghost gh-btn" href="https://github.com/haiying-ai/ai-freebie-radar" target="_blank" rel="noopener"><span class="gh-ico"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="gh-txt">GitHub</span></a>
       <button class="btn btn-primary" onclick="openSubmit()">＋ 申请收录</button>
     </div>
@@ -330,6 +381,7 @@
         <div class="tab" data-status="inactive">已失效</div>
       </div>
       <button class="tab new-toggle" id="newToggle" type="button" title="只显示你上次来访后有更新的活动">只看新增 <span id="newCount"></span></button>
+      <button class="tab sort-toggle" id="sortToggle" type="button" title="切换排序：价值分 / 最近更新">💎 价值排序</button>
       <input class="search" id="searchInput" type="search" placeholder="搜索活动 / 平台关键词…">
       <select class="search" id="platformSelect"><option value="">全部平台</option></select>
       <select class="search" id="categorySelect"><option value="">全部资源类型</option></select>
@@ -361,7 +413,7 @@
     <p><b>免责声明：</b>本站仅为信息聚合工具，不售卖任何账号、积分或代充服务，不参与任何交易。所有积分领取均发生在各官方平台，请遵守官方活动规则；活动内容、奖励数量与有效期以官方最新页面为准。</p>
     <p>AI资源白嫖雷达 · 让每一分免费 AI 资源都不被浪费</p>
     <p>开源地址：<a href="https://github.com/haiying-ai/ai-freebie-radar" target="_blank" rel="noopener">github.com/haiying-ai/ai-freebie-radar</a> · MIT License · 部署方式见 <a href="#deploy">「一句话部署」</a></p>
-    <p>订阅更新：<a href="/feed.xml">RSS</a> · AI 工具接入：<a href="/llms.txt">llms.txt</a></p>
+    <p>订阅更新：<a href="/feed.xml">RSS</a> · <a href="/weekly">📊 每周盘点</a> · AI 工具接入：<a href="/llms.txt">llms.txt</a></p>
   </div>
 </footer>
 
@@ -397,6 +449,21 @@
 <div id="toast"></div>
 
 <script>
+  /* ---------- 主题切换（浅色 / 深色，localStorage 记忆） ---------- */
+  const THEME_KEY = 'radar_theme'
+  function applyTheme(t) {
+    document.body.classList.toggle('light', t === 'light')
+    const btn = document.getElementById('themeBtn')
+    if (btn) btn.textContent = t === 'light' ? '☀️' : '🌙'
+  }
+  function toggleTheme() {
+    const next = document.body.classList.contains('light') ? 'dark' : 'light'
+    applyTheme(next)
+    try { localStorage.setItem(THEME_KEY, next) } catch (e) {}
+    toast(next === 'light' ? '已切换到浅色主题 ☀️' : '已切换到深色主题 🌙')
+  }
+  try { applyTheme(localStorage.getItem(THEME_KEY) || 'dark') } catch (e) {}
+
   let activities = []
   let curStatus = 'all'
   let curKeyword = ''
@@ -406,10 +473,21 @@
   const LS_SEEN = 'radar_last_seen'
   const lastSeenAtLoad = Number(localStorage.getItem(LS_SEEN) || 0)
   let onlyNew = false
+  let curSort = 'value' // value | recent
   let curCategory = ''
   let curPtype = ''
   const SC = new URLSearchParams(location.search).get('sharecode') || ''
   const api = p => p + (SC ? (p.includes('?') ? '&' : '?') + 'sharecode=' + encodeURIComponent(SC) : '')
+  // 恢复用户排序偏好
+  try {
+    const savedSort = localStorage.getItem('radar_sort')
+    if (savedSort === 'recent') {
+      curSort = 'recent'
+      const sb = document.getElementById('sortToggle')
+      sb.textContent = '🕒 最近更新'
+      sb.title = '当前按最近更新排序，点击切换为价值分'
+    }
+  } catch (e) {}
 
   /* ---------- 访问统计（新会话 +1，刷新不重复） ---------- */
   const VISIT_SESS = 'radar_sess'
@@ -499,6 +577,62 @@
     return lastSeenAtLoad > 0 && t > lastSeenAtLoad
   }
 
+  // 「价值分」：额度 / 门槛 / 时效 / 类别 / 新鲜度 综合评分（0-100），仅用于排序与展示，仅供参考
+  function valueScore(a) {
+    if (liveStatus(a) !== 'active') return -1
+    let score = 0
+    // 1. 额度（0-40）：解析 credit_value 的量级
+    const raw = String(a.credit_value || '').replace(/,/g, '')
+    const m = raw.match(/(\d+(?:\.\d+)?)\s*(亿|万|[kKwW])?/)
+    if (m) {
+      let n = Number(m[1])
+      const u = m[2]
+      if (u === '亿') n *= 1e8
+      else if (u === '万' || u === 'w' || u === 'W') n *= 1e4
+      else if (u === 'k' || u === 'K') n *= 1e3
+      if (n >= 1e8) score += 40
+      else if (n >= 1e7) score += 36
+      else if (n >= 1e6) score += 32
+      else if (n >= 1e5) score += 27
+      else if (n >= 1e4) score += 22
+      else if (n >= 1000) score += 16
+      else if (n >= 100) score += 10
+      else score += 5
+    }
+    // 2. 门槛（0-18）
+    const rules = String(a.rules || '') + String(a.summary || '')
+    if (/无需|免注册|免绑卡|不限制|免费领|零门槛|一键/.test(rules)) score += 18
+    else if (/签到|每日|每天/.test(rules)) score += 14
+    else if (/新人|首次|新用户|注册/.test(rules)) score += 10
+    else score += 5
+    // 3. 时效（0-15）：长期可领最高
+    const exp = a.expires_at ? new Date(a.expires_at) : null
+    if (!exp || isNaN(exp)) score += 15
+    else {
+      const days = (exp.getTime() - Date.now()) / 86400000
+      if (days <= 0) return -1
+      else if (days >= 30) score += 12
+      else if (days >= 7) score += 8
+      else score += 4
+    }
+    // 4. 类别权重（0-15）
+    const cat = String(a.category || '')
+    if (/算力|服务器|GPU|云/.test(cat)) score += 15
+    else if (/API|模型|token/i.test(cat)) score += 13
+    else if (/视频|生图|绘画|图像/.test(cat)) score += 10
+    else if (/积分/.test(cat)) score += 6
+    else score += 4
+    // 5. 新鲜度（0-12）
+    const upd = new Date(a.last_updated).getTime()
+    if (!isNaN(upd)) {
+      const days = (Date.now() - upd) / 86400000
+      if (days <= 7) score += 12
+      else if (days <= 30) score += 7
+      else score += 3
+    }
+    return Math.min(100, Math.round(score))
+  }
+
   // 「为什么值得领」：基于活动字段自动评估，仅供参考
   function reasonFor(a) {
     if (liveStatus(a) !== 'active') return ''
@@ -540,7 +674,15 @@
       return true
     })
     const rank = { active: 0, expired: 1, offline: 2 }
-    list.sort((a, b) => (rank[liveStatus(a)] - rank[liveStatus(b)]) || (new Date(b.last_updated) - new Date(a.last_updated)))
+    list.sort((a, b) => {
+      const byStatus = rank[liveStatus(a)] - rank[liveStatus(b)]
+      if (byStatus) return byStatus
+      if (curSort === 'value') {
+        const byValue = valueScore(b) - valueScore(a)
+        if (byValue) return byValue
+      }
+      return new Date(b.last_updated) - new Date(a.last_updated)
+    })
 
     if (!list.length) {
       grid.innerHTML = '<div class="empty">没有符合条件的活动，换个筛选条件试试～</div>'
@@ -556,6 +698,7 @@
           <span class="platform">${esc(a.platform)}</span>
           ${a.category ? `<span class="badge">${esc(a.category)}</span>` : ''}
           ${isNew(a) ? '<span class="badge badge-new">新</span>' : ''}
+          ${!inactive && valueScore(a) >= 60 ? `<span class="badge badge-value" title="价值分：额度 / 门槛 / 时效 / 类别综合评估">🔥 ${valueScore(a)}</span>` : ''}
           <span class="status ${STATUS_CLS[st]}">${STATUS_TXT[st]}</span>
         </div>
         <h3><a href="/a/${a.id}${location.search}" class="card-link">${esc(a.title)}</a></h3>
@@ -660,6 +803,15 @@
   document.getElementById('newToggle').addEventListener('click', () => {
     onlyNew = !onlyNew
     document.getElementById('newToggle').classList.toggle('active', onlyNew)
+    render()
+  })
+  document.getElementById('sortToggle').addEventListener('click', () => {
+    curSort = curSort === 'value' ? 'recent' : 'value'
+    const btn = document.getElementById('sortToggle')
+    btn.textContent = curSort === 'value' ? '💎 价值排序' : '🕒 最近更新'
+    btn.classList.toggle('active', curSort === 'value')
+    btn.title = curSort === 'value' ? '当前按价值分排序，点击切换为最近更新' : '当前按最近更新排序，点击切换为价值分'
+    localStorage.setItem('radar_sort', curSort)
     render()
   })
   document.getElementById('searchInput').addEventListener('input', e => { curKeyword = e.target.value; render() })
@@ -785,7 +937,7 @@
     ctx.fillText('今天就能领的', 82, 596)
     const picks = activities
       .filter(a => liveStatus(a) === 'active')
-      .sort((a, b) => new Date(b.last_updated) - new Date(a.last_updated))
+      .sort((a, b) => (valueScore(b) - valueScore(a)) || (new Date(b.last_updated) - new Date(a.last_updated)))
       .slice(0, 4)
     picks.forEach((a, i) => {
       const y = 630 + i * 118
@@ -894,6 +1046,8 @@
   loadActivities()
   const _dl = document.getElementById('dailyLink')
   if (_dl && location.search) _dl.href = '/daily' + location.search
+  const _wl = document.getElementById('weeklyLink')
+  if (_wl && location.search) _wl.href = '/weekly' + location.search
 </script>
 </body>
 </html>

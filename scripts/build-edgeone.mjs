@@ -6,6 +6,7 @@
  *   a/<id>/index.html          每个活动一个 SEO 落地页
  *   daily/index.html           日报列表
  *   daily/<date>/index.html    每篇日报
+ *   weekly.html / weekly/      每周盘点页
  *   data/activities.json       活动快照（/api/activities 直接读它）
  *   data/digests.json          日报快照
  *   data/qr.svg                分享海报二维码（构建时预生成）
@@ -83,6 +84,14 @@ async function main() {
   html = html.split(`?sharecode=${SHARE}`).join('')
   write('index.html', html)
 
+  /* ---------- 每周盘点 ---------- */
+  let weekly = fs.readFileSync(path.join(ROOT, 'weekly.html'), 'utf8')
+  weekly = weekly.split(BACKEND).join(SITE_URL)
+  weekly = weekly.split(BACKEND_HOST).join(SITE_HOST)
+  weekly = weekly.split(`?sharecode=${SHARE}`).join('')
+  write('weekly.html', weekly)
+  write('weekly/index.html', weekly)
+
   /* ---------- 数据快照 ---------- */
   write('data/activities.json', JSON.stringify({
     data: activities,
@@ -125,6 +134,7 @@ async function main() {
   const urls = [
     { loc: `${SITE_URL}/`, lastmod: nowIso, freq: 'daily', pr: '1.0' },
     { loc: `${SITE_URL}/daily`, lastmod: nowIso, freq: 'daily', pr: '0.8' },
+    { loc: `${SITE_URL}/weekly`, lastmod: nowIso, freq: 'weekly', pr: '0.7' },
     ...activities.map(a => ({ loc: `${SITE_URL}/a/${a.id}`, lastmod: a.last_updated || nowIso, freq: 'weekly', pr: '0.7' })),
     ...digests.map(d => ({ loc: `${SITE_URL}/daily/${dayOf(d.digest_date)}`, lastmod: d.updated_at || d.digest_date || nowIso, freq: 'monthly', pr: '0.6' })),
   ]
@@ -164,6 +174,7 @@ ${feedItems}
 
 - [首页](${SITE_URL}/)：全部活动列表，支持按状态/平台/资源类型筛选
 - [日报](${SITE_URL}/daily)：每日 AI 资源动态日报归档
+- [每周盘点](${SITE_URL}/weekly)：本周新增、即将截止、高价值 TOP、平台分布
 
 ## 机器可读数据
 
