@@ -1,9 +1,10 @@
-// 小红书每日分享图：1080×1440（3:4），无二维码、无链接、无引流字样
-// 用法: node scripts/gen-xhs-card.mjs [YYYY-MM-DD] [--real]
-//   默认只输出代称（描述）版，这是唯一发布口径（明文版实测被判「推广其它平台」限流）：
-//     小红书分享/<日期>.png       ← 描述型定位（无品牌词），发布用
-//     小红书分享/<日期>-对照表.txt ← 一行短格式「1智谱，2阶跃星辰，…」，发布后自己发置顶评论用
-//   加 --real 额外输出 小红书分享/<日期>-明文.png（真实平台名），仅供自己核对，不发布
+// 小红书每日分享图：1080×1440（3:4），无二维码、无链接、无站外指引
+// 用法: node scripts/gen-xhs-card.mjs [YYYY-MM-DD] [--real] [--no-logo] [--online]
+//   2026-12-03 用户定稿版：本地权威快照 + 平台 logo + 当日可领折合人民币 + 聚焦当日新增
+//     小红书分享/<日期>.png         ← 发布用（带 logo，标题仍做「该平台」清洗）
+//     小红书分享/<日期>-对照表.txt   ← 一行编号对照，发布后自己发评论区
+//     小红书分享/<日期>-全量清单.txt ← 全部进行中活动，可发评论区/关联群（站内）
+//   --real 额外输出明文版（仅供自己核对，不发布）；--no-logo 关闭 logo；--online 才走线上接口
 import { createCanvas, loadImage } from 'canvas'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -44,9 +45,8 @@ function clip(s, n) {
 // 默认只出代称（描述）版；加 --real 才额外输出明文版（仅供自己核对，不发布）
 let SHOW_REAL = false
 const GEN_REAL = process.argv.includes('--real')
-// --logo：定位词替换为平台 logo（仅供自己核对/预览，严禁发布——logo 是比明文更直接的「推广其它平台」信号）
-const GEN_LOGO = process.argv.includes('--logo')
-let LOGO_MODE = false
+// 2026-12-03 用户定稿：默认带平台 logo（参考同平台工具盘点类笔记实测未判违规）；--no-logo 可关闭
+let LOGO_MODE = !process.argv.includes('--no-logo')
 let LOGO_MAP = new Map()
 
 // 平台定位：不点名品牌，但用「这家是干什么的」说明白，不需要任何黑话背景就能读懂
@@ -211,18 +211,24 @@ function sanitize(s) {
     // 2026-11-29 复读残留补清洗：名单日期（M-D）与「申请后」动作表述中性化
     .replace(/\d{1,2}-\d{1,2}\s*官方名单/g, '官方名单')
     .replace(/申请后/g, '开通后')
+    // 2026-12-03 补清洗：单字「领」（如「领 7 天体验卡」）同样属于领取动词
+    .replace(/领/g, '含')
   return t.replace(/\s{2,}/g, ' ').replace(/^[\s·、/／-]+/, '').replace(/（\s*）|\(\s*\)/g, '').trim()
 }
 
-// 数据源：优先线上接口；数据库/接口不可用时回退本地对齐快照 data/activities.json
+// 数据源（2026-12-03 起）：本地快照 data/activities.json 是权威源，默认直接读。
+// 这样 logo 与当日折合人民币都能正常联网刷新，不再需要预加载屏蔽脚本；--online 才尝试线上接口。
+const localPath = new URL('../data/activities.json', import.meta.url)
 let data
-try {
-  data = await getJSON(API)
-  if (!data || !Array.isArray(data.data)) throw new Error('响应结构异常')
-} catch (e) {
-  const localPath = new URL('../data/activities.json', import.meta.url)
-  if (!fs.existsSync(localPath)) throw new Error(`线上接口失败（${e.message}）且无本地快照 data/activities.json`)
-  console.error(`[xhs] 线上接口失败（${e.message}），使用本地快照 data/activities.json`)
+if (process.argv.includes('--online')) {
+  try {
+    data = await getJSON(API)
+    if (!data || !Array.isArray(data.data)) throw new Error('响应结构异常')
+  } catch (e) {
+    console.error(`[xhs] 线上接口失败（${e.message}），回退本地快照 data/activities.json`)
+    data = JSON.parse(fs.readFileSync(localPath, 'utf8'))
+  }
+} else {
   data = JSON.parse(fs.readFileSync(localPath, 'utf8'))
 }
 const activities = data.data || []
@@ -239,6 +245,55 @@ const d = now.getUTCDate()
 const week = ['日', '一', '二', '三', '四', '五', '六'][now.getUTCDay()]
 const dateStr = `${String(y).slice(2)}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')}`
 const dateCn = `${m}月${d}日`
+
+// ---- 当日可领折合人民币：优先在线刷新 aihot.news，失败回退本地缓存 data/aihot.json ----
+// 口径来自 aihot.news/free-tokens：按官方价折成人民币（1 美元≈6.66 元），暂不折价项不计。
+const aihotPath = new URL('../data/aihot.json', import.meta.url)
+let dailyValue = null
+try { dailyValue = JSON.parse(fs.readFileSync(aihotPath, 'utf8')) } catch {}
+try {
+  const html = await new Promise(resolve => {
+    const req = https.get('https://aihot.news/free-tokens',
+      { headers: { 'User-Agent': 'xhs-card-gen' }, timeout: 6000 }, res => {
+        res.setEncoding('utf8')
+        let b = ''
+        res.on('data', c => (b += c))
+        res.on('end', () => resolve(b))
+      })
+    req.on('timeout', () => { req.destroy(); resolve('') })
+    req.on('error', () => resolve(''))
+  })
+  const mm = html.match(/共\s*(\d+)\s*项[^（(]*[（(]可折算\s*[¥￥](\d+)/)
+  if (mm) {
+    const tag = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+    dailyValue = { ...(dailyValue || {}), date: tag, totalYuan: +mm[2], itemCount: +mm[1],
+      sourceUrl: 'https://aihot.news/free-tokens', mdUrl: 'https://aihot.news/free-tokens.md' }
+    fs.writeFileSync(aihotPath, JSON.stringify(dailyValue, null, 1), 'utf8')
+    console.log(`[xhs] aihot 当日折合 ¥${dailyValue.totalYuan}（${dailyValue.itemCount} 项）`)
+  }
+} catch (e) { console.error('[xhs] aihot 刷新失败，用本地缓存：' + e.message) }
+
+// ---- 选条：聚焦当日新增 / 当日更新（2026-12-03 用户要求）----
+// 同平台只保留一条；当日新增优先，其余按最近更新补足到 6 条。
+const todayTag = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+const isNewToday = a => String(a.created_at || '').slice(0, 10) === todayTag
+  || String(a.last_updated || '').slice(0, 10) === todayTag
+const pickedPlat = new Set()
+const picks = [...actives]
+  .sort((a, b) => {
+    const na = isNewToday(a) ? 1 : 0, nb = isNewToday(b) ? 1 : 0
+    if (na !== nb) return nb - na
+    return new Date(b.last_updated || 0) - new Date(a.last_updated || 0)
+  })
+  .filter(a => {
+    const k = String(a.platform || '')
+    if (pickedPlat.has(k)) return false
+    pickedPlat.add(k)
+    return true
+  })
+  .slice(0, 6)
+const sectionTitle = picks.length && isNewToday(picks[0]) ? '今天新上' : '今天仍在进行'
+
 const outDir = '小红书分享'
 fs.mkdirSync(outDir, { recursive: true })
 const out = path.join(outDir, `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}.png`)
@@ -288,6 +343,33 @@ function logoDomain(a) {
   for (const [re, d] of LOGO_DOMAINS) if (re.test(t)) return d
   return null
 }
+
+// 品牌色徽章：favicon 拉不到时用它兜底，视觉上对标参考笔记里的彩色圆形平台标识
+const BRAND = [
+  [/阿里|Qwen|Qoder|百炼|通义|千问|DashScope/i, '#FF6A00'],
+  [/腾讯|混元|TokenHub|EdgeOne|CloudBase|Cloud\s*Studio|微信|CodeBuddy|WorkBuddy/i, '#07C160'],
+  [/字节|豆包|即梦|火山|方舟|Trae|Seedance/i, '#3B5BDB'],
+  [/智谱|GLM|BigModel|AutoClaw|ZCode/i, '#4263EB'],
+  [/移动|MobileClaw|10086|联通|电信|天翼/i, '#0091D4'],
+  [/百度|文心|ERNIE|千帆|飞桨/i, '#2F41DE'],
+  [/华为|CodeArts|码道/i, '#D21F3C'],
+  [/讯飞|星火|AStudio/i, '#1C6BFF'],
+  [/魔搭|ModelScope/i, '#7048E8'],
+  [/小米|MiMo/i, '#FF6900'],
+  [/Cloudflare/i, '#F38020'],
+  [/哔哩哔哩|Bilibili/i, '#FB7299'],
+  [/快手|可灵|Kling/i, '#FF4D4F'],
+  [/硅基流动|SiliconFlow/i, '#5C7CFA'],
+  [/DeepSeek/i, '#4DABF7'],
+  [/Coze|扣子/i, '#228BE6'],
+  [/Kimi|月之暗面|Moonshot/i, '#1B1B3A'],
+  [/MiniMax|海螺/i, '#7048E8'],
+  [/海绵|ACE|EKHOS|Music|OpenRouter/i, '#8B5CF6'],
+]
+function brandColor(s) {
+  for (const [re, c] of BRAND) if (re.test(String(s || ''))) return c
+  return '#5B6B9E'
+}
 function dlBuf(url, timeoutMs = 6000) {
   return new Promise(resolve => {
     const req = https.get(url, { headers: { 'User-Agent': 'xhs-card-gen' }, timeout: timeoutMs }, res => {
@@ -314,10 +396,12 @@ async function loadLogos(picks) {
     const cache = path.join(LOGO_CACHE_DIR, `${d.replace(/[^a-z0-9.-]/gi, '_')}.png`)
     let buf = null
     try { if (fs.existsSync(cache)) buf = fs.readFileSync(cache) } catch {}
-    if (!buf || buf.length < 500) {
+    if (!buf || buf.length < 150) {
       for (const url of [`https://favicon.im/${d}?larger=true`, `https://api.iowen.cn/favicon/${d}.png`]) {
         buf = await dlBuf(url)
-        if (buf && buf.length > 500) { try { fs.writeFileSync(cache, buf) } catch {}; break }
+        // favicon.im 会返回 SVG / ICO，node-canvas 无法解析，跳过走徽章兜底
+        if (buf && (buf[0] === 0x3c || buf.slice(0, 4).toString('hex') === '00000100')) buf = null
+        if (buf && buf.length > 150) { try { fs.writeFileSync(cache, buf) } catch {}; break }
         buf = null
       }
     }
@@ -373,37 +457,40 @@ ctx.fillStyle = '#8b98b8'
 ctx.font = F(30)
 ctx.fillText('每天人工核对 · 规则以官方页面为准', 82, 352)
 
-// 数据条（按用户 2026-12-01 要求恢复旧版三栏统计；此前 11-19 曾因聚合观感移除）
+// 顶部价值条（2026-12-03 用户定稿）：醒目展示当日可领折合人民币，右侧保留统计
 ctx.fillStyle = 'rgba(255,94,140,.13)'
 roundRect(ctx, 82, 396, 916, 112, 18); ctx.fill()
-const stats = [['进行中活动', actives.length], ['覆盖平台', platCnt], ['收录总数', activities.length]]
-stats.forEach(([label, val], i) => {
-  const x = 82 + 36 + i * 300
-  ctx.fillStyle = '#ffffff'
-  ctx.font = F(44, '800')
-  ctx.fillText(String(val), x, 458)
-  ctx.fillStyle = '#8b98b8'
-  ctx.font = F(23)
-  ctx.fillText(label, x, 490)
-})
+if (dailyValue && dailyValue.totalYuan) {
+  ctx.fillStyle = '#ffd76a'
+  ctx.font = F(58, '800')
+  ctx.fillText(`¥${dailyValue.totalYuan}`, 118, 458)
+  ctx.fillStyle = '#e6eaf2'
+  ctx.font = F(21, '700')
+  ctx.fillText('今天还能领 · 折合人民币', 118, 490)
+  ctx.strokeStyle = 'rgba(255,255,255,.16)'
+  ctx.lineWidth = 2
+  ctx.beginPath(); ctx.moveTo(440, 420); ctx.lineTo(440, 484); ctx.stroke()
+  const stats = [['进行中活动', actives.length], ['收录总数', activities.length]]
+  stats.forEach(([label, val], i) => {
+    const x = 480 + i * 260
+    ctx.fillStyle = '#ffffff'; ctx.font = F(42, '800'); ctx.fillText(String(val), x, 458)
+    ctx.fillStyle = '#8b98b8'; ctx.font = F(22); ctx.fillText(label, x, 490)
+  })
+} else {
+  const stats = [['进行中活动', actives.length], ['覆盖平台', platCnt], ['收录总数', activities.length]]
+  stats.forEach(([label, val], i) => {
+    const x = 82 + 36 + i * 300
+    ctx.fillStyle = '#ffffff'; ctx.font = F(44, '800'); ctx.fillText(String(val), x, 458)
+    ctx.fillStyle = '#8b98b8'; ctx.font = F(23); ctx.fillText(label, x, 490)
+  })
+}
 
-// 「今天值得领」6 条
+// 今日新增 6 条
 ctx.fillStyle = '#ff5e8c'
 roundRect(ctx, 82, 552, 10, 36, 5); ctx.fill()
 ctx.fillStyle = '#ffffff'
 ctx.font = F(32, '700')
-ctx.fillText('今天仍在进行', 106, 580)
-// 同平台只保留最新一条，避免一张图出现两个同名平台
-const pickedPlat = new Set()
-const picks = [...actives]
-  .sort((a, b) => new Date(b.last_updated) - new Date(a.last_updated))
-  .filter((a) => {
-    const k = String(a.platform || '')
-    if (pickedPlat.has(k)) return false
-    pickedPlat.add(k)
-    return true
-  })
-  .slice(0, 6)
+ctx.fillText(sectionTitle, 106, 580)
 // 按像素宽度截断（中英混排比按字数更准）
 function clipW(ctx, s, maxW) {
   s = String(s || '')
@@ -455,8 +542,12 @@ picks.forEach((a, i) => {
       ctx.drawImage(img, lx, ly, LS, LS)
       ctx.restore()
     } else {
-      const ch = String(a.platform || '?').trim().charAt(0).toUpperCase()
-      ctx.fillStyle = '#16213b'
+      // 彩色品牌徽章兜底：品牌色圆角块 + 白色首字，视觉上与参考笔记的彩色 logo 一致
+      const raw = String(a.platform || '?').trim()
+      const ch = raw.charAt(0).toUpperCase()
+      ctx.fillStyle = brandColor(a.platform + ' ' + a.title)
+      roundRect(ctx, lx, ly, LS, LS, 10); ctx.fill()
+      ctx.fillStyle = '#ffffff'
       ctx.font = F(22, '800')
       ctx.textAlign = 'center'
       ctx.fillText(ch, lx + LS / 2, ly + LS / 2 + 8)
@@ -469,7 +560,7 @@ picks.forEach((a, i) => {
   }
   ctx.fillStyle = '#e6eaf2'
   ctx.font = F(26)
-  if (LOGO_MODE) ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 640), 206, yy + 51)
+  if (LOGO_MODE) ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 430), 206, yy + 51)
   else ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 470), 158, yy + 70)
   // 额度（右侧按像素宽度自动折行，最多 3 行，尽量完整显示）
   const credit = sanitize(String(a.credit_value || '免费').replace(/\s+/g, ' ').trim())
@@ -534,7 +625,8 @@ ctx.font = F(27, '700')
 ctx.fillText('🔔 每天早上更新，关注我不迷路', 122, fy + 44)
 ctx.fillStyle = '#ffb3c8'
 ctx.font = F(24)
-ctx.fillText(showReal ? '💬 更多免费额度见置顶评论' : '💬 编号对应哪家？见置顶评论', 122, fy + 84)
+// 2026-12-03 用户定稿：只写「评论区」，不写「置顶评论」
+ctx.fillText(showReal ? '💬 更多内容见评论区' : '💬 编号对应哪家？见评论区', 122, fy + 84)
 
 // 免责（无链接、无「各平台」等聚合表述）+ 中文署名水印（不用英文站名）
 ctx.fillStyle = '#5b6780'
@@ -552,6 +644,12 @@ return { buf: canvas.toBuffer('image/png'), picks }
 const dateTag = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 const outReal = path.join(outDir, `${dateTag}-明文.png`)
 
+// 平台 logo：默认开启；favicon 拉不到时自动画首字母块兜底
+if (LOGO_MODE) {
+  try { LOGO_MAP = await loadLogos(picks) }
+  catch (e) { console.error('[xhs] logo 加载失败，走字母兜底：' + e.message) }
+}
+
 // ① 明文版（真实平台名）：默认不生成，仅 --real 时输出，供自己核对，不用于发布
 if (GEN_REAL) {
   const r = render(true)
@@ -564,7 +662,7 @@ const m2 = render(false)
 fs.writeFileSync(out, m2.buf)
 console.log('OK(描述版) ->', out, `(${m2.picks.length} 条精选 / ${actives.length} 进行中 / ${platCnt} 平台)`)
 
-// 对照表：发布后由用户自己发一条置顶评论贴出，不随图发布
+// 对照表：发布后由用户自己发一条评论贴出，不随图发布
 // 格式刻意压成一行「1智谱，2阶跃星辰，…」，方便直接复制粘贴到评论区
 SHOW_REAL = false
 {
@@ -575,4 +673,19 @@ SHOW_REAL = false
   fs.writeFileSync(side, line + '\n', 'utf8')
   console.log('对照表 ->', side)
   console.log('  ' + line)
+}
+
+// ③ 全量清单（2026-12-03 用户新增）：全部进行中活动，可在小红书站内评论区/关联群发布，
+//    让粉丝不出小红书就能看到完整权益；纯文本、无链接、无二维码。
+{
+  const header = `今天还能领 ${actives.length} 项` +
+    (dailyValue && dailyValue.totalYuan ? `（按官方价折合约 ¥${dailyValue.totalYuan}）` : '')
+  const lines = [...actives].sort((a, b) => a.id - b.id).map((a, i) => {
+    const exp = a.expires_at ? ` · 至 ${String(a.expires_at).slice(0, 10)}` : ''
+    const cv = String(a.credit_value || '以官方页面为准').replace(/\s+/g, ' ').trim()
+    return `${i + 1}. ${a.platform}｜${cv}${exp}`
+  })
+  const p = path.join(outDir, `${dateTag}-全量清单.txt`)
+  fs.writeFileSync(p, header + '\n' + lines.join('\n') + '\n规则以各家官方公告为准。\n', 'utf8')
+  console.log('全量清单 ->', p, `(${lines.length} 项)`)
 }
