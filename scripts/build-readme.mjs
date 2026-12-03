@@ -164,6 +164,28 @@ const blockEn = [
   `<sub>Data snapshot: ${syncTime} (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>`,
 ].join('\n')
 
+// —— 标题行动态化（2026-12-03 v15：README 首行「50+ AI 平台」旧数字随真实数据每日刷新）——
+const HS = '<!-- DYNAMIC:HEADLINE START -->'
+const HE = '<!-- DYNAMIC:HEADLINE END -->'
+const headlineZh = [
+  `**每天自动核验更新 ${platCnt} 个 AI 平台的免费额度，一页看全，到期自动下架。**`,
+  '',
+  `*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across ${platCnt} platforms — expired offers are delisted automatically.*`,
+].join('\n')
+const headlineEn = `**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across ${platCnt} platforms — one page, expired offers removed automatically.**`
+const injectHeadline = (file, content) => {
+  const p = path.join(ROOT, file)
+  let md = fs.readFileSync(p, 'utf8')
+  const escRe = (s) => s.replace(/[\-\[\]{}()*+?.,\\^$|#\s]/g, '\\$&')
+  const re = new RegExp(`${escRe(HS)}[\\s\\S]*?${escRe(HE)}`)
+  if (md.includes(HS) && md.includes(HE)) {
+    md = md.replace(re, `${HS}\n${content}\n${HE}`)
+  } else {
+    throw new Error(`${file}: 找不到 DYNAMIC:HEADLINE 标记`)
+  }
+  fs.writeFileSync(p, md, 'utf8')
+}
+
 const inject = (file, block) => {
   const p = path.join(ROOT, file)
   let md = fs.readFileSync(p, 'utf8')
@@ -183,6 +205,8 @@ const inject = (file, block) => {
   console.log(`OK ${file}（${block.split('\n').length} 行动态区块）`)
 }
 
+injectHeadline('README.md', headlineZh)
+injectHeadline('README.en.md', headlineEn)
 inject('README.md', blockZh)
 inject('README.en.md', blockEn)
 console.log(`[readme] 进行中 ${acts.length} / 平台 ${platCnt} / 总数 ${all.length} / 今日新增 ${all.filter(isNewToday).length}${valOk ? ` / ¥${valuation.totalYuan}` : ''}`)

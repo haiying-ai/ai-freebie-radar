@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI资源白嫖雷达 · 每日免费AI资源攻略聚合（算力/服务器/API额度/积分）</title>
-<meta name="description" content="聚合 25+ 平台的免费 AI 资源：算力、服务器、模型 API 额度、对话积分、视频生图等，每日定时更新、到期自动下架，标注活动规则与更新时间，合法合规白嫖 AI 资源。">
+<meta name="description" content="聚合 80+ 平台的免费 AI 资源：算力、服务器、模型 API 额度、对话积分、视频生图等，每日定时更新、到期自动下架，标注活动规则与更新时间，合法合规白嫖 AI 资源。">
 <meta name="keywords" content="AI资源白嫖,免费算力,免费服务器,免费GPU,模型API额度,积分签到,AI积分攻略,免费AI额度">
 <link rel="canonical" href="https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN">
 <link rel="icon" type="image/png" href="favicon-96.png">
@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI资源白嫖雷达">
 <meta property="og:title" content="专业白嫖 AI 资源，收藏这一个网站就够了">
-<meta property="og:description" content="聚合 25+ 平台的算力、服务器、模型 API 额度、对话积分、视频生图等免费活动，每日定时更新、到期自动下架。">
+<meta property="og:description" content="聚合 80+ 平台的算力、服务器、模型 API 额度、对话积分、视频生图等免费活动，每日定时更新、到期自动下架。">
 <meta property="og:url" content="https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN">
 <meta property="og:image" content="https://ai-credit-hub-44763.app.workbuddy.host/og-cover.png?sharecode=RIOZLFZCRN">
 <meta property="og:image:width" content="1536">
 <meta property="og:image:height" content="653">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="专业白嫖 AI 资源，收藏这一个网站就够了">
-<meta name="twitter:description" content="聚合 25+ 平台的免费 AI 资源，每日定时更新、到期自动下架。">
+<meta name="twitter:description" content="聚合 80+ 平台的免费 AI 资源，每日定时更新、到期自动下架。">
 <meta name="twitter:image" content="https://ai-credit-hub-44763.app.workbuddy.host/og-cover.png?sharecode=RIOZLFZCRN">
 <style>
   :root {
@@ -356,7 +356,7 @@
 <main>
   <section class="hero container">
     <h1>专业白嫖 AI 资源，收藏这一个网站就够了 <span class="star-hint" onclick="toast('按 Ctrl+D（Mac 按 ⌘+D）收藏本站，每天白嫖不迷路 ⭐')" title="按 Ctrl+D 收藏本站">⭐</span></h1>
-    <p>聚合 25+ 平台的算力、服务器、模型 API 额度、对话积分、视频生图等免费白嫖活动，每日定时更新、到期自动下架。按 Ctrl+D 收藏本站，每天来看一眼，不花一分钱白嫖大量 AI 资源。</p>
+    <p id="heroDesc">聚合 80+ 平台的算力、服务器、模型 API 额度、对话积分、视频生图等免费白嫖活动，每日定时更新、到期自动下架。按 Ctrl+D 收藏本站，每天来看一眼，不花一分钱白嫖大量 AI 资源。</p>
     <div class="stats">
       <div class="stat"><b id="statTotal">–</b><span>收录活动</span></div>
       <div class="stat"><b id="statActive">–</b><span>进行中</span></div>
@@ -736,6 +736,9 @@
     document.getElementById('statTotal').textContent = activities.length
     document.getElementById('statActive').textContent = stCount.active
     document.getElementById('statPlatforms').textContent = platforms.size
+    // hero 副标题数字随真实数据刷新（保留兜底文案 80+）
+    const heroP = document.getElementById('heroDesc')
+    if (heroP) heroP.textContent = `聚合 ${platforms.size} 个平台的算力、服务器、模型 API 额度、对话积分、视频生图等免费白嫖活动，每日定时更新、到期自动下架。按 Ctrl+D 收藏本站，每天来看一眼，不花一分钱白嫖大量 AI 资源。`
     document.getElementById('statUpdated').textContent = latest ? timeAgo(new Date(latest).toISOString()) : '–'
 
     const sel = document.getElementById('platformSelect')

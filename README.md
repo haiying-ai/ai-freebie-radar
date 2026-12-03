@@ -2,9 +2,11 @@
 
 # 🎯 AI 资源白嫖雷达
 
-**每天自动核验更新 50+ AI 平台的免费额度，一页看全，到期自动下架。**
+<!-- DYNAMIC:HEADLINE START -->
+**每天自动核验更新 82 个 AI 平台的免费额度，一页看全，到期自动下架。**
 
-*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 50+ platforms — expired offers are delisted automatically.*
+*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 82 platforms — expired offers are delisted automatically.*
+<!-- DYNAMIC:HEADLINE END -->
 
 [![在线体验](https://img.shields.io/badge/%F0%9F%9A%80-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
 [![Node](https://img.shields.io/badge/node-%E2%89%A518-339933)](https://nodejs.org/)
@@ -52,7 +54,7 @@
 - ☁️ 云厂商送服务器、API 网关额度
 - 🛠️ 开发者工具送部署资源
 
-但这些信息**分散在 50+ 个平台的官网、公众号和活动页里**，而且经常悄悄过期。用户要么一个个去翻，要么拿到一份「过期名单」。
+但这些信息**分散在 80+ 个平台的官网、公众号和活动页里**，而且经常悄悄过期。用户要么一个个去翻，要么拿到一份「过期名单」。
 
 **AI 资源白嫖雷达把这个过程自动化了**：云端定时任务每天核验收录的活动状态，失效自动下架，进行中的活动一页看全，每条标注额度、有效期、领取方式和最后核验时间。
 

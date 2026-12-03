@@ -2,7 +2,9 @@
 
 # AI Freebie Radar
 
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 50+ platforms — one page, expired offers removed automatically.**
+<!-- DYNAMIC:HEADLINE START -->
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 82 platforms — one page, expired offers removed automatically.**
+<!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
 [![Node](https://img.shields.io/badge/node-%E2%89%A518-339933)](https://nodejs.org/)
@@ -44,7 +46,7 @@
 
 Almost every AI platform is buying users with free credits: video-generation points from Kling and Jimeng, free GPU hours from ModelScope, millions of tokens from LLM providers, server trials from cloud vendors, deployment credits from developer tools.
 
-The offers live on 50+ separate marketing pages and expire without notice. Curated "awesome free AI" lists go stale within weeks, so you end up with a directory of dead links.
+The offers live on 80+ separate marketing pages and expire without notice. Curated "awesome free AI" lists go stale within weeks, so you end up with a directory of dead links.
 
 ## What this does
 

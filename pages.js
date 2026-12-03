@@ -136,7 +136,7 @@ export function activityPage(a, { related = [], canonical, ogImage, homeUrl }) {
     ${related.length ? `<div class="card"><h2>同类免费活动</h2><ul class="rel">
       ${related.map(r => `<li><a href="/a/${r.id}"><b>${escapeHtml(r.platform)} · ${escapeHtml(r.title)}</b></a><em>${escapeHtml(r.credit_value || '')}</em></li>`).join('')}
     </ul></div>` : ''}
-    <div class="card"><h2>关于本站</h2><p>${SITE}每日自动巡检 25+ 平台的免费 AI 资源（算力、服务器、模型 API 额度、对话积分、视频生图等），活动到期或下架会自动同步状态。<a href="${escapeHtml(homeUrl)}">回首页查看全部 →</a></p></div>
+    <div class="card"><h2>关于本站</h2><p>${SITE}每日自动巡检 80+ 平台的免费 AI 资源（算力、服务器、模型 API 额度、对话积分、视频生图等），活动到期或下架会自动同步状态。<a href="${escapeHtml(homeUrl)}">回首页查看全部 →</a></p></div>
   `
   return head({ title, desc, canonical, ogImage, homeUrl, extra: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` })
     + body + '</div></main>' + footer()
