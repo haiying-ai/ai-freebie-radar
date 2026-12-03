@@ -20,6 +20,29 @@
 
 ---
 
+<!-- DYNAMIC:STATS START -->
+### 📊 实时数据（每日 09:10 自动核验更新）
+
+![进行中活动](https://img.shields.io/badge/%E8%BF%9B%E8%A1%8C%E4%B8%AD%E6%B4%BB%E5%8A%A8-82-ff5e8c) ![覆盖平台](https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-69-7c5cff) ![收录总数](https://img.shields.io/badge/%E6%94%B6%E5%BD%95%E6%80%BB%E6%95%B0-103-2ea44f) ![今日新增](https://img.shields.io/badge/%E4%BB%8A%E6%97%A5%E6%96%B0%E5%A2%9E-12-f59e0b) ![进行中折合](https://img.shields.io/badge/%E8%BF%9B%E8%A1%8C%E4%B8%AD%E6%8A%98%E5%90%88-%C2%A5613-d97706)
+
+**🆕 今日新增（12月3日）**
+
+| 平台 | 额度 | 分类 |
+|---|---|---|
+| **哔哩哔哩 Index-Translate** | 图文翻译接口（免注册 · 次数以官方为准） | 模型API额度 |
+| **腾讯云开发 CloudBase** | 10亿Token + 10万张生图（6个月） · 至 2026-12-31 | 模型API额度 |
+| **智谱 GLM Coding Plan** | 2000积分（7天体验卡） | 对话积分 |
+| **百度文心** | 50次/天（免输入与输出费用） | 模型API额度 |
+| **EKHOS AI** | 本地转写1次/天（最长30分钟） | 模型API额度 |
+| **ACE Music** | 4首歌（每天 · 不累积） | 对话积分 |
+| **海绵音乐** | 100积分（每天 · 次日5点清零） | 对话积分 |
+| **移动云 MobileClaw** | 100万Token（每天 · 到账后30天有效） · 至 2026-12-31 | 模型API额度 |
+
+> 📡 共 **82 项**进行中活动（覆盖 69 个平台），逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+
+<sub>数据快照：2026-12-03 02:05（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
+<!-- DYNAMIC:STATS END -->
+
 ## 🤔 解决什么问题
 
 各家 AI 平台（大模型、视频生成、云厂商、Agent 平台……）都在用「送额度」拉新：

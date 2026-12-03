@@ -17,6 +17,29 @@
 
 ---
 
+<!-- DYNAMIC:STATS START -->
+### 📊 Live stats (auto-verified daily at 09:10 CST)
+
+![Active offers](https://img.shields.io/badge/Active%20offers-82-ff5e8c) ![Platforms](https://img.shields.io/badge/Platforms-69-7c5cff) ![Total listings](https://img.shields.io/badge/Total%20listings-103-2ea44f) ![New today](https://img.shields.io/badge/New%20today-12-f59e0b) ![Est. value](https://img.shields.io/badge/Est.%20value-%2492-d97706)
+
+**🆖 New today (Dec 3)**
+
+| Platform | Credits | Category |
+|---|---|---|
+| **哔哩哔哩 Index-Translate** | 图文翻译接口（免注册 · 次数以官方为准） | 模型API额度 |
+| **腾讯云开发 CloudBase** | 10亿Token + 10万张生图（6个月） · 至 2026-12-31 | 模型API额度 |
+| **智谱 GLM Coding Plan** | 2000积分（7天体验卡） | 对话积分 |
+| **百度文心** | 50次/天（免输入与输出费用） | 模型API额度 |
+| **EKHOS AI** | 本地转写1次/天（最长30分钟） | 模型API额度 |
+| **ACE Music** | 4首歌（每天 · 不累积） | 对话积分 |
+| **海绵音乐** | 100积分（每天 · 次日5点清零） | 对话积分 |
+| **移动云 MobileClaw** | 100万Token（每天 · 到账后30天有效） · 至 2026-12-31 | 模型API额度 |
+
+> 📡 **82** active offers across **69** platforms, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+
+<sub>Data snapshot: 2026-12-03 02:05 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<!-- DYNAMIC:STATS END -->
+
 ## The problem
 
 Almost every AI platform is buying users with free credits: video-generation points from Kling and Jimeng, free GPU hours from ModelScope, millions of tokens from LLM providers, server trials from cloud vendors, deployment credits from developer tools.
