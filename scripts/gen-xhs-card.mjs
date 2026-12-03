@@ -408,7 +408,7 @@ const ctx = canvas.getContext('2d')
 const FF = '"Microsoft YaHei","PingFang SC",sans-serif'
 const F = (size, weight = '400') => `${weight} ${size}px ${FF}`
 
-// 背景（小红书版用更亮的深蓝渐变，突出「情报」感）
+// 背景（2026-12-03 v8 用户定稿：恢复平时发布的配色，弃用 v5/v6 的提亮与星尘实验）
 const bg = ctx.createLinearGradient(0, 0, W, H)
 bg.addColorStop(0, '#101828')
 bg.addColorStop(.5, '#16213b')
@@ -416,7 +416,7 @@ bg.addColorStop(1, '#0b1224')
 ctx.fillStyle = bg
 ctx.fillRect(0, 0, W, H)
 
-// 光晕
+// 光晕（平时版本仅有粉色一处）
 const glow = ctx.createRadialGradient(W * .8, 130, 30, W * .8, 130, 560)
 glow.addColorStop(0, 'rgba(255,94,140,.22)')
 glow.addColorStop(1, 'rgba(255,94,140,0)')
@@ -445,7 +445,7 @@ ctx.fillStyle = '#8b98b8'
 ctx.font = F(30)
 ctx.fillText('每天人工核对 · 规则以官方页面为准', 82, 352)
 
-// 右上角价值徽章（2026-12-03 v2 用户定稿：¥N 移到右上角，与标题同行不抢主视觉）
+// 右上角价值徽章（2026-12-03 v8 用户定稿：恢复 v2 平时样式的金框与原配色，去发光）
 const hasVal = valValid && valuation.totalYuan > 0
 if (hasVal) {
   const label = '今日可领折合'
@@ -470,19 +470,22 @@ if (hasVal) {
   ctx.textAlign = 'left'
 }
 
-// 三栏统计条（2026-12-03 v2 用户定稿：还原 进行中活动 / 覆盖平台 / 收录总数）
-ctx.fillStyle = 'rgba(255,94,140,.13)'
-roundRect(ctx, 82, 396, 916, 112, 18); ctx.fill()
-const stats = [['进行中活动', actives.length], ['覆盖平台', platCnt], ['收录总数', activities.length]]
-stats.forEach(([label, val], i) => {
-  const x = 82 + 36 + i * 300
-  ctx.fillStyle = '#ffffff'
-  ctx.font = F(44, '800')
-  ctx.fillText(String(val), x, 458)
-  ctx.fillStyle = '#8b98b8'
-  ctx.font = F(23)
-  ctx.fillText(label, x, 490)
-})
+// 三栏统计条（2026-12-03 v8 用户定稿：恢复平时版本的粉底样式）
+const statsBar = (y) => {
+  ctx.fillStyle = 'rgba(255,94,140,.13)'
+  roundRect(ctx, 82, y, 916, 112, 18); ctx.fill()
+  const stats = [['进行中活动', actives.length], ['覆盖平台', platCnt], ['收录总数', activities.length]]
+  stats.forEach(([label, val], i) => {
+    const x = 82 + 36 + i * 300
+    ctx.fillStyle = '#ffffff'
+    ctx.font = F(44, '800')
+    ctx.fillText(String(val), x, y + 62)
+    ctx.fillStyle = '#8b98b8'
+    ctx.font = F(23)
+    ctx.fillText(label, x, y + 94)
+  })
+}
+statsBar(396)
 
 // 今日新增 6 条
 ctx.fillStyle = '#ff5e8c'
@@ -552,7 +555,13 @@ picks.forEach((a, i) => {
   ctx.font = F(26)
   ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 480), 158, yy + 51)
   // 额度（右侧按像素宽度自动折行，最多 3 行，尽量完整显示）
-  const credit = sanitize(String(a.credit_value || '免费').replace(/\s+/g, ' ').trim())
+  // 显示级缩短表（仅出图，不动 data/activities.json）：避免折行不齐与「免…」促销措辞
+  const CREDIT_DISPLAY = [
+    ['100万Token（每天 · 到账后30天有效）', '100万Token（每天到账）'],
+    ['50次/天（免输入与输出费用）', '50次/天（输入输出不计费）'],
+  ]
+  const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
+  const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
   const CW = 330
   ctx.textAlign = 'right'
   ctx.font = F(22, '700')
@@ -664,17 +673,202 @@ SHOW_REAL = false
   console.log('  ' + line)
 }
 
-// ③ 全量清单（2026-12-03 用户新增）：全部进行中活动，可在小红书站内评论区/关联群发布，
-//    让粉丝不出小红书就能看到完整权益；纯文本、无链接、无二维码。
+// ③ 全量清单（2026-12-03 用户新增；12-03 v7 按用户反馈改为分批版；v9 语义压缩无省略号）：
+//    小红书评论区单条约 300 字上限，3210 字发不完 → 按类型分组自动拆批，每批 ≤300 字；
+//    额度语义压缩（去空格/去括号/多段取核心），不再机械截断加「…」（12-03 用户反馈看不懂）；
+//    同平台多条加区分后缀（签到/新户/学生认证等）；孤行批（≤2 行）自动并入前批。
 {
-  const header = `今天还能领 ${actives.length} 项` +
-    (valValid && valuation.totalYuan > 0 ? `（按官方价折合约 ¥${valuation.totalYuan}）` : '')
-  const lines = [...actives].sort((a, b) => a.id - b.id).map((a, i) => {
-    const exp = a.expires_at ? ` · 至 ${String(a.expires_at).slice(0, 10)}` : ''
-    const cv = String(a.credit_value || '以官方页面为准').replace(/\s+/g, ' ').trim()
-    return `${i + 1}. ${a.platform}｜${cv}${exp}`
+  const cap = 300
+  const sorted = [...actives].sort((a, b) => a.id - b.id)
+
+  // ——人工核对压缩表（2026-12-03 逐条核对）：语义压缩引擎处理不佳的行，按 credit_value 全文精确匹配——
+  const CREDIT_COMPACT = new Map([
+    ['8款模型Token Plan公测免费 + U1.5/U1.6 Lite生图公测免费（每5小时1500次）', '8款模型公测+生图公测'],
+    ['每日最高500万Tokens/模型', '每日500万Tokens/模型'],
+    ['个人 200 万 Tokens / 企业 500 万 Tokens（1 年有效）', '个人200万/企业500万Tokens'],
+    ['每日3亿（工作日）/5亿（周末）Tokens + Start Plan 新客每天800万（5天）', '每日3亿~5亿Tokens'],
+    ['每日100 Credits + 模型免费 + 新人300 Credits', '每日100Credits+新人300'],
+    ['注册 5000 永久积分 + 每日 5000（刷新不累积）+ 新手任务 1 万', '注册5000+每日5000积分'],
+    ['每日免费额度（数值未公布，倍率0.00x，用完后按积分计）', '每日免费额度（模型限免）'],
+    ['基础会员 ¥0 永久免费（基础模型）+ 每日签到 100 积分 + 邀请 1 人 5000 积分', '会员¥0+每日签到100积分'],
+    ['体验版 ¥0（基础500积分/月）+ 限免期补全不限次、自动任务99个', '体验版¥0+补全不限次'],
+    ['cogview-3-flash 生图 + cogvideox-flash 生视频（0元长期不限量）', '生图+生视频长期免费'],
+    ['新户1000积分（3个月）+ 每日100积分', '新户1000+每日100积分'],
+    ['1个月个人标准版会员 + 2000通用积分（积分1个月有效）', '标准版会员1个月+2000积分'],
+    ['30天个人基础版会员（含500积分）', '基础版会员30天（含500积分）'],
+    ['5000积分（新用户）+ 每日首登2000积分', '新户5000+每日首登2000'],
+    ['3000积分（新用户）+ 300积分/天签到 + 邀请双方各3000', '新户3000+每日签到300'],
+    ['12000积分（登录即得）+ 常规拍摄限定期内可用', '12000积分（登录即得）'],
+    ['100积分（每天 · 次日5点清零）', '100积分/天（次日5点清零）'],
+    ['4首歌（每天 · 不累积）', '4首歌/天（不累积）'],
+    ['100万Token（每天 · 到账后30天有效）', '100万Token/天（30天有效）'],
+    ['10亿Token + 10万张生图（6个月）', '10亿Token+10万张生图'],
+    ['图文翻译接口（免注册 · 次数以官方为准）', '图文翻译接口（免注册）'],
+    ['40个免费端点，不限Token（多数模型40次/分钟，名单动态调整）', '40端点不限Token（限速）'],
+    ['每周2500积分（约2.6亿U2-Flash Token/月）+5个语音OCR资源包+U2-Flash新用户1亿', '每周2500积分+OCR资源包'],
+    ['300 元/年抵扣金（可换 Qoder CN 专业版 1 个月 / Meoo 5 万积分 / 百炼 50 元节省计划）', '300元/年抵扣金'],
+    ['每月10000分钟GPU（T4 16G）+ 1万分钟开发时长', '每月10000分钟GPU'],
+    ['每周 30 小时 GPU（T4×2，按资源浮动）', '每周30小时GPU'],
+    ['GPU 36小时/月 + 2000次API/天', 'GPU36时/月+2000次API/天'],
+    ['各100万Tokens（1年有效）+ 视频/3D生成积分包', '各100万Tokens（1年有效）'],
+    ['7000万~1亿Tokens（每模型约100万）', '7000万~1亿Tokens'],
+    ['100~1000+小时GPU', '100~1000小时GPU'],
+    ['兑换码领4500万Token限期包（12-09清零）+ 注册后每日约3500万Token日额度', '4500万Token+每日3500万'],
+    ['Lite 免费30天（每日1000名）/ Pro体验版 免费7天（每日10:00放100名）', 'Lite免费30天/Pro免费7天'],
+    ['内置 GLM-5.3/GLM-5.1，单账号默认每分钟50次请求', '内置GLM-5.3，每分钟50次'],
+    ['新用户注册得2000万Tokens', '新户2000万Tokens'],
+    ['500万Tokens（每模型50万）', '500万Tokens'],
+    ['500万Tokens（30天有效）', '500万Tokens（30天有效）'],
+    ['2500万Tokens（30天有效）', '2500万Tokens·30天有效'],
+    ['每日50灵感值（约200张图）', '每日50灵感值≈200张图'],
+    ['每天5次免费生成3D模型（Hy3D 3.6）', '每天5次3D模型生成'],
+    ['1个月Ultra订阅 + 20000 Credits', 'Ultra订阅1个月+2万Credits'],
+    ['免费试用包/月（数额不固定）', '试用包/月（数额不固定）'],
+    ['60~100积分/天 + 新人300', '60~100积分/天+新人300'],
+    ['新人1000 + 100积分/天', '新人1000+100积分/天'],
+    ['100积分/天 + 新用户限时300积分 + 邀请最高2000积分', '100积分/天+新人300+邀请'],
+    ['10亿Token（新用户）', '新户10亿Token'],
+    ['1000万Tokens（新用户实名）', '新户1000万Tokens（实名）'],
+    ['累计1000+积分', '累计1000+积分'],
+    ['本地转写1次/天（最长30分钟）', '本地转写1次/天（30分钟）'],
+    ['50次/天（免输入与输出费用）', '50次/天（输入输出不计费）'],
+    ['每日10000 Neurons 算力点（按日刷新）', '每日10000Neurons'],
+    ['8点/天 + 新手100点', '8点/天+新手100点'],
+    ['12款零价格模型（11-27 官方名单，动态增减）', '12款零价格模型'],
+    ['0元/百万tokens', '0元/百万tokens'],
+  ])
+
+  // 语义压缩：人工表优先 → 兜底通用规则（去空格/去括号/多段贪心，永不产生省略号）
+  const shortCredit = (cv) => {
+    const raw = String(cv || '以官方页面为准').replace(/\s+/g, ' ').trim()
+    if (CREDIT_COMPACT.has(raw)) return CREDIT_COMPACT.get(raw)
+    // 兜底：去空格；≤16 直接用；>16 去括号取主体，再贪心取段
+    let s = raw.replace(/\s+/g, '')
+    if (s.length <= 16) return s
+    const m = /^([^（(]*)（([^）]*)）(.*)$/.exec(s)
+    let kept = ''
+    if (m) {
+      if (m[2].length <= 6 && (m[3] || m[1].length > 16)) { kept = `（${m[2]}）`; s = m[1] + m[3] }
+      else s = m[1] + m[3]
+    }
+    if (s.length <= 16) return s + kept
+    const parts = s.split('+')
+    let core = ''
+    for (const p of parts) {
+      if (!core) { core = p.slice(0, 16); if (p.length > 16) break; continue }
+      if (core.length + 1 + p.length <= 16) core += '+' + p
+      else break
+    }
+    return (core + (core.length <= 12 && kept ? kept : '')).slice(0, 18)
+  }
+  // 日期精简：2026-12-31 → ·至12月31日（省 8 字）
+  const shortDate = (exp) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(exp || ''))
+    return m ? `·至${m[2]}月${m[3]}日` : ''
+  }
+  // 同平台多条 → 从 title 提取区分关键词（2026-12-03 用户反馈：不能出现看不出区别的重复行）
+  const VAR_RULES = [
+    ['每日签到', '签到'], ['签到', '签到'], ['每月基础', '月度基础'],
+    ['成长计划', '任务'], ['教育公益', '教师版'], ['限免', '限免额度'],
+    ['新用户注册', '新户'], ['注册礼包', '新户'], ['学生认证', '学生认证'],
+    ['电商认证', '电商认证'], ['桌面端', '桌面端激活'], ['每日积分', '每日发放'],
+    ['激励计划', '开发者激励'], ['Notebook', 'GPU算力'],
+    ['视觉位', '视觉生图视频'], ['SparkAudio', '语音基座'],
+    ['X2.6', 'X2.6大模型'], ['限时免费位', '模型限免位'],
+    ['Developer Pass', '开源贡献'], ['Qwen3.8', 'Qwen免额'], ['体验版', '体验版'],
+  ]
+  const variantTag = (a) => {
+    const t = String(a.title || '')
+    for (const [k, tag] of VAR_RULES) if (t.includes(k)) return tag
+    return ''
+  }
+  const platCntMap = {}
+  for (const a of sorted) platCntMap[a.platform] = (platCntMap[a.platform] || 0) + 1
+  const seenMap = {}
+  const platDisp = (a) => {
+    const p = String(a.platform).replace(/\s+/g, '')
+    if (platCntMap[a.platform] === 1) return p
+    seenMap[a.platform] = (seenMap[a.platform] || 0) + 1
+    const tag = variantTag(a)
+    return tag ? `${p}·${tag}` : `${p}·${seenMap[a.platform]}`
+  }
+
+  // 分组（视频+图片合并为「图片·视频创作」；组内超 300 字自动续批）
+  const GROUPS = ['模型API额度', '对话积分', '云服务器·算力', 'Agent搭建额度', '图片·视频创作']
+  const groupOf = (a) => {
+    if (a.category === '视频生成' || a.category === '图片生成') return '图片·视频创作'
+    return GROUPS.includes(a.category) ? a.category : '其他'
+  }
+  const byGroup = {}
+  for (const g of GROUPS) byGroup[g] = []
+  for (const a of sorted) (byGroup[groupOf(a)] || (byGroup[groupOf(a)] = [])).push(a)
+
+  const batches = []
+  let no = 1
+  for (const g of GROUPS) {
+    const items = byGroup[g] || []
+    if (!items.length) continue
+    let cur = [], curLen = 0
+    const flush = (title) => {
+      const text = `【${title}】\n` + cur.join('\n')
+      batches.push({ title, text, chars: text.length })
+      cur = []; curLen = 0
+    }
+    for (const a of items) {
+      const ln = `${no}${platDisp(a)}｜${shortCredit(a.credit_value)}${shortDate(a.expires_at)}`
+      if (cur.length && curLen + ln.length + 1 > cap) flush(g)
+      if (!cur.length) curLen += g.length + 3
+      cur.push(ln); curLen += ln.length + 1
+      no++
+    }
+    if (cur.length) flush(g)
+  }
+  // 孤行批（≤2 行）处理（12-03 用户反馈：批04 单行太孤单）：
+  // ① 能并入前批则并入；② 并不下（超字数）→ 从前批尾部拉行进来凑到 ≥3 行，编号全局连续不受影响
+  for (let i = batches.length - 1; i >= 1; i--) {
+    const b = batches[i], prev = batches[i - 1]
+    const bLines = b.text.split('\n').length - 1
+    if (bLines > 2) continue
+    const tail = b.text.split('\n').slice(1)
+    const merged = `${prev.text}\n${tail.join('\n')}`
+    if (merged.length <= cap + 6) {
+      batches[i - 1] = { title: prev.title, text: merged, chars: merged.length }
+      batches.splice(i, 1)
+    } else {
+      const prevLines = prev.text.split('\n').slice(1)
+      while (prevLines.length > 3 && tail.length < 3) tail.unshift(prevLines.pop())
+      const prevText = `【${prev.title}】\n` + prevLines.join('\n')
+      const bText = `【${prev.title}·续】\n` + tail.join('\n')
+      batches[i - 1] = { title: prev.title, text: prevText, chars: prevText.length }
+      batches[i] = { title: prev.title + '·续', text: bText, chars: bText.length }
+    }
+  }
+
+  // 写文件：每批一个 txt + 总览（先清理旧批次文件，避免改名/合并后残留）
+  const listDir = path.join(outDir, `${dateTag}-全量清单-分批`)
+  fs.mkdirSync(listDir, { recursive: true })
+  for (const f of fs.readdirSync(listDir)) {
+    if (/^批\d/.test(f)) { try { fs.unlinkSync(path.join(listDir, f)) } catch { /* 忽略 */ } }
+  }
+  batches.forEach((b, i) => {
+    const f = path.join(listDir, `批${String(i + 1).padStart(2, '0')}-${b.title}.txt`)
+    fs.writeFileSync(f, b.text + '\n规则以官方页面为准。\n', 'utf8')
   })
-  const p = path.join(outDir, `${dateTag}-全量清单.txt`)
-  fs.writeFileSync(p, header + '\n' + lines.join('\n') + '\n规则以各家官方公告为准。\n', 'utf8')
-  console.log('全量清单 ->', p, `(${lines.length} 项)`)
+  const overview = [
+    `全量清单分批版（共 ${no - 1} 项 / ${batches.length} 批，每批 ≤300 字可单发评论区）：`,
+    '',
+    ...batches.map((b, i) => `批${String(i + 1).padStart(2, '0')} ${b.title}（${b.chars} 字）：文件 批${String(i + 1).padStart(2, '0')}-${b.title}.txt`),
+    '',
+    '建议发布顺序：按批号依次发评论；编号连续（1~' + (no - 1) + '），跨批可对照。',
+    '规则以官方页面为准。',
+  ].join('\n')
+  const ov = path.join(listDir, '00-发布说明.txt')
+  fs.writeFileSync(ov, overview + '\n', 'utf8')
+  // 兼容旧引用：主清单文件改写为指向分批目录的说明
+  const legacy = path.join(outDir, `${dateTag}-全量清单.txt`)
+  fs.writeFileSync(legacy,
+    `（评论区单条约 300 字上限，完整清单已按类型拆成 ${batches.length} 批）\n目录：小红书分享/${dateTag}-全量清单-分批/\n共 ${no - 1} 项，按批号依次发布即可；各批内容见对应 txt。\n`,
+    'utf8')
+  console.log(`全量清单分批 -> ${listDir} (${no - 1} 项 / ${batches.length} 批)`)
+  batches.forEach((b, i) => console.log(`  批${String(i + 1).padStart(2, '0')} ${b.title}: ${b.chars} 字${b.chars > 300 ? ' !!超限' : ''}`))
 }
