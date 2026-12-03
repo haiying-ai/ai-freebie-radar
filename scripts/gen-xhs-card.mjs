@@ -667,8 +667,9 @@ SHOW_REAL = false
   // 压掉空格但保留全名，避免「讯飞 Loomy」与「讯飞星火」都缩成「讯飞」
   const short = (p) => String(p || '').trim().replace(/\s+/g, '')
   const line = m2.picks.map((a, i) => `${i + 1}${/^\d/.test(short(a.platform)) ? ' ' : ''}${short(a.platform)}`).join('，')
+  // 2026-12-03 用户定稿：评论区固定补一句入群查看完整活动清单（站内群聊，配合官方关联群卡片，无站外链接）
   const side = path.join(outDir, `${dateTag}-对照表.txt`)
-  fs.writeFileSync(side, line + '\n', 'utf8')
+  fs.writeFileSync(side, line + '\n完整活动清单已同步到群聊，入群随时查看📊\n', 'utf8')
   console.log('对照表 ->', side)
   console.log('  ' + line)
 }
