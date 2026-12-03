@@ -1,0 +1,492 @@
+{
+ "date": "2026-12-03",
+ "totalYuan": 613,
+ "totalExact": 613.2,
+ "activeCount": 82,
+ "pricedCount": 19,
+ "skippedCount": 63,
+ "unpricedIds": [
+  1,
+  2,
+  3,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  25,
+  26,
+  27,
+  28,
+  36,
+  37,
+  46,
+  47,
+  49,
+  52,
+  54,
+  63,
+  75,
+  77,
+  80,
+  83,
+  85,
+  86,
+  88,
+  89,
+  91,
+  94,
+  97,
+  98,
+  99,
+  101,
+  102,
+  103,
+  104,
+  107
+ ],
+ "rule": "只按本站 active 活动求和；代金券/抵扣金按面值（美元×6.66）、积分按官方充值比例、通用 API 固定 Token 按 ¥0.6/百万；产品内专属/按次/动态/会员/GPU/无单价积分不计价。区间取下限。",
+ "unitPrices": {
+  "usdCny": 6.66,
+  "tokenPerMillion": 0.6,
+  "monkeyCodePoint": 0.005
+ },
+ "source": "本站 data/activities.json（status=active）逐条按官方单价测算，非 aihot 汇总值",
+ "items": [
+  {
+   "id": 19,
+   "platform": "阿里云百炼",
+   "yuan": 42.0,
+   "basis": "阿里云百炼 7000 万~1 亿 Tokens，按 ¥0.6/百万保守取 7000 万"
+  },
+  {
+   "id": 21,
+   "platform": "火山引擎",
+   "yuan": 3.0,
+   "basis": "火山引擎 500 万 Tokens × ¥0.6/百万"
+  },
+  {
+   "id": 22,
+   "platform": "腾讯云 TokenHub",
+   "yuan": 0.6,
+   "basis": "腾讯云 TokenHub 各 100 万 Tokens（1 年），按 100 万计"
+  },
+  {
+   "id": 29,
+   "platform": "硅基流动",
+   "yuan": 16.0,
+   "basis": "硅基流动实名认证 16 元代金券，按面值"
+  },
+  {
+   "id": 30,
+   "platform": "智谱AI BigModel",
+   "yuan": 12.0,
+   "basis": "智谱 BigModel 2000 万 Tokens × ¥0.6/百万"
+  },
+  {
+   "id": 31,
+   "platform": "百度千帆",
+   "yuan": 0.6,
+   "basis": "百度千帆 100 万/模型 Tokens，按 100 万计"
+  },
+  {
+   "id": 32,
+   "platform": "Kimi开放平台",
+   "yuan": 15.0,
+   "basis": "Kimi 开放平台 15 元代金券，按面值"
+  },
+  {
+   "id": 33,
+   "platform": "趋动云",
+   "yuan": 70.0,
+   "basis": "趋动云 70~210 元算力金，保守取下限 70 元"
+  },
+  {
+   "id": 34,
+   "platform": "AutoDL",
+   "yuan": 10.0,
+   "basis": "AutoDL 10 元体验金，按面值"
+  },
+  {
+   "id": 40,
+   "platform": "京东云",
+   "yuan": 3.0,
+   "basis": "京东云 500 万 Tokens × ¥0.6/百万"
+  },
+  {
+   "id": 42,
+   "platform": "DeepSeek",
+   "yuan": 3.0,
+   "basis": "DeepSeek 500 万 Tokens（30 天）× ¥0.6/百万"
+  },
+  {
+   "id": 44,
+   "platform": "腾讯云 ADP",
+   "yuan": 30.0,
+   "basis": "腾讯云 ADP 5000 万 Tokens × ¥0.6/百万"
+  },
+  {
+   "id": 55,
+   "platform": "移动云 MoMA",
+   "yuan": 15.0,
+   "basis": "移动云 MoMA 2500 万 Tokens（30 天）× ¥0.6/百万"
+  },
+  {
+   "id": 58,
+   "platform": "美团 LongCat",
+   "yuan": 6.0,
+   "basis": "美团 LongCat 1000 万 Tokens（新用户实名）× ¥0.6/百万"
+  },
+  {
+   "id": 66,
+   "platform": "腾讯云 EdgeOne Makers",
+   "yuan": 0.3,
+   "basis": "腾讯云 EdgeOne Makers 每月 50 万 Tokens，与官方公示 ≈¥0.3 一致"
+  },
+  {
+   "id": 70,
+   "platform": "阿里云 云工开物",
+   "yuan": 300.0,
+   "basis": "阿里云云工开物 300 元/年抵扣金，按面值"
+  },
+  {
+   "id": 72,
+   "platform": "360纳米 Work",
+   "yuan": 60.0,
+   "basis": "360 纳米 Work 1 亿 Token（新用户）× ¥0.6/百万"
+  },
+  {
+   "id": 74,
+   "platform": "讯飞星火",
+   "yuan": 1.2,
+   "basis": "讯飞星火个人 200 万 Tokens（1 年），保守取个人档 × ¥0.6/百万"
+  },
+  {
+   "id": 79,
+   "platform": "MonkeyCode",
+   "yuan": 25.5,
+   "basis": "长亭 MonkeyCode 每日签到 100 积分 + 新人/邀请 5000 积分，按官方 10 元=2000 积分（¥0.005/积分）"
+  }
+ ],
+ "skipped": [
+  {
+   "id": 1,
+   "platform": "WorkBuddy",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 2,
+   "platform": "WorkBuddy",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 3,
+   "platform": "WorkBuddy",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 6,
+   "platform": "Trae",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 7,
+   "platform": "Trae",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 8,
+   "platform": "Trae",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 9,
+   "platform": "MiniMax Code",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 10,
+   "platform": "千问办公 QwenWork",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 11,
+   "platform": "豆包工作",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 12,
+   "platform": "华为 CodeArts Agent",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 13,
+   "platform": "讯飞 AStudio",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 14,
+   "platform": "AtomCode",
+   "reason": "AtomCode 7 天 Lite 权益为会员订阅，暂不折价"
+  },
+  {
+   "id": 23,
+   "platform": "魔搭社区",
+   "reason": "魔搭 GPU 36 小时/月为算力时长，本站口径暂不折价"
+  },
+  {
+   "id": 24,
+   "platform": "魔搭社区",
+   "reason": "魔搭 AMD GPU 100~1000 小时为算力时长，本站口径暂不折价"
+  },
+  {
+   "id": 25,
+   "platform": "Coze 扣子",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 26,
+   "platform": "可灵AI",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 27,
+   "platform": "即梦AI",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 28,
+   "platform": "海螺AI",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 35,
+   "platform": "Oracle Cloud",
+   "reason": "Oracle 永久免费服务器为基础设施，暂不折价"
+  },
+  {
+   "id": 36,
+   "platform": "熙娱AI",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 37,
+   "platform": "商汤 SenseNova",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 39,
+   "platform": "讯飞星火",
+   "reason": "10 亿 Tokens 限期包（31 天），仅限产品内，按 aihot 口径不折价"
+  },
+  {
+   "id": 45,
+   "platform": "智谱 ZCode",
+   "reason": "每日 3 亿/5 亿 Tokens 为动态日额度，不折价"
+  },
+  {
+   "id": 46,
+   "platform": "Qoder（阿里）",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 47,
+   "platform": "通义万相",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 48,
+   "platform": "微信小程序成长计划",
+   "reason": "10 亿 Token + 10 万张生图为申请制、6 个月限期，不折价"
+  },
+  {
+   "id": 49,
+   "platform": "金山 WPS 灵犀",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 52,
+   "platform": "百度飞桨 AI Studio",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 53,
+   "platform": "LLMTR",
+   "reason": "每日最高 500 万/模型为动态上限，不折价"
+  },
+  {
+   "id": 54,
+   "platform": "Inferbase",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 63,
+   "platform": "WorkBuddy",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 64,
+   "platform": "腾讯云 Cloud Studio",
+   "reason": "Cloud Studio 每月 1 万分钟 GPU 为算力时长，暂不折价"
+  },
+  {
+   "id": 67,
+   "platform": "英伟达 NIM",
+   "reason": "40 个免费端点不限 Token，动态名单，不折价"
+  },
+  {
+   "id": 68,
+   "platform": "云知声 U Plan",
+   "reason": "积分/语音包无公示单价，不折价"
+  },
+  {
+   "id": 71,
+   "platform": "Kaggle",
+   "reason": "Kaggle 每周 30 小时 GPU 为算力时长，暂不折价"
+  },
+  {
+   "id": 75,
+   "platform": "讯飞 Loomy",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 76,
+   "platform": "讯飞星火",
+   "reason": "8 个限免位为 ¥0 长期能力，不折价"
+  },
+  {
+   "id": 77,
+   "platform": "WorkBuddy",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 78,
+   "platform": "OpenCode",
+   "reason": "零价格模型为动态名单，不折价"
+  },
+  {
+   "id": 80,
+   "platform": "CodeGeeX",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 82,
+   "platform": "无问芯穹",
+   "reason": "兑换码限期包 12-09 清零 + 每日动态额度，不折价"
+  },
+  {
+   "id": 83,
+   "platform": "智谱AI BigModel",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 84,
+   "platform": "AtomCode CodingPlan",
+   "reason": "AtomCode CodingPlan 限时名额为会员订阅，暂不折价"
+  },
+  {
+   "id": 85,
+   "platform": "CodeBuddy",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 86,
+   "platform": "Cloudflare Workers AI",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 88,
+   "platform": "华为 DevEco Code",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 89,
+   "platform": "腾讯 Miora",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 91,
+   "platform": "腾讯混元",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 92,
+   "platform": "Qoder（阿里）",
+   "reason": "Qoder 1 个月 Ultra 订阅为会员权益，暂不折价"
+  },
+  {
+   "id": 94,
+   "platform": "海螺AI（MiniMax Design）",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 95,
+   "platform": "千问办公 QwenWork",
+   "reason": "千问办公 1 个月会员为会员权益，暂不折价"
+  },
+  {
+   "id": 96,
+   "platform": "千问办公 QwenWork",
+   "reason": "千问办公 30 天会员为会员权益，暂不折价"
+  },
+  {
+   "id": 97,
+   "platform": "秒悟 Meoo（阿里云）",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 98,
+   "platform": "PhanthyWork（范式智能）",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 99,
+   "platform": "秘塔AI 全民开机",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 100,
+   "platform": "移动云 MobileClaw",
+   "reason": "每日 100 万 Token 仅限产品内使用，官方明确不按 API 价折价"
+  },
+  {
+   "id": 101,
+   "platform": "海绵音乐",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 102,
+   "platform": "ACE Music",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 103,
+   "platform": "EKHOS AI",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 104,
+   "platform": "百度文心",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 105,
+   "platform": "智谱 GLM Coding Plan",
+   "reason": "智谱 GLM Coding Plan 2000 积分 7 天卡无公示单价，不折价"
+  },
+  {
+   "id": 106,
+   "platform": "腾讯云开发 CloudBase",
+   "reason": "10 亿 Token + 10 万张生图为 6 个月限期大额包，不折价"
+  },
+  {
+   "id": 107,
+   "platform": "哔哩哔哩 Index-Translate",
+   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  }
+ ],
+ "generatedAt": "2026-12-03T02:55:24+00:00"
+}

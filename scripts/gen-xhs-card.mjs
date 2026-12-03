@@ -245,37 +245,20 @@ const d = now.getUTCDate()
 const week = ['日', '一', '二', '三', '四', '五', '六'][now.getUTCDay()]
 const dateStr = `${String(y).slice(2)}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')}`
 const dateCn = `${m}月${d}日`
+const todayTag = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 
-// ---- 当日可领折合人民币：优先在线刷新 aihot.news，失败回退本地缓存 data/aihot.json ----
-// 口径来自 aihot.news/free-tokens：按官方价折成人民币（1 美元≈6.66 元），暂不折价项不计。
-const aihotPath = new URL('../data/aihot.json', import.meta.url)
-let dailyValue = null
-try { dailyValue = JSON.parse(fs.readFileSync(aihotPath, 'utf8')) } catch {}
-try {
-  const html = await new Promise(resolve => {
-    const req = https.get('https://aihot.news/free-tokens',
-      { headers: { 'User-Agent': 'xhs-card-gen' }, timeout: 6000 }, res => {
-        res.setEncoding('utf8')
-        let b = ''
-        res.on('data', c => (b += c))
-        res.on('end', () => resolve(b))
-      })
-    req.on('timeout', () => { req.destroy(); resolve('') })
-    req.on('error', () => resolve(''))
-  })
-  const mm = html.match(/共\s*(\d+)\s*项[^（(]*[（(]可折算\s*[¥￥](\d+)/)
-  if (mm) {
-    const tag = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-    dailyValue = { ...(dailyValue || {}), date: tag, totalYuan: +mm[2], itemCount: +mm[1],
-      sourceUrl: 'https://aihot.news/free-tokens', mdUrl: 'https://aihot.news/free-tokens.md' }
-    fs.writeFileSync(aihotPath, JSON.stringify(dailyValue, null, 1), 'utf8')
-    console.log(`[xhs] aihot 当日折合 ¥${dailyValue.totalYuan}（${dailyValue.itemCount} 项）`)
-  }
-} catch (e) { console.error('[xhs] aihot 刷新失败，用本地缓存：' + e.message) }
+// ---- 当日可领折合人民币（2026-12-03 用户定稿 v2）：读 data/valuation.json ——
+// 只按「本站已收录且 status=active」的活动逐条按官方单价测算（scripts/valuation.py 生成），
+// 不照抄 aihot.news 的汇总值；活动转 expired/offline 后合计自动下降，新增活动补规则后计入。
+const valPath = new URL('../data/valuation.json', import.meta.url)
+let valuation = null
+try { valuation = JSON.parse(fs.readFileSync(valPath, 'utf8')) } catch {}
+// 当日快照日期与图不一致时（跨天）不展示旧值
+const valValid = valuation && valuation.date === todayTag && typeof valuation.totalYuan === 'number'
+if (valValid) console.log(`[xhs] 本站自测当日折合 ¥${valuation.totalYuan}（active ${valuation.activeCount} / 计价 ${valuation.pricedCount}）`)
 
 // ---- 选条：聚焦当日新增 / 当日更新（2026-12-03 用户要求）----
 // 同平台只保留一条；当日新增优先，其余按最近更新补足到 6 条。
-const todayTag = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 const isNewToday = a => String(a.created_at || '').slice(0, 10) === todayTag
   || String(a.last_updated || '').slice(0, 10) === todayTag
 const pickedPlat = new Set()
@@ -388,28 +371,33 @@ function dlBuf(url, timeoutMs = 6000) {
   })
 }
 const LOGO_CACHE_DIR = 'assets/logos'
+// 品牌色徽章兜底（favicon 缺失时）：圆角块 + 白色首字
+function drawBadge(a, lx, ly, LS) {
+  const raw = String(a.platform || '?').trim()
+  const ch = raw.charAt(0).toUpperCase()
+  ctx.fillStyle = brandColor(a.platform + ' ' + a.title)
+  roundRect(ctx, lx, ly, LS, LS, 10); ctx.fill()
+  ctx.fillStyle = '#ffffff'
+  ctx.font = F(22, '800')
+  ctx.textAlign = 'center'
+  ctx.fillText(ch, lx + LS / 2, ly + LS / 2 + 8)
+  ctx.textAlign = 'left'
+}
+// 本地图标映射（scripts/build-logos.py 产出）：平台名 -> {file, color, dark_bg}
+let LOGO_META = new Map()
+try {
+  const metaRaw = JSON.parse(fs.readFileSync(new URL('../data/platform-logos.json', import.meta.url), 'utf8'))
+  for (const [k, v] of Object.entries(metaRaw)) LOGO_META.set(k, v)
+} catch {}
 async function loadLogos(picks) {
   fs.mkdirSync(LOGO_CACHE_DIR, { recursive: true })
-  const domains = [...new Set(picks.map(logoDomain).filter(Boolean))]
+  const files = [...new Set(picks.map(a => LOGO_META.get(String(a.platform || ''))?.file).filter(Boolean))]
   const map = new Map()
-  await Promise.all(domains.map(async d => {
-    const cache = path.join(LOGO_CACHE_DIR, `${d.replace(/[^a-z0-9.-]/gi, '_')}.png`)
-    let buf = null
-    try { if (fs.existsSync(cache)) buf = fs.readFileSync(cache) } catch {}
-    if (!buf || buf.length < 150) {
-      for (const url of [`https://favicon.im/${d}?larger=true`, `https://api.iowen.cn/favicon/${d}.png`]) {
-        buf = await dlBuf(url)
-        // favicon.im 会返回 SVG / ICO，node-canvas 无法解析，跳过走徽章兜底
-        if (buf && (buf[0] === 0x3c || buf.slice(0, 4).toString('hex') === '00000100')) buf = null
-        if (buf && buf.length > 150) { try { fs.writeFileSync(cache, buf) } catch {}; break }
-        buf = null
-      }
-    }
-    if (buf) {
-      try { map.set(d, await loadImage(buf)) } catch { map.set(d, null) }
-    } else {
-      map.set(d, null) // null = 已尝试失败，走字母块兜底
-    }
+  await Promise.all(files.map(async f => {
+    const p = path.join(LOGO_CACHE_DIR, f)
+    try {
+      if (fs.existsSync(p)) map.set(f, await loadImage(p))
+    } catch { /* 单个图标失败走徽章兜底 */ }
   }))
   return map
 }
@@ -446,44 +434,55 @@ for (let i = 1; i <= 4; i++) {
 ctx.fillStyle = '#ff5e8c'
 ctx.beginPath(); ctx.arc(96, 132, 12, 0, Math.PI * 2); ctx.fill()
 
-// 标语（不写日期，避免长尾分发时显得过期）+ 标题
+// 标语（不写日期，避免长尾分发时显得过期）+ 标题（2026-12-03 v2 用户定稿：今日新上的AI资源）
 ctx.fillStyle = '#ff5e8c'
 ctx.font = F(34, '800')
 ctx.fillText('每天早上更新 · AI资源动态', 82, 208)
 ctx.fillStyle = '#ffffff'
 ctx.font = F(76, '800')
-ctx.fillText('今天的AI资源', 82, 296)
+ctx.fillText('今日新上的AI资源', 82, 296)
 ctx.fillStyle = '#8b98b8'
 ctx.font = F(30)
 ctx.fillText('每天人工核对 · 规则以官方页面为准', 82, 352)
 
-// 顶部价值条（2026-12-03 用户定稿）：醒目展示当日可领折合人民币，右侧保留统计
+// 右上角价值徽章（2026-12-03 v2 用户定稿：¥N 移到右上角，与标题同行不抢主视觉）
+const hasVal = valValid && valuation.totalYuan > 0
+if (hasVal) {
+  const label = '今日可领折合'
+  ctx.font = F(22, '700')
+  const lw = ctx.measureText(label).width
+  ctx.font = F(50, '800')
+  const vw = ctx.measureText(`¥${valuation.totalYuan}`).width
+  const bw = Math.max(lw, vw) + 72
+  const bx = 998 - bw, by = 172
+  ctx.fillStyle = 'rgba(255,215,106,.14)'
+  roundRect(ctx, bx, by, bw, 108, 20); ctx.fill()
+  ctx.strokeStyle = 'rgba(255,215,106,.45)'
+  ctx.lineWidth = 2
+  roundRect(ctx, bx, by, bw, 108, 20); ctx.stroke()
+  ctx.textAlign = 'center'
+  ctx.fillStyle = '#e6d9b0'
+  ctx.font = F(22, '700')
+  ctx.fillText(label, bx + bw / 2, by + 34)
+  ctx.fillStyle = '#ffd76a'
+  ctx.font = F(50, '800')
+  ctx.fillText(`¥${valuation.totalYuan}`, bx + bw / 2, by + 84)
+  ctx.textAlign = 'left'
+}
+
+// 三栏统计条（2026-12-03 v2 用户定稿：还原 进行中活动 / 覆盖平台 / 收录总数）
 ctx.fillStyle = 'rgba(255,94,140,.13)'
 roundRect(ctx, 82, 396, 916, 112, 18); ctx.fill()
-if (dailyValue && dailyValue.totalYuan) {
-  ctx.fillStyle = '#ffd76a'
-  ctx.font = F(58, '800')
-  ctx.fillText(`¥${dailyValue.totalYuan}`, 118, 458)
-  ctx.fillStyle = '#e6eaf2'
-  ctx.font = F(21, '700')
-  ctx.fillText('今天还能领 · 折合人民币', 118, 490)
-  ctx.strokeStyle = 'rgba(255,255,255,.16)'
-  ctx.lineWidth = 2
-  ctx.beginPath(); ctx.moveTo(440, 420); ctx.lineTo(440, 484); ctx.stroke()
-  const stats = [['进行中活动', actives.length], ['收录总数', activities.length]]
-  stats.forEach(([label, val], i) => {
-    const x = 480 + i * 260
-    ctx.fillStyle = '#ffffff'; ctx.font = F(42, '800'); ctx.fillText(String(val), x, 458)
-    ctx.fillStyle = '#8b98b8'; ctx.font = F(22); ctx.fillText(label, x, 490)
-  })
-} else {
-  const stats = [['进行中活动', actives.length], ['覆盖平台', platCnt], ['收录总数', activities.length]]
-  stats.forEach(([label, val], i) => {
-    const x = 82 + 36 + i * 300
-    ctx.fillStyle = '#ffffff'; ctx.font = F(44, '800'); ctx.fillText(String(val), x, 458)
-    ctx.fillStyle = '#8b98b8'; ctx.font = F(23); ctx.fillText(label, x, 490)
-  })
-}
+const stats = [['进行中活动', actives.length], ['覆盖平台', platCnt], ['收录总数', activities.length]]
+stats.forEach(([label, val], i) => {
+  const x = 82 + 36 + i * 300
+  ctx.fillStyle = '#ffffff'
+  ctx.font = F(44, '800')
+  ctx.fillText(String(val), x, 458)
+  ctx.fillStyle = '#8b98b8'
+  ctx.font = F(23)
+  ctx.fillText(label, x, 490)
+})
 
 // 今日新增 6 条
 ctx.fillStyle = '#ff5e8c'
@@ -522,46 +521,36 @@ picks.forEach((a, i) => {
   const yy = 612 + i * 104
   ctx.fillStyle = 'rgba(255,255,255,.05)'
   roundRect(ctx, 82, yy, 916, 86, 14); ctx.fill()
-  // 序号角标
-  ctx.fillStyle = 'rgba(255,94,140,.9)'
-  roundRect(ctx, 102, yy + 24, 38, 38, 10); ctx.fill()
-  ctx.fillStyle = '#ffffff'
-  ctx.font = F(24, '800')
-  ctx.fillText(String(i + 1), 112, yy + 51)
-  // 平台定位：--logo 模式画 logo 图标（白色底托，favicon 拉不到画首字母块）；否则画品类化定位词
+  // 平台图标（2026-12-03 v2 用户定稿：编号角标取消——图上已显示图标，编号重复）
   const pl = maskPlatform(a)
-  if (LOGO_MODE) {
-    const d = logoDomain(a)
-    const img = d ? LOGO_MAP.get(d) : undefined
-    const lx = 150, ly = yy + 21, LS = 44
-    ctx.fillStyle = 'rgba(255,255,255,.92)'
-    roundRect(ctx, lx, ly, LS, LS, 10); ctx.fill()
+  const meta = LOGO_META.get(String(a.platform || '')) || null
+  const lx = 102, ly = yy + 21, LS = 44
+  if (LOGO_MODE && meta && meta.file) {
+    // 真实图标：白色/近白图形垫品牌色深底，其余垫白托，视觉对标参考笔记
+    if (meta.dark_bg) {
+      ctx.fillStyle = meta.color || brandColor(a.platform + ' ' + a.title)
+      roundRect(ctx, lx, ly, LS, LS, 10); ctx.fill()
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,.92)'
+      roundRect(ctx, lx, ly, LS, LS, 10); ctx.fill()
+    }
+    const img = LOGO_MAP.get(meta.file)
     if (img) {
       ctx.save()
       roundRect(ctx, lx, ly, LS, LS, 10); ctx.clip()
-      ctx.drawImage(img, lx, ly, LS, LS)
+      // 内容已裁边放大到画布 88%，这里留 6% 内边距画
+      const pad = Math.round(LS * 0.06)
+      ctx.drawImage(img, lx + pad, ly + pad, LS - pad * 2, LS - pad * 2)
       ctx.restore()
     } else {
-      // 彩色品牌徽章兜底：品牌色圆角块 + 白色首字，视觉上与参考笔记的彩色 logo 一致
-      const raw = String(a.platform || '?').trim()
-      const ch = raw.charAt(0).toUpperCase()
-      ctx.fillStyle = brandColor(a.platform + ' ' + a.title)
-      roundRect(ctx, lx, ly, LS, LS, 10); ctx.fill()
-      ctx.fillStyle = '#ffffff'
-      ctx.font = F(22, '800')
-      ctx.textAlign = 'center'
-      ctx.fillText(ch, lx + LS / 2, ly + LS / 2 + 8)
-      ctx.textAlign = 'left'
+      drawBadge(a, lx, ly, LS)
     }
   } else {
-    ctx.fillStyle = '#a5b4fc'
-    ctx.font = F(24, '700')
-    ctx.fillText(clipW(ctx, pl.text, 460), 158, yy + 35)
+    drawBadge(a, lx, ly, LS)
   }
   ctx.fillStyle = '#e6eaf2'
   ctx.font = F(26)
-  if (LOGO_MODE) ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 430), 206, yy + 51)
-  else ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 470), 158, yy + 70)
+  ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 480), 158, yy + 51)
   // 额度（右侧按像素宽度自动折行，最多 3 行，尽量完整显示）
   const credit = sanitize(String(a.credit_value || '免费').replace(/\s+/g, ' ').trim())
   const CW = 330
@@ -679,7 +668,7 @@ SHOW_REAL = false
 //    让粉丝不出小红书就能看到完整权益；纯文本、无链接、无二维码。
 {
   const header = `今天还能领 ${actives.length} 项` +
-    (dailyValue && dailyValue.totalYuan ? `（按官方价折合约 ¥${dailyValue.totalYuan}）` : '')
+    (valValid && valuation.totalYuan > 0 ? `（按官方价折合约 ¥${valuation.totalYuan}）` : '')
   const lines = [...actives].sort((a, b) => a.id - b.id).map((a, i) => {
     const exp = a.expires_at ? ` · 至 ${String(a.expires_at).slice(0, 10)}` : ''
     const cv = String(a.credit_value || '以官方页面为准').replace(/\s+/g, ' ').trim()

@@ -1,0 +1,418 @@
+{
+ "360纳米 Work": {
+  "file": "360纳米_Work.png",
+  "color": "#1FA8FF",
+  "glyph": "3",
+  "source": "favicon:360.com"
+ },
+ "ACE Music": {
+  "file": "ACE_Music.png",
+  "color": "#8B5CF6",
+  "glyph": "海",
+  "source": "aihot:https://acemusic.ai/public/assets/apple-touch-icon.png?v=2"
+ },
+ "AtomCode": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "AI",
+  "source": "badge-only（favicon 源仅回占位符，用品牌色徽章）"
+ },
+ "AtomCode CodingPlan": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "AI",
+  "source": "badge-only（favicon 源仅回占位符，用品牌色徽章）"
+ },
+ "AutoDL": {
+  "file": "AutoDL.png",
+  "color": "#5B6B9E",
+  "glyph": "算",
+  "source": "favicon:autodl.com"
+ },
+ "Cloudflare Workers AI": {
+  "file": "Cloudflare_Workers_AI.png",
+  "color": "#F38020",
+  "glyph": "C",
+  "source": "aihot:https://www.cloudflare.com/favicon.ico"
+ },
+ "CodeBuddy": {
+  "file": "CodeBuddy.svg",
+  "color": "#07C160",
+  "glyph": "W",
+  "source": "favicon:copilot.tencent.com"
+ },
+ "CodeGeeX": {
+  "file": "CodeGeeX.png",
+  "color": "#5B6B9E",
+  "glyph": "AI",
+  "source": "favicon:codegeex.cn"
+ },
+ "Coze 扣子": {
+  "file": "Coze_扣子.png",
+  "color": "#228BE6",
+  "glyph": "扣",
+  "source": "favicon:coze.cn"
+ },
+ "DeepSeek": {
+  "file": "DeepSeek.png",
+  "color": "#4DABF7",
+  "glyph": "D",
+  "source": "favicon:deepseek.com"
+ },
+ "EKHOS AI": {
+  "file": "EKHOS_AI.png",
+  "color": "#8B5CF6",
+  "glyph": "海",
+  "source": "aihot:https://ekhos.ai/wp-content/uploads/2024/06/favicon.png"
+ },
+ "Inferbase": {
+  "file": "Inferbase.png",
+  "color": "#5B6B9E",
+  "glyph": "AI",
+  "source": "favicon:inferbase.com"
+ },
+ "Kaggle": {
+  "file": "Kaggle.png",
+  "color": "#5B6B9E",
+  "glyph": "算",
+  "source": "favicon:kaggle.com"
+ },
+ "Kimi开放平台": {
+  "file": "Kimi开放平台.png",
+  "color": "#1B1B3A",
+  "glyph": "K",
+  "source": "favicon:moonshot.cn"
+ },
+ "LLMTR": {
+  "file": "LLMTR.png",
+  "color": "#5B6B9E",
+  "glyph": "AI",
+  "source": "favicon:llmtr.com"
+ },
+ "MiniMax Code": {
+  "file": "MiniMax_Code.png",
+  "color": "#7048E8",
+  "glyph": "海",
+  "source": "favicon:minimaxi.com"
+ },
+ "MonkeyCode": {
+  "file": "MonkeyCode.png",
+  "color": "#0EA5E9",
+  "glyph": "M",
+  "source": "aihot-asset:/assets/monkeycode-nGCrLlZ7.webp"
+ },
+ "OpenCode": {
+  "file": "OpenCode.png",
+  "color": "#5B6B9E",
+  "glyph": "AI",
+  "source": "aihot-asset:/assets/opencode-CyPaOCav.webp"
+ },
+ "Oracle Cloud": {
+  "file": "Oracle_Cloud.png",
+  "color": "#F80000",
+  "glyph": "O",
+  "source": "favicon:oracle.com"
+ },
+ "PhanthyWork（范式智能）": {
+  "file": "PhanthyWork_范式智能.png",
+  "color": "#6C5CE7",
+  "glyph": "P",
+  "source": "aihot:https://code.phanthy.com/work/apple-icon.png"
+ },
+ "Qoder（阿里）": {
+  "file": "Qoder_阿里.png",
+  "color": "#FF6A00",
+  "glyph": "阿",
+  "source": "aihot-asset:/assets/qoder-Z3ZKml0Z.webp",
+  "dark_bg": true
+ },
+ "Trae": {
+  "file": "Trae.svg",
+  "color": "#0A0B0D",
+  "glyph": "T",
+  "source": "aihot-css:ft-mark-trae"
+ },
+ "WorkBuddy": {
+  "file": "WorkBuddy.png",
+  "color": "#07C160",
+  "glyph": "W",
+  "source": "aihot-asset:/assets/workbuddy-DlEuV4l9.webp"
+ },
+ "云知声 U Plan": {
+  "file": "云知声_U_Plan.png",
+  "color": "#5B6B9E",
+  "glyph": "云",
+  "source": "aihot:https://maas.unisound.com/icons.png"
+ },
+ "京东云": {
+  "file": "京东云.png",
+  "color": "#E1251B",
+  "glyph": "京",
+  "source": "favicon:jdcloud.com"
+ },
+ "千问办公 QwenWork": {
+  "file": "千问办公_QwenWork.png",
+  "color": "#FF6A00",
+  "glyph": "阿",
+  "source": "favicon:qwen.ai"
+ },
+ "华为 CodeArts Agent": {
+  "file": "华为_CodeArts_Agent.png",
+  "color": "#C7000B",
+  "glyph": "华",
+  "source": "aihot:https://www.huaweicloud.com/favicon.ico"
+ },
+ "华为 DevEco Code": {
+  "file": "华为_DevEco_Code.svg",
+  "color": "#C7000B",
+  "glyph": "华",
+  "source": "favicon:huawei.com"
+ },
+ "即梦AI": {
+  "file": "即梦AI.png",
+  "color": "#3B5BDB",
+  "glyph": "豆",
+  "source": "favicon:jimeng.jianying.com"
+ },
+ "可灵AI": {
+  "file": "可灵AI.png",
+  "color": "#FF4D4F",
+  "glyph": "可",
+  "source": "favicon:klingai.com"
+ },
+ "哔哩哔哩 Index-Translate": {
+  "file": "哔哩哔哩_Index_Translate.png",
+  "color": "#FB7299",
+  "glyph": "哔",
+  "source": "aihot:https://i0.hdslb.com/bfs/static/jinkela/long/images/512.png"
+ },
+ "商汤 SenseNova": {
+  "file": null,
+  "color": "#8C6DFF",
+  "glyph": "商",
+  "source": "badge-only（favicon 源仅回占位符，用品牌色徽章）"
+ },
+ "微信小程序成长计划": {
+  "file": "微信小程序成长计划.png",
+  "color": "#006EFF",
+  "glyph": "腾",
+  "source": "favicon:tcb.cloud.tencent.com"
+ },
+ "无问芯穹": {
+  "file": null,
+  "color": "#2E5BFF",
+  "glyph": "无",
+  "source": "badge-only（favicon 源仅回占位符，用品牌色徽章）"
+ },
+ "智谱 GLM Coding Plan": {
+  "file": "智谱_GLM_Coding_Plan.png",
+  "color": "#4263EB",
+  "glyph": "智",
+  "source": "aihot-asset:/assets/autoclaw-CgFWJnw5.webp"
+ },
+ "智谱 ZCode": {
+  "file": "智谱_ZCode.png",
+  "color": "#4263EB",
+  "glyph": "智",
+  "source": "aihot-asset:/assets/zcode-BjOGbpty.webp"
+ },
+ "智谱AI BigModel": {
+  "file": "智谱AI_BigModel.png",
+  "color": "#4263EB",
+  "glyph": "智",
+  "source": "aihot-asset:/assets/autoclaw-CgFWJnw5.webp"
+ },
+ "海绵音乐": {
+  "file": "海绵音乐.png",
+  "color": "#8B5CF6",
+  "glyph": "海",
+  "source": "aihot:https://lf-hm-scm.haimianyinyue.com/obj/haimian-scm/doria/swing/static/image/ico"
+ },
+ "海螺AI": {
+  "file": "海螺AI.png",
+  "color": "#7048E8",
+  "glyph": "海",
+  "source": "favicon:hailuoai.com"
+ },
+ "海螺AI（MiniMax Design）": {
+  "file": "海螺AI_MiniMax_Design.png",
+  "color": "#7048E8",
+  "glyph": "海",
+  "source": "favicon:minimaxi.com"
+ },
+ "火山引擎": {
+  "file": "火山引擎.png",
+  "color": "#3B5BDB",
+  "glyph": "豆",
+  "source": "favicon:volcengine.com"
+ },
+ "熙娱AI": {
+  "file": "熙娱AI.png",
+  "color": "#E8590C",
+  "glyph": "熙",
+  "source": "favicon:xiyuchuanmei.com",
+  "dark_bg": true
+ },
+ "百度千帆": {
+  "file": null,
+  "color": "#2932E1",
+  "glyph": "百",
+  "source": "badge-only（favicon 源仅回占位符，用品牌色徽章）"
+ },
+ "百度文心": {
+  "file": "百度文心.svg",
+  "color": "#2932E1",
+  "glyph": "百",
+  "source": "aihot-css:ft-mark-baidu"
+ },
+ "百度飞桨 AI Studio": {
+  "file": "百度飞桨_AI_Studio.png",
+  "color": "#2932E1",
+  "glyph": "百",
+  "source": "favicon:aistudio.baidu.com"
+ },
+ "硅基流动": {
+  "file": "硅基流动.svg",
+  "color": "#5C7CFA",
+  "glyph": "硅",
+  "source": "aihot-asset:/assets/siliconflow-DgKo4-o3.svg"
+ },
+ "秒悟 Meoo（阿里云）": {
+  "file": "秒悟_Meoo_阿里云.png",
+  "color": "#FF6A00",
+  "glyph": "阿",
+  "source": "aihot:https://gw.alicdn.com/imgextra/i4/O1CN01MxUXzS1xYRjMwA2la_!!6000000006455-2-tps-"
+ },
+ "秘塔AI 全民开机": {
+  "file": "秘塔AI_全民开机.png",
+  "color": "#2B5AED",
+  "glyph": "秘",
+  "source": "favicon:metaso.cn"
+ },
+ "移动云 MoMA": {
+  "file": "移动云_MobileClaw.png",
+  "color": "#0091D4",
+  "glyph": "移",
+  "source": "reuse:移动云 MobileClaw（同品牌，ecloud.10086.cn）"
+ },
+ "移动云 MobileClaw": {
+  "file": "移动云_MobileClaw.png",
+  "color": "#0091D4",
+  "glyph": "移",
+  "source": "aihot:https://ecloud.eos-guangzhou-1.cmecloud.cn/fe/favicon.ico"
+ },
+ "美团 LongCat": {
+  "file": null,
+  "color": "#FFD100",
+  "glyph": "美",
+  "source": "badge-only（favicon 源仅回占位符，用品牌色徽章）"
+ },
+ "腾讯 Miora": {
+  "file": "腾讯_Miora.png",
+  "color": "#006EFF",
+  "glyph": "腾",
+  "source": "favicon:cloud.tencent.com"
+ },
+ "腾讯云 ADP": {
+  "file": "腾讯云_ADP.png",
+  "color": "#006EFF",
+  "glyph": "腾",
+  "source": "favicon:cloud.tencent.com"
+ },
+ "腾讯云 Cloud Studio": {
+  "file": "腾讯云_Cloud_Studio.png",
+  "color": "#006EFF",
+  "glyph": "腾",
+  "source": "favicon:cloud.tencent.com"
+ },
+ "腾讯云 EdgeOne Makers": {
+  "file": "腾讯云_EdgeOne_Makers.png",
+  "color": "#006EFF",
+  "glyph": "腾",
+  "source": "aihot:https://pages.edgeone.ai/128.png"
+ },
+ "腾讯云 TokenHub": {
+  "file": "腾讯云_TokenHub.png",
+  "color": "#006EFF",
+  "glyph": "腾",
+  "source": "favicon:cloud.tencent.com"
+ },
+ "腾讯云开发 CloudBase": {
+  "file": "腾讯云开发_CloudBase.png",
+  "color": "#006EFF",
+  "glyph": "腾",
+  "source": "aihot:https://tcb.cloud.tencent.com/img/favicon.png"
+ },
+ "腾讯混元": {
+  "file": "腾讯混元.svg",
+  "color": "#006EFF",
+  "glyph": "腾",
+  "source": "aihot-asset:/assets/tencentcloud-DkQbtA4O.svg"
+ },
+ "英伟达 NIM": {
+  "file": "英伟达_NIM.png",
+  "color": "#76B900",
+  "glyph": "N",
+  "source": "favicon:nvidia.com"
+ },
+ "讯飞 AStudio": {
+  "file": "讯飞_AStudio.png",
+  "color": "#1C6BFF",
+  "glyph": "讯",
+  "source": "favicon:xfyun.cn"
+ },
+ "讯飞 Loomy": {
+  "file": "讯飞_Loomy.png",
+  "color": "#1C6BFF",
+  "glyph": "讯",
+  "source": "favicon:xfyun.cn"
+ },
+ "讯飞星火": {
+  "file": "讯飞星火.png",
+  "color": "#1C6BFF",
+  "glyph": "讯",
+  "source": "favicon:xfyun.cn"
+ },
+ "豆包工作": {
+  "file": "豆包工作.svg",
+  "color": "#3B5BDB",
+  "glyph": "豆",
+  "source": "aihot-asset:/assets/doubao-NK1m-VcY.svg"
+ },
+ "趋动云": {
+  "file": "趋动云.png",
+  "color": "#5B6B9E",
+  "glyph": "算",
+  "source": "favicon:virtaicloud.com"
+ },
+ "通义万相": {
+  "file": "通义万相.png",
+  "color": "#FF6A00",
+  "glyph": "阿",
+  "source": "favicon:aliyun.com"
+ },
+ "金山 WPS 灵犀": {
+  "file": "金山_WPS_灵犀.png",
+  "color": "#1D6FE0",
+  "glyph": "W",
+  "source": "favicon:wps.cn"
+ },
+ "阿里云 云工开物": {
+  "file": "阿里云_云工开物.png",
+  "color": "#FF6A00",
+  "glyph": "阿",
+  "source": "favicon:aliyun.com"
+ },
+ "阿里云百炼": {
+  "file": "阿里云百炼.svg",
+  "color": "#FF6A00",
+  "glyph": "阿",
+  "source": "aihot-asset:/assets/bailian-xp3THShg.svg"
+ },
+ "魔搭社区": {
+  "file": "魔搭社区.svg",
+  "color": "#624AFF",
+  "glyph": "魔",
+  "source": "aihot-css:ft-mark-modelscope"
+ }
+}
