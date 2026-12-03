@@ -69,12 +69,13 @@ const shortExp = (a) => {
   return m ? ` · 至 ${m[1]}-${m[2]}-${m[3]}` : ''
 }
 
-// —— 自绘大号徽章（2026-12-03 v13 用户要求字号加大：shields.io 不支持放大，改本地 SVG）——
-// 输出 assets/readme-badges/*.svg，README 用 <img height="46"> 引用相对路径（GitHub 自动解析）。
-const BIG = { H: 46, PAD: 18, FS: 17 }  // 高度/左右内边距/字号（约 shields 默认的 2.3 倍高度）
+// —— 自绘徽章（2026-12-03 v13 用户要求字号加大；v14 反馈 46px 太大换行 → 32px 铺满一行）——
+// 输出 assets/readme-badges/*.svg，README 用 <img height="32"> 引用相对路径（GitHub 自动解析）。
+// 5 个徽章总宽目标 ≤820px（GitHub 正文约 830px），超了就压缩内边距/估宽。
+const BIG = { H: 32, PAD: 10, FS: 14 }
 const textW = (s) => {
   let w = 0
-  for (const ch of String(s)) w += ch.charCodeAt(0) > 0x2e7f ? 18 : 10  // 中文全角估宽 18 / ASCII 10
+  for (const ch of String(s)) w += ch.charCodeAt(0) > 0x2e7f ? 14 : 8  // 中文全角估宽 / ASCII
   return Math.ceil(w)
 }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -102,7 +103,7 @@ const badge = (label, value, color, key) => {
   const file = `assets/readme-badges/badge-${badgeSeq}-${key || 'x'}.svg`
   fs.mkdirSync(path.join(ROOT, 'assets/readme-badges'), { recursive: true })
   fs.writeFileSync(path.join(ROOT, file), svg, 'utf8')
-  return `<img src="${file}" alt="${esc(label)}: ${esc(value)}" height="46" valign="middle">`
+  return `<img src="${file}" alt="${esc(label)}: ${esc(value)}" height="32" valign="middle">`
 }
 const valOk = valuation && valuation.date === today && valuation.totalYuan > 0
 const badgesZh = [

@@ -23,7 +23,7 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 实时数据（每日 09:10 自动核验更新）
 
-<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 82" height="46" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 82" height="46" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 103" height="46" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 12" height="46" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥613" height="46" valign="middle">
+<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 82" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 82" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 103" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 12" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥613" height="32" valign="middle">
 
 **🆕 今日新增（12月3日）**
 
