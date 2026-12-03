@@ -34,7 +34,8 @@ const today = sh(new Date())
 const dateTag = today // YYYY-MM-DD
 
 // —— 平台数 ——
-const platCnt = new Set(acts.map(a => a.platform)).size
+// 2026-12-03 v13 口径统一：覆盖平台 = 全量收录活动去重平台（与小红书图三栏统计一致，12-03 用户问询后定稿）
+const platCnt = new Set(all.map(a => a.platform)).size
 
 // —— 今日新增（created_at 或 last_updated 为今天；按 id 降序取 8）——
 const isNewToday = (a) => {
@@ -68,25 +69,55 @@ const shortExp = (a) => {
   return m ? ` · 至 ${m[1]}-${m[2]}-${m[3]}` : ''
 }
 
-// —— shields.io 徽章（静态生成，随 commit 固化）——
-const badge = (label, value, color) => {
-  const enc = (s) => encodeURIComponent(s).replace(/-/g, '--')
-  return `![${label}](https://img.shields.io/badge/${enc(label)}-${enc(String(value))}-${color})`
+// —— 自绘大号徽章（2026-12-03 v13 用户要求字号加大：shields.io 不支持放大，改本地 SVG）——
+// 输出 assets/readme-badges/*.svg，README 用 <img height="46"> 引用相对路径（GitHub 自动解析）。
+const BIG = { H: 46, PAD: 18, FS: 17 }  // 高度/左右内边距/字号（约 shields 默认的 2.3 倍高度）
+const textW = (s) => {
+  let w = 0
+  for (const ch of String(s)) w += ch.charCodeAt(0) > 0x2e7f ? 18 : 10  // 中文全角估宽 18 / ASCII 10
+  return Math.ceil(w)
+}
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+let badgeSeq = 0
+const badge = (label, value, color, key) => {
+  const lw = textW(label), vw = textW(value)
+  const w = lw + vw + BIG.PAD * 4
+  const split = lw + BIG.PAD * 2            // 灰/彩分界
+  const cx = split / 2                      // 标签中心
+  const vx = split + (vw + BIG.PAD * 2) / 2 // 数值中心
+  const cy = Math.round(BIG.H / 2) + 6      // 基线
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${BIG.H}" role="img" aria-label="${esc(label)}: ${esc(value)}">` +
+    `<title>${esc(label)}: ${esc(value)}</title>` +
+    `<linearGradient id="g" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>` +
+    `<clipPath id="r"><rect width="${w}" height="${BIG.H}" rx="8"/></clipPath>` +
+    `<g clip-path="url(#r)"><rect width="${w}" height="${BIG.H}" fill="#555"/>` +
+    `<rect x="${split}" width="${w - split}" height="${BIG.H}" fill="#${color}"/>` +
+    `<rect width="${w}" height="${BIG.H}" fill="url(#g)"/></g>` +
+    `<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="${BIG.FS}" font-weight="600">` +
+    `<text x="${cx}" y="${cy}">${esc(label)}</text>` +
+    `<text x="${vx}" y="${cy}">${esc(value)}</text>` +
+    `</g></svg>`
+  badgeSeq++
+  const file = `assets/readme-badges/badge-${badgeSeq}-${key || 'x'}.svg`
+  fs.mkdirSync(path.join(ROOT, 'assets/readme-badges'), { recursive: true })
+  fs.writeFileSync(path.join(ROOT, file), svg, 'utf8')
+  return `<img src="${file}" alt="${esc(label)}: ${esc(value)}" height="46" valign="middle">`
 }
 const valOk = valuation && valuation.date === today && valuation.totalYuan > 0
 const badgesZh = [
-  badge('进行中活动', acts.length, 'ff5e8c'),
-  badge('覆盖平台', platCnt, '7c5cff'),
-  badge('收录总数', all.length, '2ea44f'),
-  badge('今日新增', all.filter(isNewToday).length, 'f59e0b'),
-  ...(valOk ? [badge('进行中折合', `¥${valuation.totalYuan}`, 'd97706')] : []),
+  badge('进行中活动', acts.length, 'ff5e8c', 'zh-active'),
+  badge('覆盖平台', platCnt, '7c5cff', 'zh-plat'),
+  badge('收录总数', all.length, '2ea44f', 'zh-total'),
+  badge('今日新增', all.filter(isNewToday).length, 'f59e0b', 'zh-new'),
+  ...(valOk ? [badge('进行中折合', `¥${valuation.totalYuan}`, 'd97706', 'zh-val')] : []),
 ]
 const badgesEn = [
-  badge('Active offers', acts.length, 'ff5e8c'),
-  badge('Platforms', platCnt, '7c5cff'),
-  badge('Total listings', all.length, '2ea44f'),
-  badge('New today', all.filter(isNewToday).length, 'f59e0b'),
-  ...(valOk ? [badge('Est. value', `$${(valuation.totalYuan / 6.66).toFixed(0)}`, 'd97706')] : []),
+  badge('Active offers', acts.length, 'ff5e8c', 'en-active'),
+  badge('Platforms', platCnt, '7c5cff', 'en-plat'),
+  badge('Total listings', all.length, '2ea44f', 'en-total'),
+  badge('New today', all.filter(isNewToday).length, 'f59e0b', 'en-new'),
+  ...(valOk ? [badge('Est. value', `$${(valuation.totalYuan / 6.66).toFixed(0)}`, 'd97706', 'en-val')] : []),
 ]
 
 // —— 表格 ——
@@ -115,7 +146,7 @@ const blockZh = [
   '',
   tableZh,
   '',
-  `> 📡 共 **${acts.length} 项**进行中活动（覆盖 ${platCnt} 个平台），逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](${SITE})**`,
+  `> 📡 共 **${acts.length} 项**进行中活动 · 已收录 **${platCnt} 个平台 / ${all.length} 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](${SITE})**`,
   '',
   `<sub>数据快照：${syncTime}（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>`,
 ].join('\n')
@@ -127,7 +158,7 @@ const blockEn = [
   '',
   tableEn,
   '',
-  `> 📡 **${acts.length}** active offers across **${platCnt}** platforms, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](${SITE})**`,
+  `> 📡 **${acts.length}** active offers · **${platCnt}** platforms / **${all.length}** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](${SITE})**`,
   '',
   `<sub>Data snapshot: ${syncTime} (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>`,
 ].join('\n')

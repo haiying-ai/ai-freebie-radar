@@ -20,7 +20,7 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-![Active offers](https://img.shields.io/badge/Active%20offers-82-ff5e8c) ![Platforms](https://img.shields.io/badge/Platforms-69-7c5cff) ![Total listings](https://img.shields.io/badge/Total%20listings-103-2ea44f) ![New today](https://img.shields.io/badge/New%20today-12-f59e0b) ![Est. value](https://img.shields.io/badge/Est.%20value-%2492-d97706)
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 82" height="46" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 82" height="46" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 103" height="46" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 12" height="46" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Est. value: $92" height="46" valign="middle">
 
 **🆖 New today (Dec 3)**
 
@@ -35,7 +35,7 @@
 | **海绵音乐** | 100积分（每天 · 次日5点清零） | 对话积分 |
 | **移动云 MobileClaw** | 100万Token（每天 · 到账后30天有效） · 至 2026-12-31 | 模型API额度 |
 
-> 📡 **82** active offers across **69** platforms, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **82** active offers · **82** platforms / **103** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
 <sub>Data snapshot: 2026-12-03 02:05 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->

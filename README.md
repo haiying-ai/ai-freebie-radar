@@ -23,7 +23,7 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 实时数据（每日 09:10 自动核验更新）
 
-![进行中活动](https://img.shields.io/badge/%E8%BF%9B%E8%A1%8C%E4%B8%AD%E6%B4%BB%E5%8A%A8-82-ff5e8c) ![覆盖平台](https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%B9%B3%E5%8F%B0-69-7c5cff) ![收录总数](https://img.shields.io/badge/%E6%94%B6%E5%BD%95%E6%80%BB%E6%95%B0-103-2ea44f) ![今日新增](https://img.shields.io/badge/%E4%BB%8A%E6%97%A5%E6%96%B0%E5%A2%9E-12-f59e0b) ![进行中折合](https://img.shields.io/badge/%E8%BF%9B%E8%A1%8C%E4%B8%AD%E6%8A%98%E5%90%88-%C2%A5613-d97706)
+<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 82" height="46" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 82" height="46" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 103" height="46" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 12" height="46" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥613" height="46" valign="middle">
 
 **🆕 今日新增（12月3日）**
 
@@ -38,7 +38,7 @@
 | **海绵音乐** | 100积分（每天 · 次日5点清零） | 对话积分 |
 | **移动云 MobileClaw** | 100万Token（每天 · 到账后30天有效） · 至 2026-12-31 | 模型API额度 |
 
-> 📡 共 **82 项**进行中活动（覆盖 69 个平台），逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 共 **82 项**进行中活动 · 已收录 **82 个平台 / 103 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
 <sub>数据快照：2026-12-03 02:05（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
 <!-- DYNAMIC:STATS END -->
