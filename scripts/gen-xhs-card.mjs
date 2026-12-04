@@ -401,10 +401,21 @@ async function loadLogos(picks) {
   }))
   return map
 }
+// ============================================================
+// 复读自检清单（2026-12-04 起在 ViewImage 逐字核对基础上追加两条，源自 xhs-cover skill）：
+// ① 3 秒测试：把成图缩到信息流缩略图大小，能否一眼读到「¥N 徽章 + 今天新上」——读不到就调层级/对比，不加装饰。
+// ② 色彩语义审计：金色只许出现在 ¥N 徽章、粉色只许出现在品牌行/统计条/点缀，出现第三种强调色即违规。
+// 装饰用量红线（xhs-cover skill：每图最多 2 种装饰维度，过载即廉价）：金框徽章 + 粉色系底条已是全部额度，
+// 禁止再加星尘/金币/发光/描边卡片等第四种装饰（v4~v7 实验已废弃，勿复活）。
+// ============================================================
 function render(showReal) {
 SHOW_REAL = showReal
-const canvas = createCanvas(W, H)
+// 画布规格升级（2026-12-04，xhs-cover skill 画布铁律）：2 倍超采样导出 2160×2880，
+// 平台二次压缩后小字号（额度 20~22px）仍锐利；坐标体系不变，全部绘制代码仍按 W×H 逻辑尺寸写。
+const SS = 2
+const canvas = createCanvas(W * SS, H * SS)
 const ctx = canvas.getContext('2d')
+ctx.scale(SS, SS)
 const FF = '"Microsoft YaHei","PingFang SC",sans-serif'
 const F = (size, weight = '400') => `${weight} ${size}px ${FF}`
 
@@ -477,9 +488,11 @@ const statsBar = (y) => {
   const stats = [['进行中活动', actives.length], ['覆盖平台', platCnt], ['收录总数', activities.length]]
   stats.forEach(([label, val], i) => {
     const x = 82 + 36 + i * 300
+    // 文字层级（2026-12-04，xhs-cover skill 公式 H1=76 为基准）：数字 44→38（≈H1 的 1/2），
+    // 与主标题拉开 2 倍层级比；数字亮白、标签灰的对比保留，数据自行跳出，不加装饰。
     ctx.fillStyle = '#ffffff'
-    ctx.font = F(44, '800')
-    ctx.fillText(String(val), x, y + 62)
+    ctx.font = F(38, '800')
+    ctx.fillText(String(val), x, y + 60)
     ctx.fillStyle = '#8b98b8'
     ctx.font = F(23)
     ctx.fillText(label, x, y + 94)
