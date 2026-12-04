@@ -372,13 +372,13 @@ function dlBuf(url, timeoutMs = 6000) {
 }
 const LOGO_CACHE_DIR = 'assets/logos'
 // 品牌色徽章兜底（favicon 缺失时）：圆角块 + 白色首字
-function drawBadge(a, lx, ly, LS) {
+function drawBadge(a, lx, ly, LS, ctx) {
   const raw = String(a.platform || '?').trim()
   const ch = raw.charAt(0).toUpperCase()
   ctx.fillStyle = brandColor(a.platform + ' ' + a.title)
   roundRect(ctx, lx, ly, LS, LS, 10); ctx.fill()
   ctx.fillStyle = '#ffffff'
-  ctx.font = F(22, '800')
+  ctx.font = '800 22px "Microsoft YaHei","PingFang SC",sans-serif'
   ctx.textAlign = 'center'
   ctx.fillText(ch, lx + LS / 2, ly + LS / 2 + 8)
   ctx.textAlign = 'left'
@@ -546,10 +546,10 @@ picks.forEach((a, i) => {
       ctx.drawImage(img, lx + pad, ly + pad, LS - pad * 2, LS - pad * 2)
       ctx.restore()
     } else {
-      drawBadge(a, lx, ly, LS)
+      drawBadge(a, lx, ly, LS, ctx)
     }
   } else {
-    drawBadge(a, lx, ly, LS)
+    drawBadge(a, lx, ly, LS, ctx)
   }
   ctx.fillStyle = '#e6eaf2'
   ctx.font = F(26)
@@ -559,6 +559,9 @@ picks.forEach((a, i) => {
   const CREDIT_DISPLAY = [
     ['100万Token（每天 · 到账后30天有效）', '100万Token（每天到账）'],
     ['50次/天（免输入与输出费用）', '50次/天（输入输出不计费）'],
+    // 2026-12-04 新增两条显示级缩短：避免额度折行造成孤行括号/孤字
+    ['每日限额内 0 积分使用（至12月17日）', '每日限额内0积分'],
+    ['限免期内输入/输出/缓存命中均 0 元', '输入输出均0元'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)

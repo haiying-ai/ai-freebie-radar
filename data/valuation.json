@@ -1,10 +1,10 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "totalYuan": 613,
  "totalExact": 613.2,
- "activeCount": 82,
+ "activeCount": 84,
  "pricedCount": 19,
- "skippedCount": 63,
+ "skippedCount": 65,
  "unpricedIds": [
   1,
   2,
@@ -486,7 +486,17 @@
    "id": 107,
    "platform": "哔哩哔哩 Index-Translate",
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
+  },
+  {
+   "id": 108,
+   "platform": "TRAE",
+   "reason": "Kuka-T 每日限额内 0 积分、产品内按次限额，无公示单价，不计价"
+  },
+  {
+   "id": 109,
+   "platform": "硅基流动",
+   "reason": "Xing4.1-Preview 限免期 0 元调用、无公示折算单价，不计价"
   }
  ],
- "generatedAt": "2026-12-03T02:55:24+00:00"
+ "generatedAt": "2026-12-04T01:22:15+00:00"
 }

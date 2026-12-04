@@ -3,7 +3,7 @@
 # AI Freebie Radar
 
 <!-- DYNAMIC:HEADLINE START -->
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 82 platforms — one page, expired offers removed automatically.**
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 83 platforms — one page, expired offers removed automatically.**
 <!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -22,24 +22,18 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 82" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 82" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 103" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 12" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Est. value: $92" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 84" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 83" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 105" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 2" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Est. value: $92" height="32" valign="middle">
 
-**🆖 New today (Dec 3)**
+**🆖 New today (Dec 4)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **哔哩哔哩 Index-Translate** | 图文翻译接口（免注册 · 次数以官方为准） | 模型API额度 |
-| **腾讯云开发 CloudBase** | 10亿Token + 10万张生图（6个月） · 至 2026-12-31 | 模型API额度 |
-| **智谱 GLM Coding Plan** | 2000积分（7天体验卡） | 对话积分 |
-| **百度文心** | 50次/天（免输入与输出费用） | 模型API额度 |
-| **EKHOS AI** | 本地转写1次/天（最长30分钟） | 模型API额度 |
-| **ACE Music** | 4首歌（每天 · 不累积） | 对话积分 |
-| **海绵音乐** | 100积分（每天 · 次日5点清零） | 对话积分 |
-| **移动云 MobileClaw** | 100万Token（每天 · 到账后30天有效） · 至 2026-12-31 | 模型API额度 |
+| **硅基流动** | 限免期内输入/输出/缓存命中均 0 元 · 至 2026-12-15 | 模型API额度 |
+| **TRAE** | 每日限额内 0 积分使用（至12月17日） · 至 2026-12-17 | 模型API额度 |
 
-> 📡 **82** active offers · **82** platforms / **103** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **84** active offers · **83** platforms / **105** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-03 02:05 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-04 01:16 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem

@@ -3,9 +3,9 @@
 # 🎯 AI 资源白嫖雷达
 
 <!-- DYNAMIC:HEADLINE START -->
-**每天自动核验更新 82 个 AI 平台的免费额度，一页看全，到期自动下架。**
+**每天自动核验更新 83 个 AI 平台的免费额度，一页看全，到期自动下架。**
 
-*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 82 platforms — expired offers are delisted automatically.*
+*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 83 platforms — expired offers are delisted automatically.*
 <!-- DYNAMIC:HEADLINE END -->
 
 [![在线体验](https://img.shields.io/badge/%F0%9F%9A%80-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -25,24 +25,18 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 实时数据（每日 09:10 自动核验更新）
 
-<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 82" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 82" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 103" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 12" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥613" height="32" valign="middle">
+<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 84" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 83" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 105" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 2" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥613" height="32" valign="middle">
 
-**🆕 今日新增（12月3日）**
+**🆕 今日新增（12月4日）**
 
 | 平台 | 额度 | 分类 |
 |---|---|---|
-| **哔哩哔哩 Index-Translate** | 图文翻译接口（免注册 · 次数以官方为准） | 模型API额度 |
-| **腾讯云开发 CloudBase** | 10亿Token + 10万张生图（6个月） · 至 2026-12-31 | 模型API额度 |
-| **智谱 GLM Coding Plan** | 2000积分（7天体验卡） | 对话积分 |
-| **百度文心** | 50次/天（免输入与输出费用） | 模型API额度 |
-| **EKHOS AI** | 本地转写1次/天（最长30分钟） | 模型API额度 |
-| **ACE Music** | 4首歌（每天 · 不累积） | 对话积分 |
-| **海绵音乐** | 100积分（每天 · 次日5点清零） | 对话积分 |
-| **移动云 MobileClaw** | 100万Token（每天 · 到账后30天有效） · 至 2026-12-31 | 模型API额度 |
+| **硅基流动** | 限免期内输入/输出/缓存命中均 0 元 · 至 2026-12-15 | 模型API额度 |
+| **TRAE** | 每日限额内 0 积分使用（至12月17日） · 至 2026-12-17 | 模型API额度 |
 
-> 📡 共 **82 项**进行中活动 · 已收录 **82 个平台 / 103 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 共 **84 项**进行中活动 · 已收录 **83 个平台 / 105 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>数据快照：2026-12-03 02:05（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
+<sub>数据快照：2026-12-04 01:16（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## 🤔 解决什么问题
