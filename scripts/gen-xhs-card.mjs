@@ -138,6 +138,7 @@ function maskTitle(t) {
   }
   return s.replace(/\s{2,}/g, ' ')
     .replace(/^[\s·、/／-]+/, '')
+    .replace(/for\s+Science/gi, '') // 12-05：品牌词替换后残留的产品英文名，按品牌词红线清除
     .replace(/（\s*）|\(\s*\)/g, '')
     .trim()
 }
@@ -389,9 +390,13 @@ try {
   const metaRaw = JSON.parse(fs.readFileSync(new URL('../data/platform-logos.json', import.meta.url), 'utf8'))
   for (const [k, v] of Object.entries(metaRaw)) LOGO_META.set(k, v)
 } catch {}
+// 12-05：映射 key 归一化（去空格/大小写），避免「TRAE/Trae」「Kimi 开放平台/Kimi开放平台」精确匹配失败走字母徽章
+const normKey = s => String(s || '').replace(/\s+/g, '').toLowerCase()
+const logoOf = plat => LOGO_META.get(String(plat || '')) || LOGO_META.get(normKey(plat))
+  || [...LOGO_META.entries()].find(([k]) => normKey(k) === normKey(plat))?.[1] || null
 async function loadLogos(picks) {
   fs.mkdirSync(LOGO_CACHE_DIR, { recursive: true })
-  const files = [...new Set(picks.map(a => LOGO_META.get(String(a.platform || ''))?.file).filter(Boolean))]
+  const files = [...new Set(picks.map(a => logoOf(a.platform)?.file).filter(Boolean))]
   const map = new Map()
   await Promise.all(files.map(async f => {
     const p = path.join(LOGO_CACHE_DIR, f)
@@ -539,7 +544,7 @@ picks.forEach((a, i) => {
   roundRect(ctx, 82, yy, 916, 86, 14); ctx.fill()
   // 平台图标（2026-12-03 v2 用户定稿：编号角标取消——图上已显示图标，编号重复）
   const pl = maskPlatform(a)
-  const meta = LOGO_META.get(String(a.platform || '')) || null
+  const meta = logoOf(a.platform)
   const lx = 102, ly = yy + 21, LS = 44
   if (LOGO_MODE && meta && meta.file) {
     // 真实图标：白色/近白图形垫品牌色深底，其余垫白托，视觉对标参考笔记
@@ -575,6 +580,9 @@ picks.forEach((a, i) => {
     // 2026-12-04 新增两条显示级缩短：避免额度折行造成孤行括号/孤字
     ['每日限额内 0 积分使用（至12月17日）', '每日限额内0积分'],
     ['限免期内输入/输出/缓存命中均 0 元', '输入输出均0元'],
+    // 2026-12-05 新增两条显示级缩短：新条目额度折行会造成孤行括号/孤字
+    ['双方各 500 积分，最高 3500 积分', '邀请双方各500积分'],
+    ['最高 15 万元 API 额度（约 70 亿 Tokens）', '最高15万元API额度'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
@@ -695,7 +703,9 @@ SHOW_REAL = false
 //    额度语义压缩（去空格/去括号/多段取核心），不再机械截断加「…」（12-03 用户反馈看不懂）；
 //    同平台多条加区分后缀（签到/新户/学生认证等）；孤行批（≤2 行）自动并入前批。
 {
-  const cap = 300
+  // 12-05：cap 从 300 调为 286——写文件时尾部固定句「规则以官方页面为准。」+换行共 12 字，
+  // 原按 300 拆批会让实际 txt 达 307/305 字超出评论区 300 上限；286 保证落盘文件 ≤300。分批算法结构不变。
+  const cap = 286
   const sorted = [...actives].sort((a, b) => a.id - b.id)
 
   // ——人工核对压缩表（2026-12-03 逐条核对）：语义压缩引擎处理不佳的行，按 credit_value 全文精确匹配——

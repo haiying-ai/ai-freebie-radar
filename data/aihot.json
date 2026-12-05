@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "sourceUrl": "https://aihot.news/free-tokens",
   "mdUrl": "https://aihot.news/free-tokens.md",
   "totalYuan": 773,
-  "itemCount": 65,
-  "updatedAt": "2026-12-04 09:10",
+  "itemCount": 66,
+  "updatedAt": "2026-12-05 09:03",
   "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
-  "note": "12-04 更新：共 65 项（较 12-03 净增 1），折价 ¥773 不变；本站自测 ¥613 另见 valuation.json"
+  "note": "12-05 更新：共 66 项（较 12-04 净增 1）；网页 meta 抓取受限未取到新汇总值，totalYuan 沿用 12-04 备查。本站自测 ¥N 另见 valuation.json，不照抄本站汇总。"
 }
