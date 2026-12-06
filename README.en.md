@@ -3,7 +3,7 @@
 # AI Freebie Radar
 
 <!-- DYNAMIC:HEADLINE START -->
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 84 platforms — one page, expired offers removed automatically.**
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 85 platforms — one page, expired offers removed automatically.**
 <!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -22,19 +22,17 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 87" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 84" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 108" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 3" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Est. value: $92" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 88" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 85" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 109" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 1" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Est. value: $101" height="32" valign="middle">
 
-**🆖 New today (Dec 5)**
+**🆖 New today (Dec 6)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **Kimi 开放平台** | 最高 15 万元 API 额度（约 70 亿 Tokens） · 至 2026-12-08 | 模型API额度 |
-| **TRAE** | 每日限额内扣 0 积分 · 至 2026-12-06 | 模型API额度 |
-| **TRAE** | 双方各 500 积分，最高 3500 积分 · 至 2026-12-07 | 对话积分 |
+| **雄安国际Token服务平台** | 个人1亿Token（30天）/企业10亿 | 模型API额度 |
 
-> 📡 **87** active offers · **84** platforms / **108** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **88** active offers · **85** platforms / **109** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-05 01:25 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-06 01:25 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem

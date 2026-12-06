@@ -583,6 +583,8 @@ picks.forEach((a, i) => {
     // 2026-12-05 新增两条显示级缩短：新条目额度折行会造成孤行括号/孤字
     ['双方各 500 积分，最高 3500 积分', '邀请双方各500积分'],
     ['最高 15 万元 API 额度（约 70 亿 Tokens）', '最高15万元API额度'],
+    // 2026-12-06 新增：雄安国际Token双档额度折行造成孤行「/ 企业10亿」，出图仅显示个人档
+    ['个人1亿Token（30天）/企业10亿', '个人1亿Token（30天）'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)

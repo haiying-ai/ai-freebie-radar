@@ -3,9 +3,9 @@
 # 🎯 AI 资源白嫖雷达
 
 <!-- DYNAMIC:HEADLINE START -->
-**每天自动核验更新 84 个 AI 平台的免费额度，一页看全，到期自动下架。**
+**每天自动核验更新 85 个 AI 平台的免费额度，一页看全，到期自动下架。**
 
-*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 84 platforms — expired offers are delisted automatically.*
+*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 85 platforms — expired offers are delisted automatically.*
 <!-- DYNAMIC:HEADLINE END -->
 
 [![在线体验](https://img.shields.io/badge/%F0%9F%9A%80-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -25,19 +25,17 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 实时数据（每日 09:10 自动核验更新）
 
-<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 87" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 84" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 108" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 3" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥613" height="32" valign="middle">
+<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 88" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 85" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 109" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 1" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥673" height="32" valign="middle">
 
-**🆕 今日新增（12月5日）**
+**🆕 今日新增（12月6日）**
 
 | 平台 | 额度 | 分类 |
 |---|---|---|
-| **Kimi 开放平台** | 最高 15 万元 API 额度（约 70 亿 Tokens） · 至 2026-12-08 | 模型API额度 |
-| **TRAE** | 每日限额内扣 0 积分 · 至 2026-12-06 | 模型API额度 |
-| **TRAE** | 双方各 500 积分，最高 3500 积分 · 至 2026-12-07 | 对话积分 |
+| **雄安国际Token服务平台** | 个人1亿Token（30天）/企业10亿 | 模型API额度 |
 
-> 📡 共 **87 项**进行中活动 · 已收录 **84 个平台 / 108 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 共 **88 项**进行中活动 · 已收录 **85 个平台 / 109 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>数据快照：2026-12-05 01:25（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
+<sub>数据快照：2026-12-06 01:25（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## 🤔 解决什么问题

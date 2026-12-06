@@ -1,9 +1,9 @@
 {
- "date": "2026-12-05",
- "totalYuan": 613,
- "totalExact": 613.2,
- "activeCount": 87,
- "pricedCount": 19,
+ "date": "2026-12-06",
+ "totalYuan": 673,
+ "totalExact": 673.2,
+ "activeCount": 88,
+ "pricedCount": 20,
  "skippedCount": 68,
  "unpricedIds": [
   1,
@@ -169,6 +169,12 @@
    "platform": "MonkeyCode",
    "yuan": 25.5,
    "basis": "长亭 MonkeyCode 每日签到 100 积分 + 新人/邀请 5000 积分，按官方 10 元=2000 积分（¥0.005/积分）"
+  },
+  {
+   "id": 113,
+   "platform": "雄安国际Token服务平台",
+   "yuan": 60.0,
+   "basis": "雄安国际Token服务平台 个人新用户 1 亿 Token（0元套餐，30天）× ¥0.6/百万，与 id72 360纳米 1 亿同口径；企业 10 亿不重复计"
   }
  ],
  "skipped": [
@@ -513,5 +519,5 @@
    "reason": "Kimi for Science 为科研申请制额度（按评审结果确定，非注册即领），不计价"
   }
  ],
- "generatedAt": "2026-12-05T01:22:31+00:00"
+ "generatedAt": "2026-12-06T01:27:04+00:00"
 }

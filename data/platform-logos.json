@@ -409,6 +409,12 @@
   "glyph": "阿",
   "source": "aihot-asset:/assets/bailian-xp3THShg.svg"
  },
+ "雄安国际Token服务平台": {
+  "file": null,
+  "color": "#1B5EAA",
+  "glyph": "雄",
+  "source": "badge-only（favicon 源不可用，用品牌色徽章；中国移动×雄安集团蓝）"
+ },
  "魔搭社区": {
   "file": "魔搭社区.svg",
   "color": "#624AFF",
