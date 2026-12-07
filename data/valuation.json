@@ -1,5 +1,5 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "totalYuan": 673,
  "totalExact": 673.2,
  "activeCount": 88,
@@ -284,6 +284,11 @@
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
+   "id": 38,
+   "platform": "七牛云",
+   "reason": "每日 1 亿 Token 为动态日额度（充值可升 10 亿），按动态日额度口径不折价"
+  },
+  {
    "id": 39,
    "platform": "讯飞星火",
    "reason": "10 亿 Tokens 限期包（31 天），仅限产品内，按 aihot 口径不折价"
@@ -504,20 +509,15 @@
    "reason": "Xing4.1-Preview 限免期 0 元调用、无公示折算单价，不计价"
   },
   {
-   "id": 110,
-   "platform": "TRAE",
-   "reason": "TRAE 邀请奖励为产品内通用积分、无公示单独售价，不计价"
-  },
-  {
-   "id": 111,
-   "platform": "TRAE",
-   "reason": "MiniMax-M4 新用户限免为产品内按次限额、无公示折算单价，不计价"
-  },
-  {
    "id": 112,
    "platform": "Kimi 开放平台",
    "reason": "Kimi for Science 为科研申请制额度（按评审结果确定，非注册即领），不计价"
+  },
+  {
+   "id": 114,
+   "platform": "Coze 扣子",
+   "reason": "120 积分/天限产品内使用、无公示积分单价，不折价"
   }
  ],
- "generatedAt": "2026-12-06T01:27:04+00:00"
+ "generatedAt": "2026-12-07T01:16:43+00:00"
 }

@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-06",
-  "sourceUrl": "https://aihot.news/free-tokens",
-  "mdUrl": "https://aihot.news/free-tokens.md",
-  "totalYuan": 773,
-  "itemCount": 67,
-  "updatedAt": "2026-12-06 09:09",
-  "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
-  "note": "12-06 更新：共 67 项（较 12-05 净增 1）；网页 meta 抓取受限未取到新汇总值，totalYuan 沿用前期备查。本站自测 ¥N 另见 valuation.json，不照抄本站汇总。"
+ "date": "2026-12-07",
+ "sourceUrl": "https://aihot.news/free-tokens",
+ "mdUrl": "https://aihot.news/free-tokens.md",
+ "totalYuan": 854,
+ "itemCount": 67,
+ "updatedAt": "2026-12-07 09:15",
+ "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
+ "note": "12-07：共 67 项，页面「今天还能领」显示 ¥854（仅备查，不用于本站出图/推文）；新增 Fortytwo、Runware、ScaleDown（四款），移除 TRAE 邀请好友与 MiniMax-M4（与本站到期一致）；微信小程序模型切换口径更新。本站自测 ¥N 见 valuation.json。"
 }

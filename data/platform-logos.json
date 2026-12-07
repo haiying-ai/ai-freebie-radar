@@ -420,5 +420,12 @@
   "color": "#624AFF",
   "glyph": "魔",
   "source": "aihot-css:ft-mark-modelscope"
+ },
+ "七牛云": {
+  "file": "七牛云.png",
+  "color": "#00A1FF",
+  "glyph": "七",
+  "dark_bg": false,
+  "source": "favicon:qiniu.com"
  }
 }
