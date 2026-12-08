@@ -1,10 +1,10 @@
 {
- "date": "2026-12-07",
- "sourceUrl": "https://aihot.news/free-tokens",
- "mdUrl": "https://aihot.news/free-tokens.md",
- "totalYuan": 854,
- "itemCount": 67,
- "updatedAt": "2026-12-07 09:15",
- "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
- "note": "12-07：共 67 项，页面「今天还能领」显示 ¥854（仅备查，不用于本站出图/推文）；新增 Fortytwo、Runware、ScaleDown（四款），移除 TRAE 邀请好友与 MiniMax-M4（与本站到期一致）；微信小程序模型切换口径更新。本站自测 ¥N 见 valuation.json。"
+  "date": "2026-12-08",
+  "sourceUrl": "https://aihot.news/free-tokens",
+  "mdUrl": "https://aihot.news/free-tokens.md",
+  "totalYuan": 854,
+  "itemCount": 74,
+  "updatedAt": "2026-12-08 09:15",
+  "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
+  "note": "12-08：共 74 项，页面「共 74 项免费大模型额度（可折算 ¥854）」仅备查，不用于本站出图/推文；标题变化 8 增 1 并，其中扣子 120 积分已由本站 id114 收录、腾讯云混元生3D 分档已并入 id22、Qoder CN MiniMax M4 新增为 id115；Agenta/Devin CLI/fal HappyWan/Qoder 国际版按海外或限产品内口径留档不入库。本站自测 ¥N 见 valuation.json。"
 }

@@ -1,10 +1,10 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "totalYuan": 673,
  "totalExact": 673.2,
- "activeCount": 88,
+ "activeCount": 89,
  "pricedCount": 20,
- "skippedCount": 68,
+ "skippedCount": 69,
  "unpricedIds": [
   1,
   2,
@@ -517,7 +517,12 @@
    "id": 114,
    "platform": "Coze 扣子",
    "reason": "120 积分/天限产品内使用、无公示积分单价，不折价"
+  },
+  {
+   "id": 115,
+   "platform": "Qoder（阿里）",
+   "reason": "MiniMax M4 每日限额内 0 积分为产品内按次限额、无公示折算单价，不计价"
   }
  ],
- "generatedAt": "2026-12-07T01:16:43+00:00"
+ "generatedAt": "2026-12-08T01:25:03+00:00"
 }
