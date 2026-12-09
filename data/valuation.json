@@ -1,10 +1,10 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "totalYuan": 673,
  "totalExact": 673.2,
- "activeCount": 89,
+ "activeCount": 88,
  "pricedCount": 20,
- "skippedCount": 69,
+ "skippedCount": 68,
  "unpricedIds": [
   1,
   2,
@@ -509,11 +509,6 @@
    "reason": "Xing4.1-Preview 限免期 0 元调用、无公示折算单价，不计价"
   },
   {
-   "id": 112,
-   "platform": "Kimi 开放平台",
-   "reason": "Kimi for Science 为科研申请制额度（按评审结果确定，非注册即领），不计价"
-  },
-  {
    "id": 114,
    "platform": "Coze 扣子",
    "reason": "120 积分/天限产品内使用、无公示积分单价，不折价"
@@ -524,5 +519,5 @@
    "reason": "MiniMax M4 每日限额内 0 积分为产品内按次限额、无公示折算单价，不计价"
   }
  ],
- "generatedAt": "2026-12-08T01:25:03+00:00"
+ "generatedAt": "2026-12-09T01:35:01+00:00"
 }

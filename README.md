@@ -25,17 +25,24 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 实时数据（每日 09:10 自动核验更新）
 
-<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 89" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 85" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 111" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 1" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥673" height="32" valign="middle">
+<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 88" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 85" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 111" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 0" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥673" height="32" valign="middle">
 
-**🆕 今日新增（12月8日）**
+**🔄 最近更新（今日无新增）**
 
 | 平台 | 额度 | 分类 |
 |---|---|---|
 | **Qoder（阿里）** | 每日限额内0积分 · 至 2026-12-13 | 模型API额度 |
+| **七牛云** | 每日1亿Tokens（充值满100元升10亿） · 至 2026-12-31 | 模型API额度 |
+| **Coze 扣子** | 每日120积分（至12月15日） · 至 2026-12-15 | 对话积分 |
+| **雄安国际Token服务平台** | 个人1亿Token（30天）/企业10亿 | 模型API额度 |
+| **TRAE** | 双方各 500 积分，最高 3500 积分 · 至 2026-12-07 | 对话积分 |
+| **TRAE** | 每日限额内扣 0 积分 · 至 2026-12-06 | 模型API额度 |
+| **Kimi 开放平台** | 最高 15 万元 API 额度（约 70 亿 Tokens） · 至 2026-12-08 | 模型API额度 |
+| **TRAE** | 每日限额内 0 积分使用（至12月17日） · 至 2026-12-17 | 模型API额度 |
 
-> 📡 共 **89 项**进行中活动 · 已收录 **85 个平台 / 111 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 共 **88 项**进行中活动 · 已收录 **85 个平台 / 111 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>数据快照：2026-12-08 01:25（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
+<sub>数据快照：2026-12-09 01:35（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## 🤔 解决什么问题
