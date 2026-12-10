@@ -588,6 +588,8 @@ picks.forEach((a, i) => {
     // 2026-12-07 新增：复活条目的充值升档描述过长、新增条目带截止角标，均只在出图层缩短
     ['每日1亿Tokens（充值满100元升10亿）', '每日1亿Token'],
     ['每日120积分（至12月15日）', '每日登录120积分'],
+    // 2026-12-10 新增：模思 MOSS-Live 限免额度结尾「均 ¥0」折行成孤字，出图只保留核心口径
+    ['语音/视频/待机/WebSearch 均 ¥0', '音视频均0元'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)

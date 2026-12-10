@@ -427,5 +427,17 @@
   "glyph": "七",
   "dark_bg": false,
   "source": "favicon:qiniu.com"
+ },
+ "模思 MOSS": {
+  "file": "模思_MOSS.png",
+  "color": "#111827",
+  "glyph": "M",
+  "source": "favicon:https://favicon.im/platform.moss.cn?largest=true (180px)"
+ },
+ "SoMark": {
+  "file": "SoMark.png",
+  "color": "#4A4A4A",
+  "glyph": "S",
+  "source": "favicon:https://www.somark.cn/favicon.ico"
  }
 }

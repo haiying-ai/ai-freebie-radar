@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "sourceUrl": "https://aihot.news/free-tokens",
   "mdUrl": "https://aihot.news/free-tokens.md",
-  "totalYuan": 855,
-  "itemCount": 73,
-  "updatedAt": "2026-12-08 15:09",
+  "totalYuan": 874,
+  "itemCount": 59,
+  "updatedAt": "2026-12-10 09:2x",
   "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
-  "note": "12-09：共 73 项（页面「今天还能领 ¥855」仅备查，不用于本站出图/推文）；aihot 页面更新仍为 12-08 15:09，无新条目。Kimi 15 元券需最低充值 10 元解锁调用、Meta Muse Ember 1.1 与可灵 Image 4.0 属海外/需预充值、Matrix 与 minekuai 为第三方聚合/窄门槛、天翼 10 亿券与 id39 平台归属冲突，均留档不入库；本站自测 ¥N 见 valuation.json。"
+  "note": "12-10：共 59 项，页面「共 59 项免费大模型额度（可折算 ¥874）」仅备查，不用于本站出图/推文；较 12-08 的 74 项净减 15（海外/限产品内条目清理）；本站新增 id116 模思 MOSS-Live-1.1 限免、id117 SoMark OXR 免费文档解析 API；PhanthyWork 体验版每月 3000 积分并入 id98、扣子 12-11 迁 TRAE 轻量版并入 id114；ScaleDown/VLM Run 海外、腾讯云 TokenHub 100 万已由 id22 覆盖，留档不入库。本站自测 ¥N 见 valuation.json。"
 }

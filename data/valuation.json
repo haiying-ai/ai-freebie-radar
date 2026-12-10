@@ -1,10 +1,10 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "totalYuan": 673,
  "totalExact": 673.2,
- "activeCount": 88,
+ "activeCount": 89,
  "pricedCount": 20,
- "skippedCount": 68,
+ "skippedCount": 69,
  "unpricedIds": [
   1,
   2,
@@ -384,11 +384,6 @@
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
-   "id": 82,
-   "platform": "无问芯穹",
-   "reason": "兑换码限期包 12-09 清零 + 每日动态额度，不折价"
-  },
-  {
    "id": 83,
    "platform": "智谱AI BigModel",
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
@@ -517,7 +512,17 @@
    "id": 115,
    "platform": "Qoder（阿里）",
    "reason": "MiniMax M4 每日限额内 0 积分为产品内按次限额、无公示折算单价，不计价"
+  },
+  {
+   "id": 116,
+   "platform": "模思 MOSS",
+   "reason": "实时音视频限免为 ¥0 动态限时价、无公示折算单价，不计价"
+  },
+  {
+   "id": 117,
+   "platform": "SoMark",
+   "reason": "免注册免 Key 文档解析按次动态免费、无公示次数与单价，不计价"
   }
  ],
- "generatedAt": "2026-12-09T01:35:01+00:00"
+ "generatedAt": "2026-12-10T01:26:47+00:00"
 }
