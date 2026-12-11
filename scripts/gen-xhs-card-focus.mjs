@@ -450,16 +450,17 @@ for (let i = 1; i <= 4; i++) {
 ctx.fillStyle = '#ff5e8c'
 ctx.beginPath(); ctx.arc(96, 132, 12, 0, Math.PI * 2); ctx.fill()
 
-// 标语（不写日期，避免长尾分发时显得过期）+ 标题（2026-12-03 v2 用户定稿：今日新上的AI资源）
+// 标语（不写日期，避免长尾分发时显得过期）+ 标题
+// 2026-12-11 用户二次反馈：主标语位置很关键，要像标题一样强化利益承诺、体现平台名
 ctx.fillStyle = '#ff5e8c'
 ctx.font = F(34, '800')
 ctx.fillText('每天早上更新 · AI资源动态', 82, 208)
 ctx.fillStyle = '#ffffff'
 ctx.font = F(76, '800')
-ctx.fillText('今日新上的AI资源', 82, 296)
+ctx.fillText('小浣熊9000积分', 82, 296)
 ctx.fillStyle = '#8b98b8'
 ctx.font = F(30)
-ctx.fillText('今日主角：小浣熊9000积分新人礼 · 规则以官方为准', 82, 352)
+ctx.fillText('今日主角 · 到手约值51块 · 规则以官方为准', 82, 352)
 
 // 右上角价值徽章（2026-12-03 v8 用户定稿：恢复 v2 平时样式的金框与原配色，去发光）
 const hasVal = valValid && valuation.totalYuan > 0
