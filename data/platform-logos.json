@@ -439,5 +439,11 @@
   "color": "#4A4A4A",
   "glyph": "S",
   "source": "favicon:https://www.somark.cn/favicon.ico"
+ },
+ "商汤小浣熊": {
+  "file": "商汤小浣熊.png",
+  "color": "#192842",
+  "glyph": "浣",
+  "source": "official apple-touch-icon: sta-volc.xiaohuanxiong.com/raccoon-website/prod/mime-v1/brand/apple-touch-icon.png (180px)"
  }
 }
