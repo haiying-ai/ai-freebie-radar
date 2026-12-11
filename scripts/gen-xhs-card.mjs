@@ -258,17 +258,16 @@ try { valuation = JSON.parse(fs.readFileSync(valPath, 'utf8')) } catch {}
 const valValid = valuation && valuation.date === todayTag && typeof valuation.totalYuan === 'number'
 if (valValid) console.log(`[xhs] 本站自测当日折合 ¥${valuation.totalYuan}（active ${valuation.activeCount} / 计价 ${valuation.pricedCount}）`)
 
-// ---- 选条：聚焦当日新增 / 当日更新（2026-12-03 用户要求）----
-// 同平台只保留一条；当日新增优先，其余按最近更新补足到 6 条。
+// ---- 选条：聚焦当日新增 / 当日更新（2026-12-11 用户改版：不硬凑 6 条）----
+// 2026-12-11 用户定稿：「内容决定格数，不为六格凑六个」。
+//   有由头（当日新增/当日规则更新）的列出来，有几个列几个，最多 6 格；
+//   不足 3 格时用最近更新的活动补到 3 格（3 格是下限）；同平台只保留一条。
 const isNewToday = a => String(a.created_at || '').slice(0, 10) === todayTag
   || String(a.last_updated || '').slice(0, 10) === todayTag
 const pickedPlat = new Set()
 const picks = [...actives]
-  .sort((a, b) => {
-    const na = isNewToday(a) ? 1 : 0, nb = isNewToday(b) ? 1 : 0
-    if (na !== nb) return nb - na
-    return new Date(b.last_updated || 0) - new Date(a.last_updated || 0)
-  })
+  .filter(a => isNewToday(a))                       // 只取真正有由头的（当日新增/更新）
+  .sort((a, b) => new Date(b.last_updated || 0) - new Date(a.last_updated || 0))
   .filter(a => {
     const k = String(a.platform || '')
     if (pickedPlat.has(k)) return false
@@ -276,7 +275,20 @@ const picks = [...actives]
     return true
   })
   .slice(0, 6)
-const sectionTitle = picks.length && isNewToday(picks[0]) ? '今天新上' : '今天仍在进行'
+// 不足 3 格才用最近更新补足到 3 格；有由头 ≥3 时一格都不硬凑
+if (picks.length < 3) {
+  for (const a of [...actives]
+    .filter(a => !isNewToday(a))
+    .sort((a, b) => new Date(b.last_updated || 0) - new Date(a.last_updated || 0))) {
+    if (picks.length >= 3) break
+    const k = String(a.platform || '')
+    if (pickedPlat.has(k)) continue
+    pickedPlat.add(k)
+    picks.push(a)
+  }
+}
+// 标题口径：只有全部条目都是真有由头才写「今天新上」，否则「今天仍在进行」（避免补位条目被误读成新上）
+const sectionTitle = picks.length > 0 && picks.every(isNewToday) ? '今天新上' : '今天仍在进行'
 
 const outDir = '小红书分享'
 fs.mkdirSync(outDir, { recursive: true })
@@ -505,12 +517,16 @@ const statsBar = (y) => {
 }
 statsBar(396)
 
-// 今日新增 6 条
+// 今日新增（格数=实际有由头条数，3~6 格；2026-12-11 用户改版：不为六格硬凑）
 ctx.fillStyle = '#ff5e8c'
 roundRect(ctx, 82, 552, 10, 36, 5); ctx.fill()
 ctx.fillStyle = '#ffffff'
 ctx.font = F(32, '700')
 ctx.fillText(sectionTitle, 106, 580)
+// 格数组垂直居中占位：原 6 格区 612~1218；格数少时整体下移居中，底部卡片(1276)/免责不动
+const GRID_TOP = 612, GRID_BOTTOM = 1218, CELL_H = 86, CELL_STEP = 104
+const gridBlockH = (picks.length - 1) * CELL_STEP + CELL_H
+const gridStartY = GRID_TOP + Math.max(0, Math.floor((GRID_BOTTOM - GRID_TOP - gridBlockH) / 2))
 // 按像素宽度截断（中英混排比按字数更准）
 function clipW(ctx, s, maxW) {
   s = String(s || '')
@@ -539,7 +555,7 @@ function deadlineBadge(a) {
 }
 
 picks.forEach((a, i) => {
-  const yy = 612 + i * 104
+  const yy = gridStartY + i * CELL_STEP
   ctx.fillStyle = 'rgba(255,255,255,.05)'
   roundRect(ctx, 82, yy, 916, 86, 14); ctx.fill()
   // 平台图标（2026-12-03 v2 用户定稿：编号角标取消——图上已显示图标，编号重复）
@@ -592,6 +608,8 @@ picks.forEach((a, i) => {
     ['语音/视频/待机/WebSearch 均 ¥0', '音视频均0元'],
     // 2026-12-11 新增：商汤小浣熊新人积分带有效期括号，折行成孤行括号，出图只保留核心口径
     ['最高9000积分（到账后1年有效）', '新人最高9000积分'],
+    // 2026-12-11 动态格数改版：SoMark 括号说明折行成孤行，出图只保留核心口径
+    ['免注册免Key（次数以官方为准）', '免注册免Key'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
