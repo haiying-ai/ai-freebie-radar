@@ -45,6 +45,9 @@ function clip(s, n) {
 // 默认只出代称（描述）版；加 --real 才额外输出明文版（仅供自己核对，不发布）
 let SHOW_REAL = false
 const GEN_REAL = process.argv.includes('--real')
+// 2026-12-11 用户定稿：每日发布图改走生图模型(gen-xhs-card-t2i.mjs)；
+// 本脚本加 --no-png 后只产对照表/分批清单等文本物料，不写 png，避免覆盖生图成品
+const NO_PNG = process.argv.includes('--no-png')
 // 2026-12-03 用户定稿：默认带平台 logo（参考同平台工具盘点类笔记实测未判违规）；--no-logo 可关闭
 let LOGO_MODE = !process.argv.includes('--no-logo')
 let LOGO_MAP = new Map()
@@ -707,16 +710,20 @@ if (LOGO_MODE) {
 }
 
 // ① 明文版（真实平台名）：默认不生成，仅 --real 时输出，供自己核对，不用于发布
-if (GEN_REAL) {
+if (GEN_REAL && !NO_PNG) {
   const r = render(true)
   fs.writeFileSync(outReal, r.buf)
   console.log('OK(明文版·仅供参考) ->', outReal, `(${r.picks.length} 条精选 / ${actives.length} 进行中 / ${platCnt} 平台)`)
 }
 
-// ② 描述版（无品牌词，唯一发布口径）
+// ② 描述版（无品牌词）：--no-png 时跳过写图，仅保留 render 供对照表/分批清单取 picks
 const m2 = render(false)
-fs.writeFileSync(out, m2.buf)
-console.log('OK(描述版) ->', out, `(${m2.picks.length} 条精选 / ${actives.length} 进行中 / ${platCnt} 平台)`)
+if (!NO_PNG) {
+  fs.writeFileSync(out, m2.buf)
+  console.log('OK(描述版) ->', out, `(${m2.picks.length} 条精选 / ${actives.length} 进行中 / ${platCnt} 平台)`)
+} else {
+  console.log('OK(仅文本物料·跳过png) ->', `(${m2.picks.length} 条精选 / ${actives.length} 进行中 / ${platCnt} 平台)`)
+}
 
 // 对照表：发布后由用户自己发一条评论贴出，不随图发布
 // 格式刻意压成一行「1智谱，2阶跃星辰，…」，方便直接复制粘贴到评论区
