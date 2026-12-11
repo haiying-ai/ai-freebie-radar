@@ -523,10 +523,16 @@ roundRect(ctx, 82, 552, 10, 36, 5); ctx.fill()
 ctx.fillStyle = '#ffffff'
 ctx.font = F(32, '700')
 ctx.fillText(sectionTitle, 106, 580)
-// 格数组垂直居中占位：原 6 格区 612~1218；格数少时整体下移居中，底部卡片(1276)/免责不动
-const GRID_TOP = 612, GRID_BOTTOM = 1218, CELL_H = 86, CELL_STEP = 104
-const gridBlockH = (picks.length - 1) * CELL_STEP + CELL_H
-const gridStartY = GRID_TOP + Math.max(0, Math.floor((GRID_BOTTOM - GRID_TOP - gridBlockH) / 2))
+// 格数组自适应撑满整块区域（2026-12-11 用户改版：3格时不能再留大片空白）
+// 6格=原版(高86/步长104/总606)，格数越少每格越高、间距越大，始终撑满 612~1218
+const GRID_TOP = 612, GRID_BOTTOM = 1218, GRID_SPAN = GRID_BOTTOM - GRID_TOP
+const N = picks.length
+const CELL_GAP = 18 + (6 - N) * 20              // 6格18 / 5格38 / 4格58 / 3格78
+const CELL_H = Math.max(86, Math.round((GRID_SPAN - (N - 1) * CELL_GAP) / N))
+const CELL_STEP = CELL_H + CELL_GAP
+const gridStartY = GRID_TOP
+// 高格子里的图标/文字统一按格子垂直中心对齐（原固定86高时即 yy+43，观感不变）
+const cellMid = yy => yy + CELL_H / 2
 // 按像素宽度截断（中英混排比按字数更准）
 function clipW(ctx, s, maxW) {
   s = String(s || '')
@@ -556,12 +562,13 @@ function deadlineBadge(a) {
 
 picks.forEach((a, i) => {
   const yy = gridStartY + i * CELL_STEP
+  const mid = cellMid(yy)
   ctx.fillStyle = 'rgba(255,255,255,.05)'
-  roundRect(ctx, 82, yy, 916, 86, 14); ctx.fill()
+  roundRect(ctx, 82, yy, 916, CELL_H, 14); ctx.fill()
   // 平台图标（2026-12-03 v2 用户定稿：编号角标取消——图上已显示图标，编号重复）
   const pl = maskPlatform(a)
   const meta = logoOf(a.platform)
-  const lx = 102, ly = yy + 21, LS = 44
+  const lx = 102, ly = Math.round(mid - 22), LS = 44
   if (LOGO_MODE && meta && meta.file) {
     // 真实图标：白色/近白图形垫品牌色深底，其余垫白托，视觉对标参考笔记
     if (meta.dark_bg) {
@@ -587,7 +594,7 @@ picks.forEach((a, i) => {
   }
   ctx.fillStyle = '#e6eaf2'
   ctx.font = F(26)
-  ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 480), 158, yy + 51)
+  ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 480), 158, mid + 8)
   // 额度（右侧按像素宽度自动折行，最多 3 行，尽量完整显示）
   // 显示级缩短表（仅出图，不动 data/activities.json）：避免折行不齐与「免…」促销措辞
   const CREDIT_DISPLAY = [
@@ -617,7 +624,7 @@ picks.forEach((a, i) => {
   ctx.textAlign = 'right'
   ctx.font = F(22, '700')
   if (ctx.measureText(credit).width <= CW) {
-    ctx.fillText(credit, 976, yy + 53)
+    ctx.fillText(credit, 976, mid + 10)
   } else {
     const lines = []
     let rest = credit
@@ -648,13 +655,13 @@ picks.forEach((a, i) => {
     if (rest && lines.length === 3) lines[2] = clipW(ctx, (lines[2] + ' ' + rest).trim(), CW)
     ctx.font = F(20, '700')
     if (lines.length === 2) {
-      ctx.fillText(clipW(ctx, lines[0], CW), 976, yy + 40)
-      ctx.fillText(clipW(ctx, lines[1], CW), 976, yy + 67)
+      ctx.fillText(clipW(ctx, lines[0], CW), 976, mid - 3)
+      ctx.fillText(clipW(ctx, lines[1], CW), 976, mid + 24)
     } else {
       ctx.font = F(19, '700')
-      ctx.fillText(clipW(ctx, lines[0], CW), 976, yy + 32)
-      ctx.fillText(clipW(ctx, lines[1], CW), 976, yy + 55)
-      ctx.fillText(clipW(ctx, lines[2], CW), 976, yy + 78)
+      ctx.fillText(clipW(ctx, lines[0], CW), 976, mid - 11)
+      ctx.fillText(clipW(ctx, lines[1], CW), 976, mid + 12)
+      ctx.fillText(clipW(ctx, lines[2], CW), 976, mid + 35)
     }
   }
   ctx.textAlign = 'left'
