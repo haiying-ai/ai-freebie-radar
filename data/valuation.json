@@ -1,9 +1,9 @@
 {
- "date": "2026-12-11",
- "totalYuan": 724,
- "totalExact": 724.2,
- "activeCount": 90,
- "pricedCount": 21,
+ "date": "2026-12-12",
+ "totalYuan": 749,
+ "totalExact": 749.2,
+ "activeCount": 91,
+ "pricedCount": 22,
  "skippedCount": 69,
  "unpricedIds": [
   1,
@@ -181,6 +181,12 @@
    "platform": "商汤小浣熊",
    "yuan": 51.0,
    "basis": "商汤小浣熊新人三端任务最高9000积分，按官方加油包公示3500积分=¥19.9（≈¥0.005686/积分，区间取大包单价）折算≈¥51"
+  },
+  {
+   "id": 119,
+   "platform": "UCloud 星图",
+   "yuan": 25.0,
+   "basis": "UCloud 星图新客 25 元算力金（星力卡），按面值"
   }
  ],
  "skipped": [
@@ -530,5 +536,5 @@
    "reason": "免注册免 Key 文档解析按次动态免费、无公示次数与单价，不计价"
   }
  ],
- "generatedAt": "2026-12-11T01:28:48+00:00"
+ "generatedAt": "2026-12-12T01:26:22+00:00"
 }

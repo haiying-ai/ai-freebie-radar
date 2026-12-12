@@ -108,6 +108,7 @@ const LOGO_DESC = [
   [/百度|文心|千帆/i, '文心一言官方 logo：品牌色图形标志'],
   [/讯飞|星火/i, '讯飞星火官方 logo：品牌色图形标志'],
   [/硅基流动|SiliconFlow/i, '硅基流动 SiliconFlow 官方 logo：品牌色抽象图形标志'],
+  [/UCloud|优刻得|星图/i, 'UCloud 星图官方 logo：蓝色到青蓝渐变圆角方形底，正中一个白色大写字母「U」，左上角带若干白色像素方块点阵装饰，扁平图形'],
   [/OpenRouter/i, 'OpenRouter 官方 logo：品牌色立方体图形标志'],
 ]
 function logoDesc(p) {
