@@ -1,7 +1,8 @@
 // 小红书每日分享图 · 生图模型版（2026-12-11 用户定稿）
 // 用法: node scripts/gen-xhs-card-t2i.mjs [YYYY-MM-DD] [--prompt-only]
 //   默认：读快照 → 选条 → 渲染提示词 → 熙娱 image2.6(gpt2l_4k) 生图 → 归档 小红书分享/<日期>.png
-//   --prompt-only：只生成提示词/对照表，不调生图（供复核或余额不足时）
+//   --prompt-only：只生成提示词，不调生图（供复核或余额不足时）
+//   ★ 12-12 起：不再产出对照表.txt（图上已标各家平台名）
 //
 // 【用户定稿口径】
 //   - 每日笔记图片全部走生图模型，不再用代码拼接版（gen-xhs-card.mjs 仅保留作数据核对）。
@@ -141,14 +142,7 @@ fs.mkdirSync(outDir, { recursive: true })
 const promptPath = path.join(outDir, `${todayTag}-生图提示词.txt`)
 fs.writeFileSync(promptPath, prompt, 'utf8')
 
-// ---- 对照表（与图上卡片顺序同源）----
-{
-  const short = p => String(p || '').trim().replace(/\s+/g, '')
-  const line = picks.map((a, i) => `${i + 1}${/^\d/.test(short(a.platform)) ? ' ' : ''}${short(a.platform)}`).join('，')
-  fs.writeFileSync(path.join(outDir, `${todayTag}-对照表.txt`),
-    line + '\n完整活动清单已同步到群聊，入群随时查看📊\n', 'utf8')
-  console.log('对照表 ->', line)
-}
+// ---- 对照表已取消（2026-12-12 用户定稿）：图上已标各家平台名，不再产出对照表.txt ----
 
 console.log(`[t2i] ${todayTag} | ${picks.length} 格 |「${sectionTitle}」| ¥${YUAN} | ${actives.length}进行中/${platCnt}平台/${activities.length}收录`)
 console.log('[t2i] 提示词 ->', promptPath)

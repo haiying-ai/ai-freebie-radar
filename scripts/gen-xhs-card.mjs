@@ -1,10 +1,10 @@
 // 小红书每日分享图：1080×1440（3:4），无二维码、无链接、无站外指引
 // 用法: node scripts/gen-xhs-card.mjs [YYYY-MM-DD] [--real] [--no-logo] [--online]
 //   2026-12-03 用户定稿版：本地权威快照 + 平台 logo + 当日可领折合人民币 + 聚焦当日新增
-//     小红书分享/<日期>.png         ← 发布用（带 logo，标题仍做「该平台」清洗）
-//     小红书分享/<日期>-对照表.txt   ← 一行编号对照，发布后自己发评论区
-//     小红书分享/<日期>-全量清单.txt ← 全部进行中活动，可发评论区/关联群（站内）
+//     小红书分享/<日期>.png              ← 发布用（带 logo，标题仍做「该平台」清洗）
+//     小红书分享/<日期>-全量清单-分批/    ← 全部进行中活动分批，仅备查（2026-12-12 起对照表已取消、评论区不发清单）
 //   --real 额外输出明文版（仅供自己核对，不发布）；--no-logo 关闭 logo；--online 才走线上接口
+//   ★ 12-12 起：本脚本只作文本物料生成器，必须带 --no-png；不再产出对照表.txt（图上已标平台名）
 import { createCanvas, loadImage } from 'canvas'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -46,7 +46,7 @@ function clip(s, n) {
 let SHOW_REAL = false
 const GEN_REAL = process.argv.includes('--real')
 // 2026-12-11 用户定稿：每日发布图改走生图模型(gen-xhs-card-t2i.mjs)；
-// 本脚本加 --no-png 后只产对照表/分批清单等文本物料，不写 png，避免覆盖生图成品
+// 本脚本加 --no-png 后只产分批清单等文本物料，不写 png，避免覆盖生图成品
 const NO_PNG = process.argv.includes('--no-png')
 // 2026-12-03 用户定稿：默认带平台 logo（参考同平台工具盘点类笔记实测未判违规）；--no-logo 可关闭
 let LOGO_MODE = !process.argv.includes('--no-logo')
@@ -716,7 +716,7 @@ if (GEN_REAL && !NO_PNG) {
   console.log('OK(明文版·仅供参考) ->', outReal, `(${r.picks.length} 条精选 / ${actives.length} 进行中 / ${platCnt} 平台)`)
 }
 
-// ② 描述版（无品牌词）：--no-png 时跳过写图，仅保留 render 供对照表/分批清单取 picks
+// ② 描述版（无品牌词）：--no-png 时跳过写图，仅保留 render 供分批清单取 picks
 const m2 = render(false)
 if (!NO_PNG) {
   fs.writeFileSync(out, m2.buf)
@@ -725,19 +725,8 @@ if (!NO_PNG) {
   console.log('OK(仅文本物料·跳过png) ->', `(${m2.picks.length} 条精选 / ${actives.length} 进行中 / ${platCnt} 平台)`)
 }
 
-// 对照表：发布后由用户自己发一条评论贴出，不随图发布
-// 格式刻意压成一行「1智谱，2阶跃星辰，…」，方便直接复制粘贴到评论区
+// 对照表已取消（2026-12-12 用户定稿）：图上已明确标出各家平台名，不再产出对照表.txt，评论区也不再发。
 SHOW_REAL = false
-{
-  // 压掉空格但保留全名，避免「讯飞 Loomy」与「讯飞星火」都缩成「讯飞」
-  const short = (p) => String(p || '').trim().replace(/\s+/g, '')
-  const line = m2.picks.map((a, i) => `${i + 1}${/^\d/.test(short(a.platform)) ? ' ' : ''}${short(a.platform)}`).join('，')
-  // 2026-12-03 用户定稿：评论区固定补一句入群查看完整活动清单（站内群聊，配合官方关联群卡片，无站外链接）
-  const side = path.join(outDir, `${dateTag}-对照表.txt`)
-  fs.writeFileSync(side, line + '\n完整活动清单已同步到群聊，入群随时查看📊\n', 'utf8')
-  console.log('对照表 ->', side)
-  console.log('  ' + line)
-}
 
 // ③ 全量清单（2026-12-03 用户新增；12-03 v7 按用户反馈改为分批版；v9 语义压缩无省略号）：
 //    小红书评论区单条约 300 字上限，3210 字发不完 → 按类型分组自动拆批，每批 ≤300 字；
