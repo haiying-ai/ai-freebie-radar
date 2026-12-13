@@ -1,10 +1,10 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "totalYuan": 749,
  "totalExact": 749.2,
- "activeCount": 91,
+ "activeCount": 94,
  "pricedCount": 22,
- "skippedCount": 69,
+ "skippedCount": 72,
  "unpricedIds": [
   1,
   2,
@@ -516,14 +516,14 @@
    "reason": "Xing4.1-Preview 限免期 0 元调用、无公示折算单价，不计价"
   },
   {
+   "id": 111,
+   "platform": "TRAE",
+   "reason": "MiniMax-M4 新用户限免为产品内按次限额、无公示折算单价，不计价"
+  },
+  {
    "id": 114,
    "platform": "Coze 扣子",
    "reason": "120 积分/天限产品内使用、无公示积分单价，不折价"
-  },
-  {
-   "id": 115,
-   "platform": "Qoder（阿里）",
-   "reason": "MiniMax M4 每日限额内 0 积分为产品内按次限额、无公示折算单价，不计价"
   },
   {
    "id": 116,
@@ -534,7 +534,22 @@
    "id": 117,
    "platform": "SoMark",
    "reason": "免注册免 Key 文档解析按次动态免费、无公示次数与单价，不计价"
+  },
+  {
+   "id": 120,
+   "platform": "智谱 ZCode",
+   "reason": "ZCode 周末1亿 GLM-5.4 为产品内限期大额包、动态限量发放，不计价"
+  },
+  {
+   "id": 121,
+   "platform": "Fortytwo",
+   "reason": "Fortytwo 每天300万输入+100万输出为动态日额度、无公示折算单价，不计价"
+  },
+  {
+   "id": 122,
+   "platform": "云知声",
+   "reason": "云知声 U2-Decision 限时免费为 ¥0 动态限时价、无公示折算单价，不计价"
   }
  ],
- "generatedAt": "2026-12-12T01:26:22+00:00"
+ "generatedAt": "2026-12-13T11:34:58+00:00"
 }

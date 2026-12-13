@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "sourceUrl": "https://aihot.news/free-tokens",
   "mdUrl": "https://aihot.news/free-tokens.md",
   "totalYuan": 926,
-  "itemCount": 60,
-  "updatedAt": "2026-12-12 06:41",
+  "itemCount": 59,
+  "updatedAt": "2026-12-13 18:10",
   "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
-  "note": "12-12：共60项，页面「共60项免费大模型额度（可折算¥926）」仅备查，不用于本站出图/推文；较12-11的60项，唯一真新增=UCloud星图新客25元算力金，长亭MonkeyCode条目从清单消失（本站id79已收录，聚合站调整不影响）。本站新增 id119 UCloud星图（官方活动页 WebFetch + 多源核实，代金券按面值计¥25），本站自测¥749见 valuation.json。"
+  "note": "12-13：共59项（页面「可折算¥926」仅备查），较12-12的60项净减1；本站逐条diff真新增=智谱ZCode周末1亿GLM-5.4（官方X+多源）、字节TRAE MiniMax-M4返场（官方社区帖）、Fortytwo免费DeepSeek V4.1 Flash（官方limits文档）、云知声U2-Decision（官方模型广场页）。本站自测¥749见valuation.json。"
 }

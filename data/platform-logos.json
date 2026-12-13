@@ -451,5 +451,11 @@
     "color": "#3B82F6",
     "glyph": "U",
     "source": "favicon:https://www.ucloud.cn/favicon.ico"
+  },
+  "Fortytwo": {
+    "file": "Fortytwo.png",
+    "color": "#111111",
+    "glyph": "4",
+    "source": "official:https://platform.fortytwo.network/icon.svg"
   }
 }
