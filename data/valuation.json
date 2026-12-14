@@ -1,5 +1,5 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "totalYuan": 749,
  "totalExact": 749.2,
  "activeCount": 94,
@@ -536,11 +536,6 @@
    "reason": "免注册免 Key 文档解析按次动态免费、无公示次数与单价，不计价"
   },
   {
-   "id": 120,
-   "platform": "智谱 ZCode",
-   "reason": "ZCode 周末1亿 GLM-5.4 为产品内限期大额包、动态限量发放，不计价"
-  },
-  {
    "id": 121,
    "platform": "Fortytwo",
    "reason": "Fortytwo 每天300万输入+100万输出为动态日额度、无公示折算单价，不计价"
@@ -549,7 +544,12 @@
    "id": 122,
    "platform": "云知声",
    "reason": "云知声 U2-Decision 限时免费为 ¥0 动态限时价、无公示折算单价，不计价"
+  },
+  {
+   "id": 123,
+   "platform": "Agnes AI",
+   "reason": "Agnes AI 全模态 Flash 模型 API 限免：按调用量计费、无赠送赠额/固定面值，属限免模型不计价（同 NVIDIA NIM/Fortytwo 口径）"
   }
  ],
- "generatedAt": "2026-12-13T11:34:58+00:00"
+ "generatedAt": "2026-12-14T01:18:45+00:00"
 }

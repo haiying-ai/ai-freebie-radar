@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "sourceUrl": "https://aihot.news/free-tokens",
   "mdUrl": "https://aihot.news/free-tokens.md",
-  "totalYuan": 926,
-  "itemCount": 59,
-  "updatedAt": "2026-12-13 18:10",
+  "totalYuan": 754,
+  "itemCount": 58,
+  "updatedAt": "2026-12-14 06:41",
   "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
-  "note": "12-13：共59项（页面「可折算¥926」仅备查），较12-12的60项净减1；本站逐条diff真新增=智谱ZCode周末1亿GLM-5.4（官方X+多源）、字节TRAE MiniMax-M4返场（官方社区帖）、Fortytwo免费DeepSeek V4.1 Flash（官方limits文档）、云知声U2-Decision（官方模型广场页）。本站自测¥749见valuation.json。"
+  "note": "12-14：共58项（页面「可折算¥754」仅备查），较12-12的60项净减2；本站逐条diff真新增=Agnes AI全模态Flash模型API限免（官方定价页核实）；TRAE MiniMax M4昨日已入库；Qoder国际/M4每日限免、Telnyx从aihot消失（本站已收录或海外节点，不影响）。"
 }

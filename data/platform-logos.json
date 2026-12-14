@@ -457,5 +457,11 @@
     "color": "#111111",
     "glyph": "4",
     "source": "official:https://platform.fortytwo.network/icon.svg"
+  },
+  "Agnes AI": {
+    "file": "AgnesAI.png",
+    "color": "#000000",
+    "glyph": "A",
+    "source": "official:https://agnes-ai.cn/images/biglogo.png (1134px black circle + white stylized A)"
   }
 }
