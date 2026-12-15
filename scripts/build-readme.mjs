@@ -106,19 +106,21 @@ const badge = (label, value, color, key) => {
   return `<img src="${file}" alt="${esc(label)}: ${esc(value)}" height="32" valign="middle">`
 }
 const valOk = valuation && valuation.date === today && valuation.totalYuan > 0
+// 2026-12-15 晚用户定稿：对外不写钱，统一换算成 Token 亿数（¥0.6/百万 → ¥60/亿）。
+const tokenYi = valOk ? (valuation.totalYuan / 60).toFixed(1) : null
 const badgesZh = [
   badge('进行中活动', acts.length, 'ff5e8c', 'zh-active'),
   badge('覆盖平台', platCnt, '7c5cff', 'zh-plat'),
   badge('收录总数', all.length, '2ea44f', 'zh-total'),
   badge('今日新增', all.filter(isNewToday).length, 'f59e0b', 'zh-new'),
-  ...(valOk ? [badge('进行中折合', `¥${valuation.totalYuan}`, 'd97706', 'zh-val')] : []),
+  ...(valOk ? [badge('进行中可领', `${tokenYi}亿Token`, 'd97706', 'zh-val')] : []),
 ]
 const badgesEn = [
   badge('Active offers', acts.length, 'ff5e8c', 'en-active'),
   badge('Platforms', platCnt, '7c5cff', 'en-plat'),
   badge('Total listings', all.length, '2ea44f', 'en-total'),
   badge('New today', all.filter(isNewToday).length, 'f59e0b', 'en-new'),
-  ...(valOk ? [badge('Est. value', `$${(valuation.totalYuan / 6.66).toFixed(0)}`, 'd97706', 'en-val')] : []),
+  ...(valOk ? [badge('Free credits', `${Math.round(valuation.totalYuan / 0.6)}M Tokens`, 'd97706', 'en-val')] : []),
 ]
 
 // —— 表格 ——

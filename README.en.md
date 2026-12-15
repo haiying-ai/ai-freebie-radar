@@ -22,7 +22,7 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 95" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 92" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 120" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 1" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Est. value: $112" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 95" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 92" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 120" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 1" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
 
 **🆖 New today (Dec 15)**
 

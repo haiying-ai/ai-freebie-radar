@@ -470,11 +470,14 @@ ctx.fillText('每天人工核对 · 规则以官方页面为准', 82, 352)
 // 右上角价值徽章（2026-12-03 v8 用户定稿：恢复 v2 平时样式的金框与原配色，去发光）
 const hasVal = valValid && valuation.totalYuan > 0
 if (hasVal) {
+  // 2026-12-15 晚用户定稿：对外不写钱，换算成 Token 亿数。¥0.6/百万 -> ¥60/亿 Token。
+  const tokenYi = (valuation.totalYuan / 60).toFixed(1)
   const label = '今日可领折合'
+  const valueText = `${tokenYi}亿Token`
   ctx.font = F(22, '700')
   const lw = ctx.measureText(label).width
-  ctx.font = F(50, '800')
-  const vw = ctx.measureText(`¥${valuation.totalYuan}`).width
+  ctx.font = F(38, '800')
+  const vw = ctx.measureText(valueText).width
   const bw = Math.max(lw, vw) + 72
   const bx = 998 - bw, by = 172
   ctx.fillStyle = 'rgba(255,215,106,.14)'
@@ -487,8 +490,8 @@ if (hasVal) {
   ctx.font = F(22, '700')
   ctx.fillText(label, bx + bw / 2, by + 34)
   ctx.fillStyle = '#ffd76a'
-  ctx.font = F(50, '800')
-  ctx.fillText(`¥${valuation.totalYuan}`, bx + bw / 2, by + 84)
+  ctx.font = F(38, '800')
+  ctx.fillText(valueText, bx + bw / 2, by + 84)
   ctx.textAlign = 'left'
 }
 
