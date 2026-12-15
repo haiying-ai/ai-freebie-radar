@@ -1,10 +1,10 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "totalYuan": 749,
  "totalExact": 749.2,
- "activeCount": 94,
+ "activeCount": 95,
  "pricedCount": 22,
- "skippedCount": 72,
+ "skippedCount": 73,
  "unpricedIds": [
   1,
   2,
@@ -549,7 +549,12 @@
    "id": 123,
    "platform": "Agnes AI",
    "reason": "Agnes AI 全模态 Flash 模型 API 限免：按调用量计费、无赠送赠额/固定面值，属限免模型不计价（同 NVIDIA NIM/Fortytwo 口径）"
+  },
+  {
+   "id": 124,
+   "platform": "智谱 AutoClaw",
+   "reason": "AutoClaw 新用户注册 2亿 Tokens 为客户端内积分、官网自标120元非本站计价口径，无公示对外单价，不计价"
   }
  ],
- "generatedAt": "2026-12-14T01:18:45+00:00"
+ "generatedAt": "2026-12-15T01:26:10+00:00"
 }

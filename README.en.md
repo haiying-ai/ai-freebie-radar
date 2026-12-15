@@ -22,18 +22,17 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 94" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 92" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 119" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 2" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Est. value: $112" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 95" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 92" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 120" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 1" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Est. value: $112" height="32" valign="middle">
 
-**🆖 New today (Dec 14)**
+**🆖 New today (Dec 15)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **Agnes AI** | 文本/生图/生视频 Flash 型号 API ¥0（不限量） | 模型API额度 |
-| **智谱 ZCode** | 1亿 GLM-5.4 Tokens（每账号限领一次） · 至 2026-12-14 | 对话积分 |
+| **智谱 AutoClaw** | 2亿 Tokens（官网标价值120元） | 模型API额度 |
 
-> 📡 **94** active offers · **92** platforms / **119** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **95** active offers · **92** platforms / **120** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-14 01:15 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-15 01:26 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem

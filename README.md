@@ -25,18 +25,17 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 实时数据（每日 09:10 自动核验更新）
 
-<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 94" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 92" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 119" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 2" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥749" height="32" valign="middle">
+<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 95" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 92" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 120" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 1" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中折合: ¥749" height="32" valign="middle">
 
-**🆕 今日新增（12月14日）**
+**🆕 今日新增（12月15日）**
 
 | 平台 | 额度 | 分类 |
 |---|---|---|
-| **Agnes AI** | 文本/生图/生视频 Flash 型号 API ¥0（不限量） | 模型API额度 |
-| **智谱 ZCode** | 1亿 GLM-5.4 Tokens（每账号限领一次） · 至 2026-12-14 | 对话积分 |
+| **智谱 AutoClaw** | 2亿 Tokens（官网标价值120元） | 模型API额度 |
 
-> 📡 共 **94 项**进行中活动 · 已收录 **92 个平台 / 119 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 共 **95 项**进行中活动 · 已收录 **92 个平台 / 120 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>数据快照：2026-12-14 01:15（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
+<sub>数据快照：2026-12-15 01:26（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## 🤔 解决什么问题

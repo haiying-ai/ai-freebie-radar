@@ -1,10 +1,11 @@
 // 小红书每日分享图：1080×1440（3:4），无二维码、无链接、无站外指引
 // 用法: node scripts/gen-xhs-card.mjs [YYYY-MM-DD] [--real] [--no-logo] [--online]
-//   2026-12-03 用户定稿版：本地权威快照 + 平台 logo + 当日可领折合人民币 + 聚焦当日新增
-//     小红书分享/<日期>.png              ← 发布用（带 logo，标题仍做「该平台」清洗）
-//     小红书分享/<日期>-全量清单-分批/    ← 全部进行中活动分批，仅备查（2026-12-12 起对照表已取消、评论区不发清单）
-//   --real 额外输出明文版（仅供自己核对，不发布）；--no-logo 关闭 logo；--online 才走线上接口
-//   ★ 12-12 起：本脚本只作文本物料生成器，必须带 --no-png；不再产出对照表.txt（图上已标平台名）
+//   2026-12-15 用户定稿：回退到一周前(12-07)版本——代码拼接出图、固定 6 格、恢复对照表 + 评论区清单。
+//     ★ 本脚本是唯一发布出图口径，定时任务直接跑（不要带 --no-png），不再走生图版 gen-xhs-card-t2i.mjs。
+//     小红书分享/<日期>.png              ← 发布用（代码画，带 logo，标题仍做「该平台」清洗）
+//     小红书分享/<日期>-对照表.txt        ← 一行编号对照，发布后自己发评论区
+//     小红书分享/<日期>-全量清单-分批/    ← 全部进行中活动分批，发评论区
+//   --real 额外输出明文版（仅供自己核对，不发布）；--no-logo 关闭 logo；--online 才走线上接口；--no-png 可选(仅文本)
 import { createCanvas, loadImage } from 'canvas'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -45,8 +46,8 @@ function clip(s, n) {
 // 默认只出代称（描述）版；加 --real 才额外输出明文版（仅供自己核对，不发布）
 let SHOW_REAL = false
 const GEN_REAL = process.argv.includes('--real')
-// 2026-12-11 用户定稿：每日发布图改走生图模型(gen-xhs-card-t2i.mjs)；
-// 本脚本加 --no-png 后只产分批清单等文本物料，不写 png，避免覆盖生图成品
+// 2026-12-15 回退：本脚本恢复为唯一发布出图口径（代码拼接版、固定 6 格）。
+// 默认就写 png；--no-png 仅作可选（只产文本物料、不覆盖 png），定时任务不要带此参数。
 const NO_PNG = process.argv.includes('--no-png')
 // 2026-12-03 用户定稿：默认带平台 logo（参考同平台工具盘点类笔记实测未判违规）；--no-logo 可关闭
 let LOGO_MODE = !process.argv.includes('--no-logo')
@@ -261,16 +262,18 @@ try { valuation = JSON.parse(fs.readFileSync(valPath, 'utf8')) } catch {}
 const valValid = valuation && valuation.date === todayTag && typeof valuation.totalYuan === 'number'
 if (valValid) console.log(`[xhs] 本站自测当日折合 ¥${valuation.totalYuan}（active ${valuation.activeCount} / 计价 ${valuation.pricedCount}）`)
 
-// ---- 选条：聚焦当日新增 / 当日更新（2026-12-11 用户改版：不硬凑 6 条）----
-// 2026-12-11 用户定稿：「内容决定格数，不为六格凑六个」。
-//   有由头（当日新增/当日规则更新）的列出来，有几个列几个，最多 6 格；
-//   不足 3 格时用最近更新的活动补到 3 格（3 格是下限）；同平台只保留一条。
+// ---- 选条：聚焦当日新增 / 当日更新（2026-12-15 回退：恢复固定 6 条，同 12-07 版）----
+// 用户 12-14 晚定稿：「回退到一周前的版本，图片用代码画、每天固定 6 条，先确保日更能发出去」。
+// 同平台只保留一条；当日新增优先，其余按最近更新补足到固定 6 条（格数恒定 6，不再动态）。
 const isNewToday = a => String(a.created_at || '').slice(0, 10) === todayTag
   || String(a.last_updated || '').slice(0, 10) === todayTag
 const pickedPlat = new Set()
 const picks = [...actives]
-  .filter(a => isNewToday(a))                       // 只取真正有由头的（当日新增/更新）
-  .sort((a, b) => new Date(b.last_updated || 0) - new Date(a.last_updated || 0))
+  .sort((a, b) => {
+    const na = isNewToday(a) ? 1 : 0, nb = isNewToday(b) ? 1 : 0
+    if (na !== nb) return nb - na
+    return new Date(b.last_updated || 0) - new Date(a.last_updated || 0)
+  })
   .filter(a => {
     const k = String(a.platform || '')
     if (pickedPlat.has(k)) return false
@@ -278,20 +281,8 @@ const picks = [...actives]
     return true
   })
   .slice(0, 6)
-// 不足 3 格才用最近更新补足到 3 格；有由头 ≥3 时一格都不硬凑
-if (picks.length < 3) {
-  for (const a of [...actives]
-    .filter(a => !isNewToday(a))
-    .sort((a, b) => new Date(b.last_updated || 0) - new Date(a.last_updated || 0))) {
-    if (picks.length >= 3) break
-    const k = String(a.platform || '')
-    if (pickedPlat.has(k)) continue
-    pickedPlat.add(k)
-    picks.push(a)
-  }
-}
-// 标题口径：只有全部条目都是真有由头才写「今天新上」，否则「今天仍在进行」（避免补位条目被误读成新上）
-const sectionTitle = picks.length > 0 && picks.every(isNewToday) ? '今天新上' : '今天仍在进行'
+// 标题口径：只要第一条是有由头就写「今天新上」，否则「今天仍在进行」（与固定 6 格一致）
+const sectionTitle = picks.length && isNewToday(picks[0]) ? '今天新上' : '今天仍在进行'
 
 const outDir = '小红书分享'
 fs.mkdirSync(outDir, { recursive: true })
@@ -597,7 +588,9 @@ picks.forEach((a, i) => {
   }
   ctx.fillStyle = '#e6eaf2'
   ctx.font = F(26)
-  ctx.fillText(clipW(ctx, sanitize(maskTitle(a.title)), 480), 158, mid + 8)
+  // 2026-12-15 回退首日：AutoClaw 注册礼标题经脱敏后与额度重复，出图改用平台特征词（不动数据）
+  const titleShown = /2亿\s*Tokens/.test(String(a.title || '')) ? '桌面智能体注册礼' : sanitize(maskTitle(a.title))
+  ctx.fillText(clipW(ctx, titleShown, 480), 158, mid + 8)
   // 额度（右侧按像素宽度自动折行，最多 3 行，尽量完整显示）
   // 显示级缩短表（仅出图，不动 data/activities.json）：避免折行不齐与「免…」促销措辞
   const CREDIT_DISPLAY = [
@@ -620,6 +613,8 @@ picks.forEach((a, i) => {
     ['最高9000积分（到账后1年有效）', '新人最高9000积分'],
     // 2026-12-11 动态格数改版：SoMark 括号说明折行成孤行，出图只保留核心口径
     ['免注册免Key（次数以官方为准）', '免注册免Key'],
+    // 2026-12-15 回退首日：AutoClaw 新用户注册礼带官网自标价值括号，折行成孤行，出图只保留核心额度
+    ['2亿 Tokens（官网标价值120元）', '新用户领2亿Tokens'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
@@ -725,8 +720,18 @@ if (!NO_PNG) {
   console.log('OK(仅文本物料·跳过png) ->', `(${m2.picks.length} 条精选 / ${actives.length} 进行中 / ${platCnt} 平台)`)
 }
 
-// 对照表已取消（2026-12-12 用户定稿）：图上已明确标出各家平台名，不再产出对照表.txt，评论区也不再发。
+// 对照表（2026-12-15 回退恢复）：一周前版本评论区会发一条编号对照表 + 全量清单分批。
+// 格式刻意压成一行「1智谱，2阶跃星辰，…」，方便直接复制粘贴到评论区。
 SHOW_REAL = false
+{
+  const short = (p) => String(p || '').trim().replace(/\s+/g, '')
+  const line = m2.picks.map((a, i) => `${i + 1}${/^\d/.test(short(a.platform)) ? ' ' : ''}${short(a.platform)}`).join('，')
+  // 尾部入群句按 12-07 原版恢复（站内群聊、配合官方关联群卡片、无站外链接）
+  const side = path.join(outDir, `${dateTag}-对照表.txt`)
+  fs.writeFileSync(side, line + '\n完整活动清单已同步到群聊，入群随时查看📊\n', 'utf8')
+  console.log('对照表 ->', side)
+  console.log('  ' + line)
+}
 
 // ③ 全量清单（2026-12-03 用户新增；12-03 v7 按用户反馈改为分批版；v9 语义压缩无省略号）：
 //    小红书评论区单条约 300 字上限，3210 字发不完 → 按类型分组自动拆批，每批 ≤300 字；

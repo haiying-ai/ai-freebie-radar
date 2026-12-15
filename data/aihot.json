@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "sourceUrl": "https://aihot.news/free-tokens",
   "mdUrl": "https://aihot.news/free-tokens.md",
   "totalYuan": 754,
   "itemCount": 58,
-  "updatedAt": "2026-12-14 06:41",
+  "updatedAt": "2026-12-15 06:41",
   "rule": "赠金/代金券按面值（1美元≈6.66元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
-  "note": "12-14：共58项（页面「可折算¥754」仅备查），较12-12的60项净减2；本站逐条diff真新增=Agnes AI全模态Flash模型API限免（官方定价页核实）；TRAE MiniMax M4昨日已入库；Qoder国际/M4每日限免、Telnyx从aihot消失（本站已收录或海外节点，不影响）。"
+  "note": "12-15：共58项（较12-14的58项持平），逐条diff仅TRAE两处额度下调（签到100→50、新用户注册1500/4000→1000，官方docs.trae.cn计费文档核实）；无全新平台；本站真新增=智谱AutoClaw新用户注册礼2亿Tokens（官网首页常驻，官网WebFetch+火花工坊多源核实，已入库id124）。今日为关窗日：硅基流动Xing4.1与扣子120积分今晚23:59收官。"
 }
