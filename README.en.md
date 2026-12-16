@@ -22,17 +22,24 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 95" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 92" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 120" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 1" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 93" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 92" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 120" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 0" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
 
-**🆖 New today (Dec 15)**
+**🔄 Recently updated (no new today)**
 
 | Platform | Credits | Category |
 |---|---|---|
 | **智谱 AutoClaw** | 2亿 Tokens（官网标价值120元） | 模型API额度 |
+| **智谱 ZCode** | 1亿 GLM-5.4 Tokens（每账号限领一次） · 至 2026-12-14 | 对话积分 |
+| **Agnes AI** | 文本/生图/生视频 Flash 型号 API ¥0（不限量） | 模型API额度 |
+| **TRAE** | 每日限额内扣 0 积分 · 至 2026-12-16 | 模型API额度 |
+| **Fortytwo** | 每天300万未缓存输入+100万输出 Token | 模型API额度 |
+| **云知声** | 输入/缓存/输出均 ¥0（限时） | 模型API额度 |
+| **UCloud 星图** | 25元算力金（每人限一张） | 模型API额度 |
+| **商汤小浣熊** | 最高9000积分（到账后1年有效） | 对话积分 |
 
-> 📡 **95** active offers · **92** platforms / **120** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **93** active offers · **92** platforms / **120** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-15 01:26 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-16 05:35 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem
