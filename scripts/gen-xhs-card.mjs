@@ -265,22 +265,137 @@ if (valValid) console.log(`[xhs] 本站自测当日折合 ¥${valuation.totalYua
 // ---- 选条：聚焦当日新增 / 当日更新（2026-12-15 回退：恢复固定 6 条，同 12-07 版）----
 // 用户 12-14 晚定稿：「回退到一周前的版本，图片用代码画、每天固定 6 条，先确保日更能发出去」。
 // 同平台只保留一条；当日新增优先，其余按最近更新补足到固定 6 条（格数恒定 6，不再动态）。
+// 2026-12-17 用户临时要求「挑 6 个最有价值的」→ 加可选 --by-value：按本站 valuation 折算金额降序挑 6 条，
+// 同品牌去重（阿里云云工开物/百炼只留价值最高的云工开物）。不带该参数时走原默认口径，定时任务不受影响。
+const BY_VALUE = process.argv.includes('--by-value')
+// 2026-12-17 用户临时要求「图片上直接换成 6 个平台的 logo 和名称」→ 卡片区中间文字显示真实平台名，
+// 同时取消对照表（图上已标平台名，对照表无意义）。默认口径不变，定时任务不带此参数。
+const SHOW_NAMES = process.argv.includes('--names')
 const isNewToday = a => String(a.created_at || '').slice(0, 10) === todayTag
   || String(a.last_updated || '').slice(0, 10) === todayTag
 const pickedPlat = new Set()
-const picks = [...actives]
-  .sort((a, b) => {
-    const na = isNewToday(a) ? 1 : 0, nb = isNewToday(b) ? 1 : 0
-    if (na !== nb) return nb - na
-    return new Date(b.last_updated || 0) - new Date(a.last_updated || 0)
-  })
-  .filter(a => {
-    const k = String(a.platform || '')
-    if (pickedPlat.has(k)) return false
-    pickedPlat.add(k)
+const valMap = new Map((valuation?.items || []).map(it => [it.id, Number(it.yuan) || 0]))
+const brandKey = a => BY_VALUE && /阿里云/.test(String(a.platform || '')) ? '阿里云' : String(a.platform || '')
+
+// ---- 2026-12-17 用户定稿：无新增日按「明确角度」选条，不再「最近更新补足」----
+// 用户诉求：当天 0 新增时，之前按 last_updated 补足 6 格毫无选题逻辑；改为多维度轮换。
+// 12-17 二次定稿：维度池扩为 8 个（价值/门槛/知名度 + 频率时效5类），按日期轮换；
+//   频率类（每天/每周/每月/长期/限时手慢无）按正则筛出该类，全取不截断6、格数可变，
+//   某类不足 3 项则跳过、顺延到下一类；非频率类仍取 6。有新增日仍走原「新增优先」。
+const THEMES = ['最有价值', '最容易到账', '大家都在领', '每天可领', '每周可领', '每月可领', '长期可领', '限时手慢无']
+// 门槛打分：越高越容易到账（注册/登录/自动发放 > 签到/任务 > 实名/学生认证 > 限量抢/邀请）
+const easeScore = a => {
+  const s = `${a.title || ''} ${a.summary || ''} ${a.rules || ''}`
+  let n = 0
+  if (/自动发放|自动到账|开通即|注册即|登录即|注册送|注册领|登录领|无需手动|直接领/.test(s)) n += 6
+  if (/每日签到|每天签到|签到/.test(s)) n += 3
+  if (/完成任务|做任务|体验任务/.test(s)) n += 1
+  if (/学生认证|实名|身份认证/.test(s)) n -= 2
+  if (/限量|先到先得|抢完即止|邀请|限量名额/.test(s)) n -= 3
+  return n + (valMap.get(a.id) || 0) / 1000
+}
+// 知名度打分：常见大厂/国民级产品优先
+const FAMOUS = /阿里云|腾讯云|火山引擎|字节|豆包|即梦|Trae|通义|千问|夸克|百度|文心|华为|盘古|小米|DeepSeek|深度求索|Kimi|月之暗面|智谱|GLM|MiniMax|海螺|商汤|360|讯飞|蚂蚁|百炼|混元|元宝/
+const fameScore = a => (FAMOUS.test(String(a.platform || '') + String(a.title || '')) ? 10 : 0)
+  + (valMap.get(a.id) || 0) / 1000
+// 频率维度分类：从 rules/summary/title 判断。限时手慢无须排除「限时折扣/优惠/5折/8折」噪声。
+const freqText = a => `${a.title || ''} ${a.summary || ''} ${a.rules || ''}`
+const isFreq = {
+  '每天可领': a => /每日|每天|每日签到|每日0点|每日自动|每日发放|日签/.test(freqText(a)),
+  '每周可领': a => /每周|周累计|周一|周末|周上限/.test(freqText(a)),
+  '每月可领': a => /每月|月度|每月1号|每月自动|月初/.test(freqText(a)),
+  '长期可领': a => /长期|永久|常青|不限时长|不限时间|无截止|长期有效/.test(freqText(a)),
+  '限时手慢无': a => {
+    const s = freqText(a)
+    if (!/限时|限量|先到先得|抢完即止|限量名额|限量领取|限时领取/.test(s)) return false
+    // 排除纯折扣/优惠类噪声（限时8折、限时5折、限时2折、限时优惠）——这类不是免费手慢无
+    if (/限时\s*\d\s*折|限时折扣|限时优惠|付费档.*折|API.*折/.test(s) && !/限时免费|限量免费|先到先得|抢完即止/.test(s)) return false
     return true
+  },
+}
+
+const newOnes = actives.filter(isNewToday)
+const byValue = (a, b) => (valMap.get(b.id) || 0) - (valMap.get(a.id) || 0)
+const sorterFor = t => t === '最容易到账' ? (a, b) => easeScore(b) - easeScore(a)
+  : t === '大家都在领' ? (a, b) => fameScore(b) - fameScore(a)
+  : byValue
+// 某角度选条（含品牌去重），返回候选数组；够不够 6 个由调用方判断
+const pickFor = t => {
+  const source = t && isFreq[t] ? actives.filter(isFreq[t]) : actives
+  const seen = new Set()
+  return [...source].sort(sorterFor(t)).filter(a => {
+    const k = brandKey(a)
+    if (seen.has(k)) return false
+    seen.add(k); return true
   })
-  .slice(0, 6)
+}
+
+// ---- 角度进度（2026-12-17 定稿：按序不重复、用完等新角度、凑不够6跳过）----
+const progressPath = new URL('../data/theme-progress.json', import.meta.url)
+const PICKS_ONLY = process.argv.includes('--picks-only')
+const argTheme = process.argv.slice(2).find(a => a.startsWith('--use-theme='))?.split('=')[1]
+let progress = { used: [], skipped: [] }
+try { progress = JSON.parse(fs.readFileSync(progressPath, 'utf8')) } catch {}
+
+const newOnesSort = (a, b) => {  // 有新增：原「新增优先 + 最近更新补足」
+  const na = isNewToday(a) ? 1 : 0, nb = isNewToday(b) ? 1 : 0
+  if (na !== nb) return nb - na
+  return new Date(b.last_updated || 0) - new Date(a.last_updated || 0)
+}
+const freshPicks = () => [...actives].sort(newOnesSort).filter((a, i, arr) => {
+  const k = brandKey(a)
+  return arr.findIndex(x => brandKey(x) === k) === i
+}).slice(0, 6)
+
+let theme = null, picks = [], needNewThemes = false
+if (BY_VALUE) {                       // 历史参数：强制最有价值，不写进度
+  theme = '最有价值'; picks = pickFor(theme).slice(0, 6)
+} else if (argTheme) {                 // 手动指定角度验证，不写进度
+  theme = argTheme; picks = pickFor(theme).slice(0, 6)
+} else if (newOnes.length) {           // 有新增：走原口径
+  picks = freshPicks()
+} else {                               // 无新增：按序取第一个「未用过 + 够6个」的角度
+  // used 是 [{theme,date}]，须按 .theme 判断，不能用 includes(字符串)
+  const usedThemes = progress.used.map(u => u.theme ?? u)
+  // 同一天重复出图：复用当天已用角度，不重复消耗（定时任务每天一次，此为防止手工重跑污染）
+  const todayUsed = progress.used.find(u => u.date === todayTag)
+  let chosen = todayUsed ? (todayUsed.theme ?? todayUsed) : null
+  if (!chosen) {
+    const remaining = THEMES.filter(t => !usedThemes.includes(t))
+    for (const t of remaining) {
+      const c = pickFor(t)
+      if (c.length >= 6) { chosen = t; break }
+      else if (!progress.skipped.includes(t)) {
+        console.log(`[xhs] 角度「${t}」去重后仅 ${c.length} 项(<6)，跳过待补录`)
+        if (!PICKS_ONLY) progress.skipped.push(t)
+      }
+    }
+  }
+  if (chosen) {
+    theme = chosen
+    picks = pickFor(chosen).slice(0, 6)
+    if (!PICKS_ONLY && !todayUsed) { progress.used.push({ theme: chosen, date: todayTag }); progress.skipped = [] }
+  } else {
+    // 全部角度用尽或都凑不够6 → 回退默认补足，提醒补充新角度
+    needNewThemes = true
+    picks = freshPicks()
+    console.log(`[xhs] ⚠️ 8角度已用尽或均不足6项，回退默认补足；需补充新角度（宁缺毋滥）`)
+  }
+}
+
+// 持久化进度（仅正式出图、有选定角度时写；--picks-only 不写）
+if (!PICKS_ONLY && theme && !BY_VALUE && !argTheme && !newOnes.length) {
+  fs.writeFileSync(progressPath, JSON.stringify(progress, null, 2) + '\n', 'utf8')
+  console.log(`[xhs] 角度进度：已用 ${progress.used.length}/8 -> ${progress.used.map(u => u.theme).join('、')}`)
+}
+if (theme) console.log(`[xhs] 无新增日选题角度：${theme}`)
+// 校验模式：只打印选条，不写任何文件（不覆盖当天物料）
+if (PICKS_ONLY) {
+  console.log(`[picks-only] 角度=${theme || '新增优先'} 有新增=${newOnes.length} 格数=${picks.length} needNew=${needNewThemes}`)
+  console.log(`[picks-only] 进度 used=${JSON.stringify(progress.used)} skipped=${JSON.stringify(progress.skipped)}`)
+  picks.forEach((a, i) => console.log(`  ${i + 1}. ${a.platform} | ¥${valMap.get(a.id) || 0} | ease=${easeScore(a).toFixed(2)} | fame=${fameScore(a)}`))
+  process.exit(0)
+}
 // 标题口径：只要第一条是有由头就写「今天新上」，否则「今天仍在进行」（与固定 6 格一致）
 const sectionTitle = picks.length && isNewToday(picks[0]) ? '今天新上' : '今天仍在进行'
 
@@ -589,8 +704,10 @@ picks.forEach((a, i) => {
   }
   ctx.fillStyle = '#e6eaf2'
   ctx.font = F(26)
-  // 2026-12-15 回退首日：AutoClaw 注册礼标题经脱敏后与额度重复，出图改用平台特征词（不动数据）
-  const titleShown = /2亿\s*Tokens/.test(String(a.title || '')) ? '桌面智能体注册礼' : sanitize(maskTitle(a.title))
+  // 2026-12-17 用户临时要求：--names 模式下卡片区直接显示平台真实名称（配 logo 一眼认出是哪家）
+  const titleShown = SHOW_NAMES
+    ? String(a.platform || '').replace(/\s+/g, '')
+    : (/2亿\s*Tokens/.test(String(a.title || '')) ? '桌面智能体注册礼' : sanitize(maskTitle(a.title)))
   ctx.fillText(clipW(ctx, titleShown, 480), 158, mid + 8)
   // 额度（右侧按像素宽度自动折行，最多 3 行，尽量完整显示）
   // 显示级缩短表（仅出图，不动 data/activities.json）：避免折行不齐与「免…」促销措辞
@@ -681,7 +798,8 @@ ctx.fillText('🔔 每天早上更新，关注我不迷路', 122, fy + 44)
 ctx.fillStyle = '#ffb3c8'
 ctx.font = F(24)
 // 2026-12-03 用户定稿：只写「评论区」，不写「置顶评论」
-ctx.fillText(showReal ? '💬 更多内容见评论区' : '💬 编号对应哪家？见评论区', 122, fy + 84)
+// 2026-12-17 --names 模式：图上已直接标平台名、且取消对照表，底部不再引导「编号对应哪家」
+ctx.fillText(showReal ? '💬 更多内容见评论区' : (SHOW_NAMES ? '💬 完整清单见评论区' : '💬 编号对应哪家？见评论区'), 122, fy + 84)
 
 // 免责（无链接、无「各平台」等聚合表述）+ 中文署名水印（不用英文站名）
 ctx.fillStyle = '#5b6780'
@@ -723,8 +841,9 @@ if (!NO_PNG) {
 
 // 对照表（2026-12-15 回退恢复）：一周前版本评论区会发一条编号对照表 + 全量清单分批。
 // 格式刻意压成一行「1智谱，2阶跃星辰，…」，方便直接复制粘贴到评论区。
+// 2026-12-17 --names 模式：图上已直接标平台名，用户要求取消对照表 → 跳过生成。
 SHOW_REAL = false
-{
+if (!SHOW_NAMES) {
   const short = (p) => String(p || '').trim().replace(/\s+/g, '')
   const line = m2.picks.map((a, i) => `${i + 1}${/^\d/.test(short(a.platform)) ? ' ' : ''}${short(a.platform)}`).join('，')
   // 尾部入群句按 12-07 原版恢复（站内群聊、配合官方关联群卡片、无站外链接）
