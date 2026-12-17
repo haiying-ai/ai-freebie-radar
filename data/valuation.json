@@ -1,10 +1,10 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "totalYuan": 749,
  "totalExact": 749.2,
- "activeCount": 93,
+ "activeCount": 92,
  "pricedCount": 22,
- "skippedCount": 71,
+ "skippedCount": 70,
  "unpricedIds": [
   1,
   2,
@@ -511,11 +511,6 @@
    "reason": "Kuka-T 每日限额内 0 积分、产品内按次限额，无公示单价，不计价"
   },
   {
-   "id": 111,
-   "platform": "TRAE",
-   "reason": "MiniMax-M4 新用户限免为产品内按次限额、无公示折算单价，不计价"
-  },
-  {
    "id": 116,
    "platform": "模思 MOSS",
    "reason": "实时音视频限免为 ¥0 动态限时价、无公示折算单价，不计价"
@@ -546,5 +541,5 @@
    "reason": "AutoClaw 新用户注册 2亿 Tokens 为客户端内积分、官网自标120元非本站计价口径，无公示对外单价，不计价"
   }
  ],
- "generatedAt": "2026-12-16T05:35:34+00:00"
+ "generatedAt": "2026-12-17T01:26:46+00:00"
 }
