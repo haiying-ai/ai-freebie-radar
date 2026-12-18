@@ -1,10 +1,10 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "totalYuan": 749,
  "totalExact": 749.2,
- "activeCount": 92,
+ "activeCount": 95,
  "pricedCount": 22,
- "skippedCount": 70,
+ "skippedCount": 73,
  "unpricedIds": [
   1,
   2,
@@ -506,11 +506,6 @@
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
-   "id": 108,
-   "platform": "TRAE",
-   "reason": "Kuka-T 每日限额内 0 积分、产品内按次限额，无公示单价，不计价"
-  },
-  {
    "id": 116,
    "platform": "模思 MOSS",
    "reason": "实时音视频限免为 ¥0 动态限时价、无公示折算单价，不计价"
@@ -539,7 +534,27 @@
    "id": 124,
    "platform": "智谱 AutoClaw",
    "reason": "AutoClaw 新用户注册 2亿 Tokens 为客户端内积分、官网自标120元非本站计价口径，无公示对外单价，不计价"
+  },
+  {
+   "id": 125,
+   "platform": "JetBrains Junie",
+   "reason": "JetBrains Junie Lite 为产品内免费模型档、无额度数字与公示单价，不计价"
+  },
+  {
+   "id": 126,
+   "platform": "v0（Vercel）",
+   "reason": "v0 新用户5美元为产品内一次性额度、不可提现、无对外公示折算单价，不计价"
+  },
+  {
+   "id": 127,
+   "platform": "Fish Audio",
+   "reason": "Fish Audio 每月8000积分为产品内额度、按次生成、无公示对外单价，不计价"
+  },
+  {
+   "id": 128,
+   "platform": "Captions",
+   "reason": "Captions 最高200积分为一次性产品内额度、导出需订阅、无公示单价，不计价"
   }
  ],
- "generatedAt": "2026-12-17T01:26:46+00:00"
+ "generatedAt": "2026-12-18T01:36:33+00:00"
 }

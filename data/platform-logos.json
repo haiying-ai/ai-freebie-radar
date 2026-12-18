@@ -463,5 +463,29 @@
     "color": "#000000",
     "glyph": "A",
     "source": "official:https://agnes-ai.cn/images/biglogo.png (1134px black circle + white stylized A)"
+  },
+  "JetBrains Junie": {
+    "file": "JetBrains_Junie.png",
+    "color": "#FE315D",
+    "glyph": "J",
+    "source": "official:https://www.jetbrains.com/favicon.ico (64px gradient square)"
+  },
+  "v0（Vercel）": {
+    "file": "v0_Vercel.png",
+    "color": "#000000",
+    "glyph": "V",
+    "source": "official:https://vercel.com/favicon.ico (48px black circle + white triangle)"
+  },
+  "Fish Audio": {
+    "file": null,
+    "color": "#F59E0B",
+    "glyph": "F",
+    "source": "badge-only（官网 favicon 无法获取，用品牌色徽章）"
+  },
+  "Captions": {
+    "file": null,
+    "color": "#7C3AED",
+    "glyph": "C",
+    "source": "badge-only（官网 favicon 返回 HTML，用品牌色徽章）"
   }
 }
