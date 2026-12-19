@@ -487,5 +487,17 @@
     "color": "#7C3AED",
     "glyph": "C",
     "source": "badge-only（官网 favicon 返回 HTML，用品牌色徽章）"
+  },
+  "AMD Radeon Cloud": {
+    "file": "AMDRadeon.png",
+    "color": "#111111",
+    "glyph": "A",
+    "source": "official:https://gpuopen.com/apple-touch-icon.png (AMD official developer site, black angular mark)"
+  },
+  "面壁智能 ModelBest": {
+    "file": "ModelBest.png",
+    "color": "#4A56D9",
+    "glyph": "M",
+    "source": "official:https://platform.modelbest.cn/favicon.ico (blue angular M mark)"
   }
 }

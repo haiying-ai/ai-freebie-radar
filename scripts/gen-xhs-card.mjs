@@ -742,6 +742,9 @@ picks.forEach((a, i) => {
     ['5 美元一次性额度 + 每天 7 条消息', '一次性额度+每天7条'],
     ['8000 积分/月（约 7 分钟语音生成）', '每月8000积分'],
     ['最高 200 积分（一次性）', '最高200积分'],
+    // 2026-12-19 新增两条：新条目额度带括号说明，折行会留孤行括号
+    ['免费共享 API（每日额度按账号重置）', '共享API每日重置'],
+    ['新用户100积分 + 4款MiniCPM模型限时免费', '100积分+4款限免模型'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)

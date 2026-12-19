@@ -1,10 +1,10 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "totalYuan": 749,
  "totalExact": 749.2,
- "activeCount": 95,
+ "activeCount": 97,
  "pricedCount": 22,
- "skippedCount": 73,
+ "skippedCount": 75,
  "unpricedIds": [
   1,
   2,
@@ -554,7 +554,17 @@
    "id": 128,
    "platform": "Captions",
    "reason": "Captions 最高200积分为一次性产品内额度、导出需订阅、无公示单价，不计价"
+  },
+  {
+   "id": 129,
+   "platform": "AMD Radeon Cloud",
+   "reason": "AMD Token Factory 为免费共享API池、每日额度按账号pts计且不公开固定数额、非费用非积分，无公示对外单价，不计价"
+  },
+  {
+   "id": 130,
+   "platform": "面壁智能 ModelBest",
+   "reason": "面壁ModelBest新用户100积分为产品内额度、4款限免模型按次/动态限免、无公示对外单价，不计价"
   }
  ],
- "generatedAt": "2026-12-18T01:36:33+00:00"
+ "generatedAt": "2026-12-19T01:24:33+00:00"
 }

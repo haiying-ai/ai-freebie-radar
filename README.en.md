@@ -3,7 +3,7 @@
 # AI Freebie Radar
 
 <!-- DYNAMIC:HEADLINE START -->
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 96 platforms — one page, expired offers removed automatically.**
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 98 platforms — one page, expired offers removed automatically.**
 <!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -22,20 +22,18 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 95" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 96" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 124" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 4" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 97" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 98" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 126" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 2" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
 
-**🆖 New today (Dec 18)**
+**🆖 New today (Dec 19)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **Captions** | 最高 200 积分（一次性） | 视频生成 |
-| **Fish Audio** | 8000 积分/月（约 7 分钟语音生成） · 至 2026-12-31 | 模型API额度 |
-| **v0（Vercel）** | 5 美元一次性额度 + 每天 7 条消息 | Agent搭建额度 |
-| **JetBrains Junie** | 免费模型档（额度未公布） · 至 2026-12-31 | Agent搭建额度 |
+| **面壁智能 ModelBest** | 新用户100积分 + 4款MiniCPM模型限时免费 | 模型API额度 |
+| **AMD Radeon Cloud** | 免费共享 API（每日额度按账号重置） | 模型API额度 |
 
-> 📡 **95** active offers · **96** platforms / **124** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **97** active offers · **98** platforms / **126** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-18 09:36 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-19 09:25 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem
