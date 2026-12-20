@@ -1,10 +1,10 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "totalYuan": 749,
  "totalExact": 749.2,
- "activeCount": 97,
+ "activeCount": 102,
  "pricedCount": 22,
- "skippedCount": 75,
+ "skippedCount": 80,
  "unpricedIds": [
   1,
   2,
@@ -564,7 +564,32 @@
    "id": 130,
    "platform": "面壁智能 ModelBest",
    "reason": "面壁ModelBest新用户100积分为产品内额度、4款限免模型按次/动态限免、无公示对外单价，不计价"
+  },
+  {
+   "id": 131,
+   "platform": "Meldport",
+   "reason": "Meldport 每月300万Token为:free模型共享池、无公示对外折算单价，不计价"
+  },
+  {
+   "id": 132,
+   "platform": "ScaleDown",
+   "reason": "ScaleDown 5款模型12月按调用量限免、无赠送固定面值，不计价"
+  },
+  {
+   "id": 133,
+   "platform": "Viyou AI",
+   "reason": "Viyou AI 每日签到积分为产品内额度、按次生成、无公示对外单价，不计价"
+  },
+  {
+   "id": 134,
+   "platform": "书生 Intern AI",
+   "reason": "书生Intern AI 每月1.8亿Token为免费层、模型无公示对外单价，不计价"
+  },
+  {
+   "id": 135,
+   "platform": "模思 MOSS",
+   "reason": "MOSS-VL 两款视觉模型限时免费按调用量计费、无固定面值，不计价"
   }
  ],
- "generatedAt": "2026-12-19T01:24:33+00:00"
+ "generatedAt": "2026-12-20T01:18:37+00:00"
 }

@@ -3,7 +3,7 @@
 # AI Freebie Radar
 
 <!-- DYNAMIC:HEADLINE START -->
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 98 platforms — one page, expired offers removed automatically.**
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 102 platforms — one page, expired offers removed automatically.**
 <!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -22,18 +22,21 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 97" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 98" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 126" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 2" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 102" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 102" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 131" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 5" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
 
-**🆖 New today (Dec 19)**
+**🆖 New today (Dec 20)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **面壁智能 ModelBest** | 新用户100积分 + 4款MiniCPM模型限时免费 | 模型API额度 |
-| **AMD Radeon Cloud** | 免费共享 API（每日额度按账号重置） | 模型API额度 |
+| **模思 MOSS** | 2款视觉模型限时免费（0积分） · 至 2026-12-21 | 模型API额度 |
+| **书生 Intern AI** | 每月9000万输入+9000万输出Tokens | 模型API额度 |
+| **Viyou AI** | 首日180积分 + 7天累计710 + 邀请各500 | 图片生成 |
+| **ScaleDown** | 5款模型免费（12月不限量） · 至 2026-12-31 | 模型API额度 |
+| **Meldport** | 每月300万Tokens（跨免费模型共享） | 模型API额度 |
 
-> 📡 **97** active offers · **98** platforms / **126** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **102** active offers · **102** platforms / **131** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-19 09:25 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-20 09:18 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem

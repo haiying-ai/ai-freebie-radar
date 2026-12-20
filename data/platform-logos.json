@@ -499,5 +499,29 @@
     "color": "#4A56D9",
     "glyph": "M",
     "source": "official:https://platform.modelbest.cn/favicon.ico (blue angular M mark)"
+  },
+  "Meldport": {
+    "file": "Meldport.png",
+    "color": "#1F2937",
+    "glyph": "M",
+    "source": "official:https://favicon.im/meldport.com?largest=true (180px dark geometric blocks)"
+  },
+  "ScaleDown": {
+    "file": "ScaleDown.png",
+    "color": "#2563EB",
+    "glyph": "S",
+    "source": "official:https://favicon.im/scaledown.ai?largest=true (500px blue diamond burst)"
+  },
+  "Viyou AI": {
+    "file": "Viyou AI.png",
+    "color": "#6D28D9",
+    "glyph": "V",
+    "source": "official:https://favicon.im/viyou.ai?largest=true (180px gradient V)"
+  },
+  "书生 Intern AI": {
+    "file": "书生 Intern AI.png",
+    "color": "#2563EB",
+    "glyph": "书",
+    "source": "official:https://intern-ai.org.cn/logoIcon.png (32px scholar mascot, upscaled)"
   }
 }
