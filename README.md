@@ -3,9 +3,9 @@
 # 🎯 AI 资源白嫖雷达
 
 <!-- DYNAMIC:HEADLINE START -->
-**每天自动核验更新 102 个 AI 平台的免费额度，一页看全，到期自动下架。**
+**每天自动核验更新 105 个 AI 平台的免费额度，一页看全，到期自动下架。**
 
-*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 102 platforms — expired offers are delisted automatically.*
+*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 105 platforms — expired offers are delisted automatically.*
 <!-- DYNAMIC:HEADLINE END -->
 
 [![在线体验](https://img.shields.io/badge/%F0%9F%9A%80-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -25,21 +25,19 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 实时数据（每日 09:10 自动核验更新）
 
-<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 102" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 102" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 131" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 5" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中可领: 12.5亿Token" height="32" valign="middle">
+<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 105" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 105" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 134" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 3" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中可领: 12.5亿Token" height="32" valign="middle">
 
-**🆕 今日新增（12月20日）**
+**🆕 今日新增（12月21日）**
 
 | 平台 | 额度 | 分类 |
 |---|---|---|
-| **模思 MOSS** | 2款视觉模型限时免费（0积分） · 至 2026-12-21 | 模型API额度 |
-| **书生 Intern AI** | 每月9000万输入+9000万输出Tokens | 模型API额度 |
-| **Viyou AI** | 首日180积分 + 7天累计710 + 邀请各500 | 图片生成 |
-| **ScaleDown** | 5款模型免费（12月不限量） · 至 2026-12-31 | 模型API额度 |
-| **Meldport** | 每月300万Tokens（跨免费模型共享） | 模型API额度 |
+| **Prior Labs TabPFN** | 每日500万+每月500万 Token（新户前14天每月20… | 模型API额度 |
+| **JigsawStack** | 每月100万 Token（全模型可用） | 模型API额度 |
+| **百度搭子 DuMate** | 每日1000积分（当日有效、次日0点刷新） | 对话积分 |
 
-> 📡 共 **102 项**进行中活动 · 已收录 **102 个平台 / 131 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 共 **105 项**进行中活动 · 已收录 **105 个平台 / 134 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>数据快照：2026-12-20 09:18（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
+<sub>数据快照：2026-12-21 09:30（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## 🤔 解决什么问题

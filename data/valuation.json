@@ -1,10 +1,10 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "totalYuan": 749,
  "totalExact": 749.2,
- "activeCount": 102,
+ "activeCount": 105,
  "pricedCount": 22,
- "skippedCount": 80,
+ "skippedCount": 83,
  "unpricedIds": [
   1,
   2,
@@ -589,7 +589,22 @@
    "id": 135,
    "platform": "模思 MOSS",
    "reason": "MOSS-VL 两款视觉模型限时免费按调用量计费、无固定面值，不计价"
+  },
+  {
+   "id": 136,
+   "platform": "百度搭子 DuMate",
+   "reason": "百度搭子DuMate每日1000积分为产品内额度、当日清零、无公示对外单价，不计价"
+  },
+  {
+   "id": 137,
+   "platform": "JigsawStack",
+   "reason": "JigsawStack Free每月100万Token为结构化输出API免费层、按量无面值，不计价"
+  },
+  {
+   "id": 138,
+   "platform": "Prior Labs TabPFN",
+   "reason": "Prior Labs TabPFN Free档每日/每月500万Token为表格预测模型免费层、按量无面值，不计价"
   }
  ],
- "generatedAt": "2026-12-20T01:18:37+00:00"
+ "generatedAt": "2026-12-21T01:31:03+00:00"
 }

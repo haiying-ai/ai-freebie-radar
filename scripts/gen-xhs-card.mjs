@@ -712,7 +712,12 @@ picks.forEach((a, i) => {
   const titleShown = SHOW_NAMES
     ? String(a.platform || '').replace(/\s+/g, '')
     : (/2亿\s*Tokens/.test(String(a.title || '')) ? '桌面智能体注册礼' : sanitize(maskTitle(a.title)))
-  ctx.fillText(clipW(ctx, titleShown, 480), 158, mid + 8)
+  // 标题显示级缩短（仅出图，不动数据）：过长标题被 clipW 截断成「…」，出图只保留核心口径
+  const TITLE_DISPLAY = [
+    ['基础档每日/每月各500万', 'TabPFN 每日每月500万Token'],
+  ]
+  const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
+  ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
   // 额度（右侧按像素宽度自动折行，最多 3 行，尽量完整显示）
   // 显示级缩短表（仅出图，不动 data/activities.json）：避免折行不齐与「免…」促销措辞
   const CREDIT_DISPLAY = [

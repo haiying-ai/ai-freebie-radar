@@ -523,5 +523,26 @@
     "color": "#2563EB",
     "glyph": "书",
     "source": "official:https://intern-ai.org.cn/logoIcon.png (32px scholar mascot, upscaled)"
+  },
+  "百度搭子 DuMate": {
+    "file": "DuMate.png",
+    "color": "#6C7BF0",
+    "glyph": "D",
+    "dark_bg": false,
+    "source": "official:https://now.bdstatic.com/store/v2/d33e0f5/dumate-portal/b63409a/favicon.png (淡紫渐变圆角方+黑色笑脸)"
+  },
+  "JigsawStack": {
+    "file": "JigsawStack.png",
+    "color": "#18181A",
+    "glyph": "J",
+    "dark_bg": true,
+    "source": "official:https://jigsawstack.com/jigsaw_app_icon.svg (黑底圆角方+白色拼图块, PIL近似绘制)"
+  },
+  "Prior Labs TabPFN": {
+    "file": "PriorLabs.png",
+    "color": "#3B2E8F",
+    "glyph": "P",
+    "dark_bg": false,
+    "source": "official:https://priorlabs.ai/webflow/images/favicon.png (深蓝紫P字母)"
   }
 }
