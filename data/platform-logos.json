@@ -544,5 +544,12 @@
     "glyph": "P",
     "dark_bg": false,
     "source": "official:https://priorlabs.ai/webflow/images/favicon.png (深蓝紫P字母)"
+  },
+  "小红书 dots": {
+    "file": null,
+    "color": "#FF2442",
+    "glyph": "小",
+    "dark_bg": false,
+    "source": "官方dots.ai favicon外网不可达(HTTP000)，走小红书品牌色徽章#FF2442"
   }
 }

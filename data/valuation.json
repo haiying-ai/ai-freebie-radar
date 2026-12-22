@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "totalYuan": 749,
  "totalExact": 749.2,
  "activeCount": 105,
@@ -586,11 +586,6 @@
    "reason": "书生Intern AI 每月1.8亿Token为免费层、模型无公示对外单价，不计价"
   },
   {
-   "id": 135,
-   "platform": "模思 MOSS",
-   "reason": "MOSS-VL 两款视觉模型限时免费按调用量计费、无固定面值，不计价"
-  },
-  {
    "id": 136,
    "platform": "百度搭子 DuMate",
    "reason": "百度搭子DuMate每日1000积分为产品内额度、当日清零、无公示对外单价，不计价"
@@ -604,7 +599,12 @@
    "id": 138,
    "platform": "Prior Labs TabPFN",
    "reason": "Prior Labs TabPFN Free档每日/每月500万Token为表格预测模型免费层、按量无面值，不计价"
+  },
+  {
+   "id": 139,
+   "platform": "小红书 dots",
+   "reason": "小红书dots3-note-prev为当前免费体验API、按调用量限免无固定面值、无公示对外单价，不计价"
   }
  ],
- "generatedAt": "2026-12-21T01:31:03+00:00"
+ "generatedAt": "2026-12-22T01:30:52+00:00"
 }

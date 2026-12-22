@@ -427,6 +427,14 @@
       "body": "# AI资源日报12月21日：新增3项折合约12.5亿Token\n\n今天是周一，雷达上共有105个活动在进行，可领资源折合约12.5亿Token。\n\n今日新增3项，均为官方确认的免费入口：百度「搭子 DuMate」个人体验版0元，每天登录送1000积分，可用来整理文件、定时推送、生成文档和图片，积分当日有效、次日0点刷新；JigsawStack 结构化输出API免费层每月含100万Token，全模型可用，适合侧项目做OCR、网页抓取；Prior Labs 的 TabPFN API 免费档每日与每月各500万Token，新户前14天每月2000万，用于表格数据预测。三项均无公示对外单价，未计入上面的折算值。\n\n仍可领的重点：雄安国际Token平台个人注册实名0元领1亿Token（有效1个月）、智谱AutoClaw注册领2亿Tokens、商汤小浣熊新人最高9000积分、七牛云每日1亿Token。模思MOSS-VL 两款视觉模型限免今天（12月21日）15:00 收口；ScaleDown、七牛云、WorkBuddy Hy4 flash、JetBrains Junie Lite、Fish Audio 等一批权益本月底到点，以各自官方页面为准。\n\n测算口径：只统计本站已收录且进行中的活动，代金券按面值、通用Token按官方单价保守折算，产品内专属积分、按次权益和会员订阅不计入，数字随活动开关变化，与聚合站汇总不同，仅供参考。\n\n站点每天更新：https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN ，建议收藏。\n\n高亮：新增3项官方免费入口（百度搭子DuMate/JigsawStack/Prior Labs TabPFN）|进行中105项折合约12.5亿Token|模思MOSS-VL今天15:00收口\n",
       "highlights": "新增3项官方免费入口（百度搭子DuMate/JigsawStack/Prior Labs TabPFN）|进行中105项折合约12.5亿Token|模思MOSS-VL今天15:00收口",
       "auto_generated": false
+    },
+    {
+      "id": 93,
+      "digest_date": "2026-12-22",
+      "title": "AI资源日报12月22日：新增2项，折合约12.5亿Token",
+      "body": "今天是周一，雷达上共有105个活动在进行，其中22项可按官方单价折算，合计折合约12.5亿Token。今天有两处新动作，都来自官方页面核实。\n\n先看新增的。小红书 Dots 开放平台把 dots3-note Preview 模型开放免费体验，手机号登录建个 API Key 就能调用，兼容 OpenAI 和 Anthropic 两种协议，512K 上下文，文本、图片、视频、音频都能传，单密钥每分钟 60 次请求、150 万 Token，官方说恢复收费前会提前告知，目前没有截止日期。想试多模态接口的可以留意。\n\n另一处是商汤小浣熊。免费版登录后点每日积分弹窗完成验证，每天能领 300 积分，当日 24 点前领、每笔 7 天有效；新人任务额度也上调到最高 12000 积分（注册、桌面端、移动端各 3000，受邀再加 3000）。另外 12 月 14 日起还有个 21 天打卡挑战，每日做任务转一次盘。\n\n临期方面：模思 MOSS-VL 两款视觉模型限免已于昨天 15:00 收官；12 月 31 日会有一批活动集中到期，包括腾讯 TokenHub、阿里云百炼、WorkBuddy Hy4 flash、ScaleDown 等，想领的这两天抓紧。\n\n测算口径说明：折算值只统计本站能按官方单价核价的 22 项，产品内专属积分、按次赠送、动态限免和长期免费模型不计入，具体规则以各家官方公告为准。站点每天早上更新：https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN ，建议收藏。",
+      "highlights": "小红书 dots3-note Preview 免费体验（多模态/512K/无截止）| 商汤小浣熊每日签到300积分+新人12000积分 | 模思MOSS-VL昨日15:00收官",
+      "auto_generated": false
     }
   ]
 }

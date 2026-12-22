@@ -3,7 +3,7 @@
 # AI Freebie Radar
 
 <!-- DYNAMIC:HEADLINE START -->
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 105 platforms — one page, expired offers removed automatically.**
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 106 platforms — one page, expired offers removed automatically.**
 <!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -22,19 +22,18 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 105" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 105" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 134" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 3" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 105" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 106" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 135" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 2" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 1248M Tokens" height="32" valign="middle">
 
-**🆖 New today (Dec 21)**
+**🆖 New today (Dec 22)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **Prior Labs TabPFN** | 每日500万+每月500万 Token（新户前14天每月20… | 模型API额度 |
-| **JigsawStack** | 每月100万 Token（全模型可用） | 模型API额度 |
-| **百度搭子 DuMate** | 每日1000积分（当日有效、次日0点刷新） | 对话积分 |
+| **小红书 dots** | 当前免费体验（dots3-note-prev，60RPM… | 模型API额度 |
+| **商汤小浣熊** | 新人最高12000积分 + 每日签到300积分 | 对话积分 |
 
-> 📡 **105** active offers · **105** platforms / **134** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **105** active offers · **106** platforms / **135** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-21 09:30 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-22 09:30 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem

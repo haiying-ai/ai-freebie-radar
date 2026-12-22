@@ -89,6 +89,7 @@ const POS = [
   [/阶跃|StepFun|StepAudio/, '多模态大模型'],
   [/蚂蚁|百灵|Ling-|支付宝|PAYTHON/, '大模型官方 · 对话'],
   [/微信|小程序/, '小程序生态 AI'],
+  [/小红书|dots/i, '社区平台 · 大模型 API'],
   [/熙娱|xiyu/i, '第三方积分平台'],
   [/MonkeyCode/i, '开源云端开发平台'],
   [/CodeGeeX/i, '开源补全插件'],
