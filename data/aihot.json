@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-22",
-  "sourceUrl": "https://aihot.news/free-tokens",
-  "mdUrl": "https://aihot.news/free-tokens.md",
-  "totalYuan": 809,
-  "itemCount": 55,
-  "updatedAt": "2026-12-22T06:41:00+08:00",
-  "rule": "赠金/代金券按面值（1美元≈6.71元）；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送、暂无适用单价的暂不折价。",
-  "note": "2026-12-22 备查：aihot 共55项提供方条目（较12-21的56项移除2条模思MOSS、新增商汤小浣熊每日300积分），meta无全局¥汇总；本站今日2新增均来自全网搜索+官方页核实。meta折算¥809仅备查、不用于本站计价。"
+ "date": "2026-12-23",
+ "sourceUrl": "https://aihot.news/free-tokens",
+ "mdUrl": "https://aihot.news/free-tokens.md",
+ "totalYuan": null,
+ "itemCount": 56,
+ "updatedAt": "2026-12-23T06:41:00+08:00",
+ "rule": "赠金/代金券按面值；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送和长期免费模型暂不折价。",
+ "note": "2026-12-23 备查：aihot 共56项提供方条目（较12-22净增1），meta无全局¥汇总；本站今日8条新增主要来自全网搜索+官方页核实。仅备查、不用于本站计价。"
 }

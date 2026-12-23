@@ -716,6 +716,11 @@ picks.forEach((a, i) => {
   // 标题显示级缩短（仅出图，不动数据）：过长标题被 clipW 截断成「…」，出图只保留核心口径
   const TITLE_DISPLAY = [
     ['基础档每日/每月各500万', 'TabPFN 每日每月500万Token'],
+    // 2026-12-23 新增四条显示级缩短：过长标题被 clipW 截断出「…」，仅出图缩短、不动数据
+    ['V2.5-TTS', 'V2.5-TTS 三款模型限时免费'],
+    ['每日 500 万 Tokens', '每日500万Tokens免费'],
+    ['基础 $0 档每日 100 次请求', 'Free档每日100次/5万Tokens'],
+    ['可用模型每日 50 次请求', '免费模型每日50次请求'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)

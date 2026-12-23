@@ -1,10 +1,10 @@
 {
- "date": "2026-12-22",
- "totalYuan": 749,
- "totalExact": 749.2,
- "activeCount": 105,
- "pricedCount": 22,
- "skippedCount": 83,
+ "date": "2026-12-23",
+ "totalYuan": 2148,
+ "totalExact": 2147.8,
+ "activeCount": 113,
+ "pricedCount": 24,
+ "skippedCount": 89,
  "unpricedIds": [
   1,
   2,
@@ -187,6 +187,18 @@
    "platform": "UCloud 星图",
    "yuan": 25.0,
    "basis": "UCloud 星图新客 25 元算力金（星力卡），按面值"
+  },
+  {
+   "id": 141,
+   "platform": "Deepgram",
+   "yuan": 1332.0,
+   "basis": "Deepgram 官方新账号 $200 免费信用额度 × 6.66（免绑卡、不过期），按面值"
+  },
+  {
+   "id": 147,
+   "platform": "Sakana Code",
+   "yuan": 66.6,
+   "basis": "Sakana Code 登录送 $10 Credits × 6.66，按面值"
   }
  ],
  "skipped": [
@@ -604,7 +616,37 @@
    "id": 139,
    "platform": "小红书 dots",
    "reason": "小红书dots3-note-prev为当前免费体验API、按调用量限免无固定面值、无公示对外单价，不计价"
+  },
+  {
+   "id": 140,
+   "platform": "小米 MiMo",
+   "reason": "MiMo-V2.5-TTS 三款模型限时免费按量调用、无面值，不计价"
+  },
+  {
+   "id": 142,
+   "platform": "Inferaft",
+   "reason": "每日 500 万免费 Tokens 为动态日额度、按日重置，不计价"
+  },
+  {
+   "id": 143,
+   "platform": "Plugsky",
+   "reason": "Free $0 档每日 100 次/5 万 Tokens 为按量免费层、无面值，不计价"
+  },
+  {
+   "id": 144,
+   "platform": "cheapllm.shop",
+   "reason": "qwen4-35b-a3b 免费调用无限额、按量无面值，不计价"
+  },
+  {
+   "id": 145,
+   "platform": "OpenRouter",
+   "reason": ":free 模型按每日请求次数限免、无固定面值，不计价"
+  },
+  {
+   "id": 146,
+   "platform": "GitHub Copilot",
+   "reason": "每月 2000 次代码补全为按次免费层，不计价"
   }
  ],
- "generatedAt": "2026-12-22T01:30:52+00:00"
+ "generatedAt": "2026-12-23T01:32:54+00:00"
 }
