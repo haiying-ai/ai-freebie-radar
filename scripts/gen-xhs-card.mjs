@@ -79,6 +79,8 @@ const POS = [
   [/京东/, '大模型官方 · 电商场景'],
   [/快手|可灵|Kling/, 'AI 创作 · 视频生成'],
   [/七牛/, '云存储服务商'],
+  [/天翼AI开放平台|TeleChat3/, '运营商自研大模型'],
+  [/AI STORE/, '运营商模型广场'],
   [/移动云|MoMA|联通|电信|天翼/, '运营商云'],
   [/超算|SCNet/, '国家队超算平台'],
   [/硅基流动|SiliconFlow/, '模型聚合API站'],
@@ -95,6 +97,9 @@ const POS = [
   [/CodeGeeX/i, '开源补全插件'],
   [/Cursor|Windsurf/, '海外AI编程IDE'],
   [/JetBrains|Junie/, '海外AI编程工具'],
+  [/Vercel AI Gateway/, '模型网关·轨迹评测'],
+  [/Hive/, '并行编程 Agent'],
+  [/MOSS/, '多模态生成模型'],
   [/v0|Vercel/, 'AI应用生成工具'],
   [/Fish Audio/, '语音合成平台'],
   [/Captions/, 'AI视频剪辑工具'],
@@ -721,6 +726,9 @@ picks.forEach((a, i) => {
     ['每日 500 万 Tokens', '每日500万Tokens免费'],
     ['基础 $0 档每日 100 次请求', 'Free档每日100次/5万Tokens'],
     ['可用模型每日 50 次请求', '免费模型每日50次请求'],
+    // 2026-12-24 新增两条显示级缩短：过长标题被 clipW 截断出「…」，仅出图缩短、不动数据
+    ['MOSS-MOVA-1.1', 'MOSS-MOVA-1.1 视频生成'],
+    ['langchain/raven-1', 'raven-1 评测 Agent 轨迹'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
@@ -756,6 +764,10 @@ picks.forEach((a, i) => {
     // 2026-12-19 新增两条：新条目额度带括号说明，折行会留孤行括号
     ['免费共享 API（每日额度按账号重置）', '共享API每日重置'],
     ['新用户100积分 + 4款MiniCPM模型限时免费', '100积分+4款限免模型'],
+    // 2026-12-24 新增三条：括号孤行与 -Free 被清洗成「-基础」的显示级修正，仅出图、不动数据
+    ['20 美元 Hive Credits', '20美元积分（永久·免绑卡）'],
+    ['三款星辰 -Free 模型共享超 1 万亿 Token', '三款星辰模型共享超1万亿Token'],
+    ['1 亿 Tokens 免费试用', '1亿Tokens体验（3个月有效）'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)

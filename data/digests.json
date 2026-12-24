@@ -445,6 +445,16 @@
    "auto_generated": false,
    "created_at": "2026-12-23T09:45:00+08:00",
    "updated_at": "2026-12-23T09:45:00+08:00"
+  },
+  {
+   "id": 96,
+   "digest_date": "2026-12-24",
+   "title": "AI资源日报12月24日：新增5项，约38.0亿Token",
+   "body": "今天是周四，雷达上118个活动仍在进行，今日新增5个经官方页面核实的免费入口，折合约38.0亿Token。\n\n【今日新增】\n· 模思 MOSS｜MOSS-MOVA-1.1 视频生成限时免费，0积分生成带音轨MP4\n· Vercel AI Gateway｜langchain/raven-1 免费评测 Agent 轨迹至12月31日\n· Hive｜Google/GitHub 登录送20美元积分，永不过期、免绑卡\n· 中国电信天翼AI开放平台｜TeleChat3-438B-A24B 免费试用1亿Tokens\n· 中国电信 AI STORE｜星辰大模型体验月，三款-Free模型共享超1万亿Token\n\n【仍可领与临期】\n七牛云 Conatus、腾讯云 TokenHub、超算互联网 SCNet MaaS、ScaleDown、JetBrains Junie 等窗口均到12月31日，本周无新到期活动。\n\n【测算口径】\n本站折算只按 active 活动求和：信用额度按面值（1美元≈6.66元）换算成Token亿数，动态日额度、按次免费层与按量限免不计价，规则以各家官方公告为准。\n\n每日更新：https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN",
+   "highlights": "模思MOSS-MOVA-1.1视频生成0积分|Vercel raven-1免费至12-31|Hive登录送20美元永久积分|电信TeleChat3免费试用1亿Tokens|AI STORE星辰万亿共享池",
+   "auto_generated": false,
+   "created_at": "2026-12-24T09:40:00+08:00",
+   "updated_at": "2026-12-24T09:40:00+08:00"
   }
  ]
 }

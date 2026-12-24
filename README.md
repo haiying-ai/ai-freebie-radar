@@ -3,9 +3,9 @@
 # 🎯 AI 资源白嫖雷达
 
 <!-- DYNAMIC:HEADLINE START -->
-**每天自动核验更新 114 个 AI 平台的免费额度，一页看全，到期自动下架。**
+**每天自动核验更新 118 个 AI 平台的免费额度，一页看全，到期自动下架。**
 
-*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 114 platforms — expired offers are delisted automatically.*
+*A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 118 platforms — expired offers are delisted automatically.*
 <!-- DYNAMIC:HEADLINE END -->
 
 [![在线体验](https://img.shields.io/badge/%F0%9F%9A%80-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -25,24 +25,21 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 实时数据（每日 09:10 自动核验更新）
 
-<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 113" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 114" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 143" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 8" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中可领: 35.8亿Token" height="32" valign="middle">
+<img src="assets/readme-badges/badge-1-zh-active.svg" alt="进行中活动: 118" height="32" valign="middle"> <img src="assets/readme-badges/badge-2-zh-plat.svg" alt="覆盖平台: 118" height="32" valign="middle"> <img src="assets/readme-badges/badge-3-zh-total.svg" alt="收录总数: 148" height="32" valign="middle"> <img src="assets/readme-badges/badge-4-zh-new.svg" alt="今日新增: 5" height="32" valign="middle"> <img src="assets/readme-badges/badge-5-zh-val.svg" alt="进行中可领: 38.0亿Token" height="32" valign="middle">
 
-**🆕 今日新增（12月23日）**
+**🆕 今日新增（12月24日）**
 
 | 平台 | 额度 | 分类 |
 |---|---|---|
-| **Sakana Code** | 10 美元 Credits（新老账号同享… · 至 2027-01-31 | Agent搭建额度 |
-| **GitHub Copilot** | 每月 2000 次补全 + 有限 chat/agent 用量 | Agent搭建额度 |
-| **OpenRouter** | :free 模型每天 50 次（累计购 $10 后每天… | 模型API额度 |
-| **cheapllm.shop** | qwen4-35b-a3b 免费调用（1M 上下文… | 模型API额度 |
-| **Plugsky** | 每日 100 次请求 + 5 万 Tokens（micro… | 模型API额度 |
-| **Inferaft** | 每日 500 万免费 Tokens（5 小时内≤200 万… | 模型API额度 |
-| **Deepgram** | 免费 $200 信用额度（约 43000 分钟转写，不过期） | 模型API额度 |
-| **小米 MiMo** | TTS 系列 3 款模型 API 限时免费（RPM100… | 模型API额度 |
+| **中国电信 AI STORE** | 三款星辰 -Free 模型共享超 1 万亿 Token（至… · 至 2026-12-31 | 模型API额度 |
+| **中国电信 天翼AI开放平台** | 1 亿 Tokens 免费试用（领取后 3 个月有效、1… | 模型API额度 |
+| **Hive** | 20 美元 Hive Credits（永不过期、免绑卡、免… | Agent搭建额度 |
+| **Vercel AI Gateway** | langchain/raven-1 免费调用（500… · 至 2026-12-31 | 模型API额度 |
+| **模思 MOSS** | MOSS-MOVA-1.1 限时免费（0 积分、4~15… | 视频生成 |
 
-> 📡 共 **113 项**进行中活动 · 已收录 **114 个平台 / 143 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 共 **118 项**进行中活动 · 已收录 **118 个平台 / 148 项**活动，逐条标注额度 / 有效期 / 领取方式，到期自动下架 → **[查看完整清单](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>数据快照：2026-12-23 09:40（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
+<sub>数据快照：2026-12-24 09:30（UTC） · 折合价值为本站按官方公示单价的估算，仅供参考 · 规则以各平台官方页面为准</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## 🤔 解决什么问题

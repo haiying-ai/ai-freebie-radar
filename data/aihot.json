@@ -1,10 +1,7 @@
 {
- "date": "2026-12-23",
- "sourceUrl": "https://aihot.news/free-tokens",
- "mdUrl": "https://aihot.news/free-tokens.md",
- "totalYuan": null,
- "itemCount": 56,
- "updatedAt": "2026-12-23T06:41:00+08:00",
- "rule": "赠金/代金券按面值；赠送 Token 按模型榜官方价折算；仅限产品内使用、按次赠送和长期免费模型暂不折价。",
- "note": "2026-12-23 备查：aihot 共56项提供方条目（较12-22净增1），meta无全局¥汇总；本站今日8条新增主要来自全网搜索+官方页核实。仅备查、不用于本站计价。"
+  "date": "2026-12-24",
+  "entries": 57,
+  "meta": "更新：2026-12-24 06:41（北京时间）",
+  "totalYuan": null,
+  "note": "aihot 12-24 逐条列表备查；本站 ¥N 仅以 data/valuation.json 为准"
 }
