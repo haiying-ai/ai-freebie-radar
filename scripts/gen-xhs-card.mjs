@@ -729,6 +729,9 @@ picks.forEach((a, i) => {
     // 2026-12-24 新增两条显示级缩短：过长标题被 clipW 截断出「…」，仅出图缩短、不动数据
     ['MOSS-MOVA-1.1', 'MOSS-MOVA-1.1 视频生成'],
     ['langchain/raven-1', 'raven-1 评测 Agent 轨迹'],
+    // 2026-12-25 新增两条显示级缩短：过长标题被 clipW 截断出「…」，仅出图缩短、不动数据
+    ['1000 文档识别积分', '1000 文档识别积分（约10美元）'],
+    ['5 美元 + 每月 5 美元决策模型额度', '5美元 + 每月5美元决策额度'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
@@ -768,6 +771,8 @@ picks.forEach((a, i) => {
     ['20 美元 Hive Credits', '20美元积分（永久·免绑卡）'],
     ['三款星辰 -Free 模型共享超 1 万亿 Token', '三款星辰模型共享超1万亿Token'],
     ['1 亿 Tokens 免费试用', '1亿Tokens体验（3个月有效）'],
+    // 2026-12-25 新增：避免额度折行孤行
+    ['5 美元（GPT-6 Luna，14 天试用）', '5美元（14天试用）'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)

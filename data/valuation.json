@@ -1,10 +1,10 @@
 {
- "date": "2026-12-24",
- "totalYuan": 2281,
- "totalExact": 2281.0,
- "activeCount": 118,
- "pricedCount": 25,
- "skippedCount": 93,
+ "date": "2026-12-25",
+ "totalYuan": 2897,
+ "totalExact": 2897.05,
+ "activeCount": 129,
+ "pricedCount": 32,
+ "skippedCount": 97,
  "unpricedIds": [
   1,
   2,
@@ -205,6 +205,48 @@
    "platform": "Hive",
    "yuan": 133.2,
    "basis": "Hive 官方新用户 $20 Hive Credits × 6.66（Google/GitHub 登录、免绑卡、永不过期），按面值"
+  },
+  {
+   "id": 153,
+   "platform": "Rime",
+   "yuan": 333.0,
+   "basis": "Rime 官方 Free 档每月 $50 可用额度 × 6.66，按面值"
+  },
+  {
+   "id": 154,
+   "platform": "LandingAI",
+   "yuan": 66.6,
+   "basis": "LandingAI 官方 $1=100 积分，新用户 1000 积分≈$10 × 6.66"
+  },
+  {
+   "id": 155,
+   "platform": "VLM Run",
+   "yuan": 66.6,
+   "basis": "VLM Run 官方新用户 $10 一次性余额 × 6.66，按面值"
+  },
+  {
+   "id": 156,
+   "platform": "VModel",
+   "yuan": 66.6,
+   "basis": "VModel 官方新用户 $10 免费额度 × 6.66，按面值"
+  },
+  {
+   "id": 157,
+   "platform": "Nace AI Drex",
+   "yuan": 33.3,
+   "basis": "Nace AI Drex 新人 $5 额度 × 6.66（注册满月后每月 $5 不重复计）"
+  },
+  {
+   "id": 158,
+   "platform": "Zed",
+   "yuan": 33.3,
+   "basis": "Zed Pro 14 天试用 $5 GPT-6 Luna 用量 × 6.66，按面值"
+  },
+  {
+   "id": 159,
+   "platform": "LiveKit",
+   "yuan": 16.65,
+   "basis": "LiveKit Build 免费档每月 $2.50 Inference credits × 6.66"
   }
  ],
  "skipped": [
@@ -672,7 +714,27 @@
    "id": 152,
    "platform": "中国电信 AI STORE",
    "reason": "星辰体验月为共享池不限单用户额度、无个人固定面值，不计价"
+  },
+  {
+   "id": 160,
+   "platform": "ElevenLabs",
+   "reason": "ElevenLabs 每月 10000 积分为产品内额度、无公示单独售价，不计价"
+  },
+  {
+   "id": 161,
+   "platform": "Agenta",
+   "reason": "Agenta 注册 500 积分 + 每日 75 积分为产品内额度、无公示单价，不计价"
+  },
+  {
+   "id": 162,
+   "platform": "Meta Muse",
+   "reason": "Meta Muse 10 亿 Muse 代币为产品内专属邀请奖励、无对外公示折算单价，不计价"
+  },
+  {
+   "id": 163,
+   "platform": "七牛云",
+   "reason": "七牛云 Nemotron 3 Ultra 免费版为 ¥0 限免模型、按量无面值，不计价"
   }
  ],
- "generatedAt": "2026-12-24T01:23:38+00:00"
+ "generatedAt": "2026-12-25T01:22:29+00:00"
 }
