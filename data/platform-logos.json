@@ -695,5 +695,47 @@
   "color": "#5B6B9E",
   "glyph": "A",
   "source": "aihot official icon"
+ },
+ "Capy": {
+  "file": "Capy.png",
+  "color": "#111827",
+  "glyph": "C",
+  "source": "https://capy.ai/favicon.png"
+ },
+ "Tavily": {
+  "file": "Tavily.png",
+  "color": "#1E293B",
+  "glyph": "T",
+  "source": "https://tavily.com/favicon.ico"
+ },
+ "Hyperset": {
+  "file": null,
+  "color": "#0F172A",
+  "glyph": "H",
+  "source": "brand-color:Hyperset"
+ },
+ "Today AI": {
+  "file": null,
+  "color": "#171717",
+  "glyph": "T",
+  "source": "brand-color:Today AI (favicon 16px faint)"
+ },
+ "Vikasit AI": {
+  "file": "Vikasit_AI.png",
+  "color": "#111827",
+  "glyph": "V",
+  "source": "https://vikasit.ai/favicon.ico"
+ },
+ "AxForge": {
+  "file": null,
+  "color": "#0F172A",
+  "glyph": "A",
+  "source": "brand-color:AxForge"
+ },
+ "OCR.space": {
+  "file": null,
+  "color": "#2563EB",
+  "glyph": "O",
+  "source": "brand-color:OCR.space"
  }
 }

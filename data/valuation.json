@@ -1,10 +1,10 @@
 {
- "date": "2026-12-25",
- "totalYuan": 2897,
- "totalExact": 2897.05,
- "activeCount": 129,
- "pricedCount": 32,
- "skippedCount": 97,
+ "date": "2026-12-26",
+ "totalYuan": 2950,
+ "totalExact": 2950.33,
+ "activeCount": 137,
+ "pricedCount": 33,
+ "skippedCount": 104,
  "unpricedIds": [
   1,
   2,
@@ -247,6 +247,12 @@
    "platform": "LiveKit",
    "yuan": 16.65,
    "basis": "LiveKit Build 免费档每月 $2.50 Inference credits × 6.66"
+  },
+  {
+   "id": 165,
+   "platform": "Tavily",
+   "yuan": 53.28,
+   "basis": "Tavily Researcher 每月 1000 API Credits × 官方 $0.008/Credit × 6.66"
   }
  ],
  "skipped": [
@@ -734,7 +740,42 @@
    "id": 163,
    "platform": "七牛云",
    "reason": "七牛云 Nemotron 3 Ultra 免费版为 ¥0 限免模型、按量无面值，不计价"
+  },
+  {
+   "id": 164,
+   "platform": "Capy",
+   "reason": "Capy Free 4 款不限量免费模型与 100 次评审积分为产品内按次权益、无公示单价，不计价"
+  },
+  {
+   "id": 166,
+   "platform": "Hyperset",
+   "reason": "Hyperset 100 托管积分无公示单积分美元单价，不计价"
+  },
+  {
+   "id": 167,
+   "platform": "Today AI",
+   "reason": "Today AI 3 亿 Tokens + 3 个月 Pro 为产品内专属额度与会员权益、无公示单价，不计价"
+  },
+  {
+   "id": 168,
+   "platform": "智谱 ZCode",
+   "reason": "ZCode 1 亿 GLM-5.4 Tokens 为产品内短时效限期礼包，不计价"
+  },
+  {
+   "id": 169,
+   "platform": "Vikasit AI",
+   "reason": "Vikasit Nova 每日 200 万 Tokens 为 ¥0 免费模型按量、无面值，不计价"
+  },
+  {
+   "id": 170,
+   "platform": "AxForge",
+   "reason": "AxForge 每 30 天 300 万 Tokens 为免费层按量、无公示单价，不计价"
+  },
+  {
+   "id": 171,
+   "platform": "OCR.space",
+   "reason": "OCR.space 每月 25,000 次按次赠送 OCR 请求，本站口径不计价"
   }
  ],
- "generatedAt": "2026-12-25T01:22:29+00:00"
+ "generatedAt": "2026-12-26T01:26:40+00:00"
 }

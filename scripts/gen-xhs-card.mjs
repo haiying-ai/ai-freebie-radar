@@ -732,6 +732,11 @@ picks.forEach((a, i) => {
     // 2026-12-25 新增两条显示级缩短：过长标题被 clipW 截断出「…」，仅出图缩短、不动数据
     ['1000 文档识别积分', '1000 文档识别积分（约10美元）'],
     ['5 美元 + 每月 5 美元决策模型额度', '5美元 + 每月5美元决策额度'],
+    // 2026-12-26 新增四条显示级缩短：过长标题被 clipW 截断出「…」，仅出图缩短、不动数据
+    ['无限量可用模型', '4款模型不限量+每月100评审积分'],
+    ['December Build Pass', 'December Build Pass 至1月3日'],
+    ['初次使用注册即含', '初次使用注册即含3亿Tokens+3个月Pro'],
+    ['圣诞礼包 1 亿', '圣诞礼包1亿GLM-5.4 Tokens'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
@@ -773,6 +778,10 @@ picks.forEach((a, i) => {
     ['1 亿 Tokens 免费试用', '1亿Tokens体验（3个月有效）'],
     // 2026-12-25 新增：避免额度折行孤行
     ['5 美元（GPT-6 Luna，14 天试用）', '5美元（14天试用）'],
+    // 2026-12-26 新增三条显示级缩短：避免额度折行孤行/孤字
+    ['每月 1000 API Credits（免绑卡）', '每月1000 API Credits'],
+    ['100 托管积分 + 免费用至 2027-01-03', '100托管积分·至1月3日'],
+    ['3 亿 Tokens + 3 个月 Pro（基础版永久免费）', '3亿Tokens+3个月Pro'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
