@@ -1,10 +1,10 @@
 {
- "date": "2026-12-26",
- "totalYuan": 2950,
- "totalExact": 2950.33,
- "activeCount": 137,
- "pricedCount": 33,
- "skippedCount": 104,
+ "date": "2026-12-27",
+ "totalYuan": 2957,
+ "totalExact": 2956.99,
+ "activeCount": 146,
+ "pricedCount": 34,
+ "skippedCount": 112,
  "unpricedIds": [
   1,
   2,
@@ -30,7 +30,6 @@
   54,
   63,
   75,
-  77,
   80,
   83,
   85,
@@ -253,6 +252,12 @@
    "platform": "Tavily",
    "yuan": 53.28,
    "basis": "Tavily Researcher 每月 1000 API Credits × 官方 $0.008/Credit × 6.66"
+  },
+  {
+   "id": 174,
+   "platform": "CodeGPT",
+   "yuan": 6.66,
+   "basis": "CodeGPT Free 档 $1.00 高级模型欢迎额度 × 6.66，按面值"
   }
  ],
  "skipped": [
@@ -445,11 +450,6 @@
    "id": 76,
    "platform": "讯飞星火",
    "reason": "8 个限免位为 ¥0 长期能力，不折价"
-  },
-  {
-   "id": 77,
-   "platform": "WorkBuddy",
-   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
    "id": 78,
@@ -775,7 +775,52 @@
    "id": 171,
    "platform": "OCR.space",
    "reason": "OCR.space 每月 25,000 次按次赠送 OCR 请求，本站口径不计价"
+  },
+  {
+   "id": 172,
+   "platform": "WorkBuddy",
+   "reason": "WorkBuddy Hy4.1 flash 客户端内每日免费额度、无公示单价，不计价"
+  },
+  {
+   "id": 173,
+   "platform": "Runable",
+   "reason": "Runable 每日 1,500 Credits 无公示充值单价，不计价"
+  },
+  {
+   "id": 175,
+   "platform": "Gamma",
+   "reason": "Gamma 注册一次性 400 Credits 无公示单价，不计价"
+  },
+  {
+   "id": 176,
+   "platform": "Meshy",
+   "reason": "Meshy Free 每月 100 积分无公示单价，不计价"
+  },
+  {
+   "id": 177,
+   "platform": "Gonka Broker",
+   "reason": "Gonka Broker 每月 100 万免费 Tokens 为按量免费层、无面值，不计价"
+  },
+  {
+   "id": 178,
+   "platform": "100milionseek",
+   "reason": "100milionseek 注册一次性 1 亿 Tokens 为免费模型按量、无面值，不计价"
+  },
+  {
+   "id": 179,
+   "platform": "Sybil",
+   "reason": "Sybil 全模型限时免费按量、无面值，不计价"
+  },
+  {
+   "id": 180,
+   "platform": "OVHcloud AI Endpoints",
+   "reason": "OVHcloud AI Endpoints 匿名免费开放模型按次限流、无面值，不计价"
+  },
+  {
+   "id": 181,
+   "platform": "DAEX",
+   "reason": "DAEX Free 每月 500 云积分无公示单价，不计价"
   }
  ],
- "generatedAt": "2026-12-26T01:26:40+00:00"
+ "generatedAt": "2026-12-27T01:31:12+00:00"
 }

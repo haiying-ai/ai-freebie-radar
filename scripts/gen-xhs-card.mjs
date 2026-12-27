@@ -737,6 +737,11 @@ picks.forEach((a, i) => {
     ['December Build Pass', 'December Build Pass 至1月3日'],
     ['初次使用注册即含', '初次使用注册即含3亿Tokens+3个月Pro'],
     ['圣诞礼包 1 亿', '圣诞礼包1亿GLM-5.4 Tokens'],
+    // 2026-12-27 新增四条显示级缩短：避免标题截断出省略号
+    ['基础档每天 1,500 Credits', '每天1500Credits（月上限1.5万）'],
+    ['基础档每天 10 次 Economy', '每天10次Economy交互+$1'],
+    ['基础档每月至少 100 万任意模型', '每月至少100万任意模型Tokens'],
+    ['基础档每月 100 积分', '每月100积分（3D/图像生成）'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
@@ -782,6 +787,9 @@ picks.forEach((a, i) => {
     ['每月 1000 API Credits（免绑卡）', '每月1000 API Credits'],
     ['100 托管积分 + 免费用至 2027-01-03', '100托管积分·至1月3日'],
     ['3 亿 Tokens + 3 个月 Pro（基础版永久免费）', '3亿Tokens+3个月Pro'],
+    // 2026-12-27 新增两条显示级缩短：避免额度折行孤行括号
+    ['每月至少 100 万 Tokens（任意模型）', '每月至少100万Tokens'],
+    ['每月 100 积分（每月1日 UTC 重置）', '每月100积分（月初重置）'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
@@ -894,7 +902,11 @@ if (!NO_PNG) {
 SHOW_REAL = false
 if (!SHOW_NAMES) {
   const short = (p) => String(p || '').trim().replace(/\s+/g, '')
-  const line = m2.picks.map((a, i) => `${i + 1}${/^\d/.test(short(a.platform)) ? ' ' : ''}${short(a.platform)}`).join('，')
+  // 2026-12-26 用户定稿：有新增日须列全当日全部新增（前 6 格对应图上 6 格，其余为未上图的新增）；无新增日仍按图上 6 格列
+  const tableItems = newOnes.length
+    ? [...newOnes].sort((a, b) => new Date(b.last_updated || 0) - new Date(a.last_updated || 0))
+    : m2.picks
+  const line = tableItems.map((a, i) => `${i + 1}${/^\d/.test(short(a.platform)) ? ' ' : ''}${short(a.platform)}`).join('，')
   // 尾部入群句按 12-07 原版恢复（站内群聊、配合官方关联群卡片、无站外链接）
   const side = path.join(outDir, `${dateTag}-对照表.txt`)
   fs.writeFileSync(side, line + '\n完整活动清单已同步到群聊，入群随时查看📊\n', 'utf8')
