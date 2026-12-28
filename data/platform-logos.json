@@ -791,5 +791,77 @@
     "color": "#06B6D4",
     "glyph": "D",
     "source": "https://favicon.im/daex.dev?larger=true"
+  },
+  "百川智能": {
+    "file": "百川智能.png",
+    "color": "#2563EB",
+    "glyph": "百",
+    "source": "https://favicon.im/baichuan-ai.com?larger=true"
+  },
+  "Nebius Builder Program": {
+    "file": "Nebius_Builder_Program.png",
+    "color": "#7C3AED",
+    "glyph": "N",
+    "source": "https://favicon.im/nebius.com?larger=true"
+  },
+  "Requesty": {
+    "file": "Requesty.png",
+    "color": "#4F46E5",
+    "glyph": "R",
+    "source": "https://favicon.im/requesty.ai?larger=true"
+  },
+  "Munito AI": {
+    "file": "Munito_AI.png",
+    "color": "#0EA5E9",
+    "glyph": "M",
+    "source": "https://favicon.im/munito.ai?larger=true"
+  },
+  "dl.new": {
+    "file": "dl.new.png",
+    "color": "#111827",
+    "glyph": "d",
+    "source": "https://favicon.im/dl.new?larger=true"
+  },
+  "Vaaya": {
+    "file": "Vaaya.png",
+    "color": "#F97316",
+    "glyph": "V",
+    "source": "https://favicon.im/vaaya.ai?larger=true"
+  },
+  "Liquid AI": {
+    "file": "Liquid_AI.png",
+    "color": "#10B981",
+    "glyph": "L",
+    "source": "https://favicon.im/liquid.ai?larger=true"
+  },
+  "火山方舟 协作奖励计划": {
+    "file": "火山方舟_协作奖励计划.png",
+    "color": "#3370FF",
+    "glyph": "火",
+    "source": "https://favicon.im/volcengine.com?larger=true"
+  },
+  "Aion Labs": {
+    "file": null,
+    "color": "#6366F1",
+    "glyph": "A",
+    "source": "brand-color:Aion Labs"
+  },
+  "金山云星流": {
+    "file": "金山云星流.png",
+    "color": "#FF6A00",
+    "glyph": "金",
+    "source": "https://favicon.im/ksyun.com?larger=true"
+  },
+  "Telnyx": {
+    "file": "Telnyx.png",
+    "color": "#7C3AED",
+    "glyph": "T",
+    "source": "https://favicon.im/telnyx.com?larger=true"
+  },
+  "蚂蚁数科 DTMaaS": {
+    "file": "蚂蚁数科_DTMaaS.png",
+    "color": "#1677FF",
+    "glyph": "蚂",
+    "source": "https://favicon.im/antdigital.com?larger=true"
   }
 }

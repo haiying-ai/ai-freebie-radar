@@ -1,10 +1,10 @@
 {
- "date": "2026-12-27",
- "totalYuan": 2957,
- "totalExact": 2956.99,
- "activeCount": 146,
- "pricedCount": 34,
- "skippedCount": 112,
+ "date": "2026-12-28",
+ "totalYuan": 3084,
+ "totalExact": 3083.61,
+ "activeCount": 157,
+ "pricedCount": 37,
+ "skippedCount": 120,
  "unpricedIds": [
   1,
   2,
@@ -258,6 +258,24 @@
    "platform": "CodeGPT",
    "yuan": 6.66,
    "basis": "CodeGPT Free 档 $1.00 高级模型欢迎额度 × 6.66，按面值"
+  },
+  {
+   "id": 182,
+   "platform": "百川智能",
+   "yuan": 80.0,
+   "basis": "百川智能新用户 80 元赠送金，按面值"
+  },
+  {
+   "id": 188,
+   "platform": "Liquid AI",
+   "yuan": 13.32,
+   "basis": "Liquid AI 新组织 2 美元免费 API 额度，按 2×6.66"
+  },
+  {
+   "id": 192,
+   "platform": "Telnyx",
+   "yuan": 33.3,
+   "basis": "Telnyx 新账号 5 美元推理额度，按 5×6.66"
   }
  ],
  "skipped": [
@@ -757,11 +775,6 @@
    "reason": "Today AI 3 亿 Tokens + 3 个月 Pro 为产品内专属额度与会员权益、无公示单价，不计价"
   },
   {
-   "id": 168,
-   "platform": "智谱 ZCode",
-   "reason": "ZCode 1 亿 GLM-5.4 Tokens 为产品内短时效限期礼包，不计价"
-  },
-  {
    "id": 169,
    "platform": "Vikasit AI",
    "reason": "Vikasit Nova 每日 200 万 Tokens 为 ¥0 免费模型按量、无面值，不计价"
@@ -820,7 +833,52 @@
    "id": 181,
    "platform": "DAEX",
    "reason": "DAEX Free 每月 500 云积分无公示单价，不计价"
+  },
+  {
+   "id": 183,
+   "platform": "Nebius Builder Program",
+   "reason": "Nebius Builder Program 含 25 美元 GPU 云算力及多伙伴定向额度，属算力/合作赠金，不按通用 API 面值计价"
+  },
+  {
+   "id": 184,
+   "platform": "Requesty",
+   "reason": "Requesty 每天 200 次 $0 免费模型为按次免费层、无赠送固定面值，不计价"
+  },
+  {
+   "id": 185,
+   "platform": "Munito AI",
+   "reason": "Munito AI 每模型每日 100 万/400 万 Tokens 为动态日额度，不计价"
+  },
+  {
+   "id": 186,
+   "platform": "dl.new",
+   "reason": "dl.new 每周 1000 万 Tokens 为动态周额度，不计价"
+  },
+  {
+   "id": 187,
+   "platform": "Vaaya",
+   "reason": "Vaaya 每天 20 万 Tokens 为动态日额度，不计价"
+  },
+  {
+   "id": 189,
+   "platform": "火山方舟 协作奖励计划",
+   "reason": "火山方舟协作奖励计划按调用量次日等量返还动态日额度，不计价"
+  },
+  {
+   "id": 190,
+   "platform": "Aion Labs",
+   "reason": "Aion Labs 每天 2 万 Tokens 为动态日额度，不计价"
+  },
+  {
+   "id": 191,
+   "platform": "金山云星流",
+   "reason": "金山云星流每模型 100 万 Tokens 为按模型免费额度、无公示对外单价，不计价"
+  },
+  {
+   "id": 193,
+   "platform": "蚂蚁数科 DTMaaS",
+   "reason": "蚂蚁数科 DTMaaS 1000 Credit 为产品内免费档积分、无公示单 Credit 售价，不计价"
   }
  ],
- "generatedAt": "2026-12-27T01:31:12+00:00"
+ "generatedAt": "2026-12-28T01:19:44+00:00"
 }

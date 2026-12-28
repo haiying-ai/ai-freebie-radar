@@ -742,6 +742,13 @@ picks.forEach((a, i) => {
     ['基础档每天 10 次 Economy', '每天10次Economy交互+$1'],
     ['基础档每月至少 100 万任意模型', '每月至少100万任意模型Tokens'],
     ['基础档每月 100 积分', '每月100积分（3D/图像生成）'],
+    // 2026-12-28 新增六条显示级缩短：避免标题截断出省略号
+    ['初次使用含 80 元赠送金', '含80元赠送金（3个月有效）'],
+    ['加入含 25 美元 Token Factory', '含25美元Token Factory等伙伴额度'],
+    ['基础层每天 200 次开源模型请求', '每天200次开源模型请求'],
+    ['档每模型每日 100 万~400 万 Tokens', '每模型每日100万~400万Tokens'],
+    ['档每周 1000 万 DeepSeek V4.1 Flash', '每周1000万DeepSeek V4.1 Flash'],
+    ['Key 每天 20 万 Tokens', '每天20万Tokens+100万Embedding'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
@@ -790,6 +797,8 @@ picks.forEach((a, i) => {
     // 2026-12-27 新增两条显示级缩短：避免额度折行孤行括号
     ['每月至少 100 万 Tokens（任意模型）', '每月至少100万Tokens'],
     ['每月 100 积分（每月1日 UTC 重置）', '每月100积分（月初重置）'],
+    // 2026-12-28 新增：避免右侧额度折行孤行「Tokens」
+    ['每模型每日 100 万 / 400 万 Tokens', '每模型每日100万/400万'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
