@@ -4,7 +4,7 @@
 
 - 网页版：https://aihot.news/free-tokens
 - 免费大模型 API 领取入口：https://aihot.news/free-tokens/api
-- 更新：2026-12-28 06:41（北京时间）
+- 更新：2026-12-29 06:41（北京时间）
 - 折价：赠金和代金券按面值计算（1 美元约合 6.68 元）。积分按适用于这类用户的官方单独售价折算，不含限时加赠，暂无适用单价的暂不折价。赠送 Token 按模型榜官方价（一般用量，缓存命中 : 输入 : 输出 = 7 : 2 : 1，无单独缓存价的按输入价计）折算，多个模型各送一份的只计一个模型；仅限产品内使用的 Token、按次赠送和长期免费模型暂不折价。
 
 ## 每天都能领（10 个）
@@ -18,7 +18,7 @@
 - 能用在：海绵音乐内的 Music 5.3 写歌、歌曲生成与改编
 - 门槛：限产品内使用、登录自动发放
 - 有效期：按积分条款，登录积分次日凌晨 5 点清零
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://www.haimian.com/
 - 活动详情：https://aihot.news/free-tokens#deal-haimian-music-daily-100
 
@@ -32,7 +32,7 @@
 - 门槛：限产品内使用、积分制个人体验版、需每日手动领取
 - 有效期：当日领取当日有效
 - 截止：2026-12-31 23:59（北京时间）
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html
 - 活动详情：https://aihot.news/free-tokens#deal-codearts-daily-100-202611
 
@@ -45,7 +45,7 @@
 - 能用在：所有模型，如 Qwen4-Max、DeepSeek V4.1 Flash、Kimi K3.1 Pro、MiniMax M3.1 Flash、GLM-5.3-Flash，以及图像、视频等模型；Qwen3.8-Flash、Qwen4 Max、DeepSeek V4 Pro 0813、MiniMax-M3.1-Flash、GLM-5.3 Flash、qwen-image-3.0、wan3.0-video
 - 门槛：限产品内使用
 - 有效期：领取后 7 天
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://docs.meoo.com/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-meoo-daily-2000
 
@@ -58,7 +58,7 @@
 - 能用在：模型详情页标有「魔搭社区」推理入口的部分模型，如 DeepSeek-V4.1-Flash-1017；DeepSeek V4.1 Flash 1017
 - 门槛：要实名、要绑阿里云账号、需验证邮箱
 - 有效期：日赠当日有效，具体到期时间见账户
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://modelscope.cn/docs/magicube/intro
 - 活动详情：https://aihot.news/free-tokens#deal-modelscope-daily-moli
 
@@ -71,7 +71,7 @@
 - 能用在：仅小浣熊内标准模型和 AI 办公任务，个人免费版不支持 Open API。；日日新 SenseNova
 - 门槛：限产品内使用、每日手动领取、需完成验证
 - 有效期：含领取当天 7 天，以积分明细为准
-- 核实：2026-12-28 05:51（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://doc.xiaohuanxiong.com/zh-hans/saas-user/user_manual/office_app/points_rules.html
 - 活动详情：https://aihot.news/free-tokens#deal-sensetime-raccoon-daily-300
 
@@ -84,7 +84,7 @@
 - 能用在：AStudio 星火模型，其他模型以通用积分可用情况为准；Spark
 - 门槛：限产品内使用、仅电脑端、每日登录、限时福利
 - 有效期：每日赠分自领取起 31 天内有效
-- 核实：2026-12-28 05:51（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://agent.xfyun.cn/studio-guide/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-iflytek-astudio-daily-100
 
@@ -97,7 +97,7 @@
 - 能用在：ACE Music v1、ACE Music v1.1 Preview
 - 门槛：限产品内使用、Music 注册账号、不可下载、限非商用
 - 有效期：每天重置，未用额度不累积
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://acemusic.ai/zh/pricing/
 - 活动详情：https://aihot.news/free-tokens#deal-acemusic-daily-20-credits
 
@@ -110,7 +110,7 @@
 - 能用在：Qwen3.8-27B、GPT-OSS 120B/20B、Gemma 4 26B、Llama 4 Scout、BGE-M3 等；不含 Kimi K2.6/K2.7 Code、GLM-5.2/5.3/5.3 Flash、DeepSeek V4 Flash 0731/V4.1 Flash 1017/V4 Pro 0813、Inkling 2 Small；GPT-OSS 20B
 - 门槛：免费计划超额即停
 - 有效期：每天北京时间 8 点重置，不累积
-- 核实：2026-12-28 06:41（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://developers.cloudflare.com/workers-ai/platform/pricing/
 - 活动详情：https://aihot.news/free-tokens#deal-cloudflare-workers-ai-free
 
@@ -136,7 +136,7 @@
 - 能用在：适用于免费账号可调用的内置模型，如 GLM-5.3、DeepSeek-V4-Pro；DeepSeek V4 Pro
 - 门槛：限产品内使用、仅电脑端、限时签到
 - 有效期：领取后有效 31 个自然日
-- 核实：2026-12-28 05:51（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://docs.trae.cn/ide_plans-and-billing
 - 活动详情：https://aihot.news/free-tokens#deal-trae-daily-checkin
 
@@ -151,7 +151,7 @@
 - 能用在：U2-Flash、U2-Med 用通用积分。U2-RadiMed、U2-ASR、U2-TTS、U2-OCR、U2-OCR-Med 另有各自额度。
 - 门槛：要实名、5 小时 500 积分
 - 有效期：从开通时起每 7 天刷新，未用不结转
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://maas.unisound.com/docs/token-plan/overview
 - 活动详情：https://aihot.news/free-tokens#deal-unisound-uplan-free-weekly-202611
 
@@ -166,7 +166,7 @@
 - 能用在：所有模型；Prism、Mist v3、Coda v2、Rime STT
 - 门槛：无需绑卡、限商业用途、限评估和开发、年满 18 岁、不支持中文
 - 有效期：每月刷新，不结转
-- 核实：2026-12-28 06:41（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://www.rime.ai/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-rime-monthly-50
 
@@ -188,7 +188,7 @@
 - 提供方：LiveKit
 - 能领多少：≈¥17（每月 · 2.5 美元，按模型榜汇率）
 - API 调用：支持
-- 怎么领：Build 免费档通过 LiveKit Inference 调用文本、语音识别、语音合成和实时语音模型，支持 SDK 接入。额度用尽后停止新请求，不产生超额费用。另送的 1,000 分钟 Agent 托管时长不等于模型推理时长。约合 DeepSeek V4.1 Flash 2720 万 Token。
+- 怎么领：Build 免费档通过 LiveKit Inference 调用文本、语音识别、语音合成和实时语音模型，支持 SDK 接入。额度用尽后停止新请求，不产生超额费用。另送的 1,000 分钟 Agent 托管时长不等于模型推理时长。约合 DeepSeek V4.1 Flash 2721 万 Token。
 - 能用在：LiveKit Inference 支持的模型，如 Gemma 4 31B、DeepSeek V4.1 Flash、GPT-6.1 Sol、Gemini 4 Hydrogen、Deepgram Flux、Cartesia Sonic 3.6、Gemini Transcribe Live 1、AssemblyAI TTS 1.1；自带厂商 API Key 的插件费用不抵扣；DeepSeek V4 Pro、Kimi K2.6、Gemini 3.8 Flash、GPT-6.1 Terra、GPT-6 Sol、GPT-6 Luna、GPT-5.6 Luna、GPT-5.6 Sol、GPT-5.6 Terra、Deepgram Nova-3、Fish Audio S2.1 Pro、AssemblyAI Universal-3.6 Pro Streaming、Rime Coda、Rime Prism、GPT Realtime 2.1、Gemini 3.8 Live、Gemini 4 Neon、Microsoft MAI-Voice-2
 - 门槛：需开发接入
 - 有效期：每月 1 日刷新，未用额度不结转
@@ -205,7 +205,7 @@
 - 能用在：百灵开放平台全系模型，含 Ling-3.2-flash、Ling-3.2-air、Ling-3.1-flash 与 Ming-Flash-Omni 等，按实际计费抵扣；Ling 3.1 Flash
 - 门槛：要实名、新计费平台、月中升级不补发
 - 有效期：当月有效
-- 核实：2026-12-28 06:41（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade/
 - 活动详情：https://aihot.news/free-tokens#deal-ling-monthly-10
 
@@ -218,7 +218,7 @@
 - 能用在：Eleven v4、v4 Turbo、v3、Multilingual v2 等免费档语音模型，以及转写、音效、音乐和图片。免费档无法通过接口使用声音库里的声音，不含视频生成、付费声音克隆或商业授权。；Eleven v4 Turbo、Eleven v3
 - 门槛：不可商用、公开发布须署名、不含视频生成
 - 有效期：从订阅日起每个订阅周期重置，不结转
-- 核实：2026-12-28 05:51（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://elevenlabs.io/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-elevenlabs-free-monthly
 
@@ -248,7 +248,7 @@
 - 去领：https://www.trae.cn/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-trae-monthly-points
 
-## 其他福利（37 个）
+## 其他福利（36 个）
 
 ### 硅基流动实名认证送 16 元代金券
 
@@ -260,7 +260,7 @@
 - 门槛：要实名
 - 有效期：领取后 180 天
 - 截止：2027-01-01 00:00（北京时间）
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://www.siliconflow.cn/news/od7wj9rr23p95uhihmhrombp
 - 活动详情：https://aihot.news/free-tokens#deal-siliconflow-verify-16
 
@@ -274,7 +274,7 @@
 - 门槛：新用户、每日限量
 - 有效期：到账后30天
 - 截止：2026-12-31 23:59（北京时间）
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://www.scnet.cn/home/subject/double11/index.html
 - 活动详情：https://aihot.news/free-tokens#deal-scnet-new-100m-202612
 
@@ -288,7 +288,7 @@
 - 门槛：限产品内使用
 - 有效期：自发放之日起 30 天内有效
 - 截止：2026-12-31 00:00（北京时间）
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://support.huaweicloud.com/wtsnew-codeartsagent/index.html
 - 活动详情：https://aihot.news/free-tokens#deal-codearts-signup-300-202611
 
@@ -302,7 +302,7 @@
 - 门槛：要实名、未开后付费自动停、额度以控制台为准
 - 有效期：领取后 1 年
 - 截止：2026-12-31 23:59（北京时间）
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://cloud.tencent.com/document/product/1823/130053
 - 活动详情：https://aihot.news/free-tokens#deal-tokenhub-new-1m
 
@@ -316,7 +316,7 @@
 - 门槛：要实名、限新用户
 - 有效期：领取后 1 年
 - 截止：2026-12-31 23:59（北京时间）
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://cloud.tencent.com/document/product/1823/130053
 - 活动详情：https://aihot.news/free-tokens#deal-tokenhub-hy3d-new-100-points
 
@@ -330,7 +330,7 @@
 - 门槛：要实名、限产品内使用、需微信小程序账号、仅限云开发内使用、文生图、图生图
 - 有效期：资源包自申请成功起 6 个月有效
 - 截止：2026-12-31 23:59（北京时间）
-- 核实：2026-12-23 06:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://docs.cloudbase.net/ai/ai-inspire-plan
 - 活动详情：https://aihot.news/free-tokens#deal-cloudbase-wechat-ai-growth-2026h2
 
@@ -343,7 +343,7 @@
 - 能用在：七牛云 Conatus Free（qiniu/conatus-free）
 - 门槛：要实名、无需充值、每日零点重置、用尽停用
 - 截止：2026-12-31 23:59（北京时间）
-- 核实：2026-12-28 05:51（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://www.qiniu.com/ai/free-models/conatus-2026
 - 活动详情：https://aihot.news/free-tokens#deal-qiniu-conatus-free-202612
 
@@ -356,7 +356,7 @@
 - 能用在：Classify、Extract、Toolcall、Summarize、Compress 五款专用模型；ScaleDown Classify、ScaleDown Extract、ScaleDown Toolcall、ScaleDown Summarize、ScaleDown Compress
 - 门槛：无需绑卡
 - 截止：2026-12-31 23:59（北京时间）
-- 核实：2026-12-28 06:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://docs.scaledown.ai/introduction
 - 活动详情：https://aihot.news/free-tokens#deal-scaledown-december-free-202612
 
@@ -369,7 +369,7 @@
 - 能用在：LandingAI 文档识别额度，可用于 DPT-3 Pro、DPT-3 Verity 等文档解析与提取模型
 - 门槛：新用户、无需绑卡
 - 有效期：注册后 90 天
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://landing.ai/pricing-agentic-apis
 - 活动详情：https://aihot.news/free-tokens#deal-landingai-ade-new-1000
 
@@ -381,7 +381,7 @@
 - 怎么领：新账号自动获得一次性 10 美元余额，无需绑卡。Starter 每分钟最多 10 次请求，可用 Orion 2 的视觉接口处理文档、图片和视频。赠额用完后请先看账户余额和价目表。
 - 能用在：Starter 内调用 VLM Run 自研 Orion 2，如 Fast、Auto 和 Pro 模式。
 - 门槛：免绑卡、每分钟10次
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://vlm.run/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-vlmrun-new-10
 
@@ -394,7 +394,7 @@
 - 能用在：所有模型，包括 VModel 的 Talking Photo Turbo 视频生成模型，以及平台的图像、视频和文本模型
 - 门槛：免绑卡、余额不足即停
 - 有效期：赠金有效期以账户显示为准
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://vmodel.ai/docs/api/pricing.html
 - 活动详情：https://aihot.news/free-tokens#deal-vmodel-new-10
 
@@ -420,7 +420,7 @@
 - 能用在：GPT-6 Luna；试用期不含其他托管模型
 - 门槛：限产品内使用、仅电脑端、与 Delta 共用额度
 - 有效期：最长 14 天，5 美元额度用完即结束
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://zed.dev/docs/account/plans-and-pricing
 - 活动详情：https://aihot.news/free-tokens#deal-zed-pro-trial
 
@@ -432,7 +432,7 @@
 - 怎么领：注册优刻得并完成实名认证后，从活动页领取 25 元星力卡，用于抵扣星图模型调用费用。新客户每人限领、限兑一张，名额有限，先到先得。
 - 能用在：星图模型服务。活动页列出 DeepSeek、通义千问、Kimi、智谱 GLM、MiniMax 等系列，具体可抵扣型号以星力卡适用范围为准。；Kimi K3、Qwen3.8 Max
 - 门槛：要实名、限新用户、实名认证、名额有限
-- 核实：2026-12-27 12:41（北京时间）；官方页面
+- 核实：2026-12-28 12:41（北京时间）；官方页面
 - 去领：https://www.ucloud.cn/site/active/astraflow-credit
 - 活动详情：https://aihot.news/free-tokens#deal-ucloud-astraflow-new-user-25
 
@@ -458,7 +458,7 @@
 - 能用在：所有模型，如 Qwen4-Max、DeepSeek V4.1 Flash、Kimi K3.1 Pro、MiniMax M3.1 Flash、GLM-5.3-Flash，以及图像、视频等模型；Qwen3.8-Flash、Qwen4 Max、DeepSeek V4 Pro 0813、MiniMax-M3.1-Flash、GLM-5.3 Flash、qwen-image-3.0、wan3.0-video
 - 门槛：限产品内使用
 - 有效期：首月有效
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:44（北京时间）；官方页面
 - 去领：https://docs.meoo.com/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-meoo-new-5000
 
@@ -471,7 +471,7 @@
 - 能用在：千问办公个人基础版可用模型，如 Qwen 3.8 Max
 - 门槛：限产品内使用、仅电脑端、限首次激活、需完成新手任务
 - 有效期：激活会员后 30 天
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://docs.qwenwork.cn/activity/desktop-activation-benefit
 - 活动详情：https://aihot.news/free-tokens#deal-qwenwork-desktop-basic-30d-202611
 
@@ -510,7 +510,7 @@
 - 能用在：TeleChat3-438B-A24B
 - 门槛：要实名
 - 有效期：领取后3个月
-- 核实：2026-12-27 18:41（北京时间）；官方页面
+- 核实：2026-12-28 18:41（北京时间）；官方页面
 - 去领：https://www.teleai.com.cn/doc/Db1uOUi4PRXb2ZXtHaNv/cbJTcY905Q1b3lIA8FZV
 - 活动详情：https://aihot.news/free-tokens#deal-teleai-telechat3-438b-free-100m
 
@@ -523,7 +523,7 @@
 - 能用在：Agenta 内置的 Gemini 3.7 Flash、Gemini 3.8 Flash、Gemini 4 Hydrogen、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Neon，积分也用于智能体运行时间。
 - 门槛：限产品内使用、限新用户、无需绑卡
 - 有效期：领取后 12 个月
-- 核实：2026-12-28 06:41（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://www.agenta.ai/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-agenta-hobby-signup-500
 
@@ -536,7 +536,7 @@
 - 能用在：Qoder CN 试用期可用 Qwen4-Max、GLM-5.3、MiniMax-M3.1-Flash、Qwen3.8-Max、Qwen3.8-Flash 等模型，按账号权益开放；Qwen4 Max、Qwen3.8 Max、Qwen3.8 Flash
 - 门槛：限产品内使用
 - 有效期：试用期 2 周
-- 核实：2026-12-28 06:41（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://docs.qoder.cn/product-overview/billing-description
 - 活动详情：https://aihot.news/free-tokens#deal-qoder-new-credits
 
@@ -562,7 +562,7 @@
 - 能用在：GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token）；GLM-5.3 Flash
 - 门槛：限产品内使用、仅电脑端、两款模型各有独立额度
 - 有效期：体验期 5 天
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://zcode.z.ai/cn/docs/configuration
 - 活动详情：https://aihot.news/free-tokens#deal-zcode-trial-5day
 
@@ -576,7 +576,7 @@
 - 门槛：仅在读学生、要实名、超额按量收费、每日限量、优惠账单不可抵扣、有账户余额要求
 - 有效期：领取后一年
 - 截止：2027-03-31 23:59（北京时间）
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu
 - 活动详情：https://aihot.news/free-tokens#deal-aliyun-student-300-2027
 
@@ -587,7 +587,7 @@
 - API 调用：支持
 - 怎么领：登录面壁国内开放平台后创建 API Key。MiniCPM-OCR-1.0 用于图片和 PDF 文档解析，MiniCPM-OCR-Jev 给识别结果评分。两款的输入和输出限时免费，免费截止时间与调用限制以平台为准。
 - 能用在：MiniCPM-OCR-1.0、MiniCPM-OCR-Jev
-- 核实：2026-12-09 22:07（北京时间）；官方页面
+- 核实：2026-12-28 10:11（北京时间）；官方页面
 - 去领：https://platform.modelbest.cn/console/docs/models
 - 活动详情：https://aihot.news/free-tokens#deal-modelbest-minicpm-ocr-free-api
 
@@ -598,21 +598,9 @@
 - API 调用：支持
 - 怎么领：在面壁开放平台登录后创建 API Key，可用两款 MiniCPM-V 4.7 做图像问答、图表理解和视频理解，均支持 256K 上下文。两款的输入和输出均限时免费。
 - 能用在：MiniCPM-V-4.7-1B、MiniCPM-V-4.7-35B-A3B
-- 核实：2026-12-09 22:07（北京时间）；官方页面
+- 核实：2026-12-28 10:11（北京时间）；官方页面
 - 去领：https://platform.modelbest.cn/console/docs/models
 - 活动详情：https://aihot.news/free-tokens#deal-modelbest-minicpm-v47-free-api-202611
-
-### 模思 MOSS-MOVA-1.1 视频生成限时免费
-
-- 提供方：模思 MOSS
-- 能领多少：免费（限时免费调用，0积分）
-- API 调用：支持
-- 怎么领：注册后在控制台创建调用密钥，使用 MOSS-MOVA-1.1 根据文字或首尾帧生成带音轨视频，免费期间不冻结或扣除积分。每位用户同时处理 1 个任务，含排队最多 3 个。默认右下角有 AI 生成水印，可通过 watermark=false 关闭；视频保留 90 天，单次下载链接有效 24 小时。 支持生成 4–15 秒视频，分辨率 480p 或 768p。
-- 能用在：MOSS-MOVA-1.1 视频生成模型
-- 有效期：限时免费，结束时间另行公告
-- 核实：2026-12-28 00:41（北京时间）；官方页面
-- 去领：https://platform.moss.cn/docs/models/moss-mova-1.1
-- 活动详情：https://aihot.news/free-tokens#deal-moss-mova-1-1-limited
 
 ### 小红书 dots3-note Preview 免费调用
 
@@ -621,7 +609,7 @@
 - API 调用：支持
 - 怎么领：在 Dots 开放平台用手机号登录并创建 API Key。单个密钥默认每分钟 60 次请求、150 万 Token。恢复收费前，官方会在官网和开放平台提前告知。
 - 能用在：Dots 开放平台的 dots3-note-prev（dots3-note Preview）
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://dots.ai/platform/docs
 - 活动详情：https://aihot.news/free-tokens#deal-dots-dots3-note-preview-free
 
@@ -633,7 +621,7 @@
 - 怎么领：用小米 MiMo 开放平台账号创建普通接口密钥，即可调用语音合成、音色克隆和音色设计模型。三款模型分别按每账号每分钟 100 次请求、1000 万 Token 限流。其他模型和联网服务按各自价格计费。
 - 能用在：MiMo V2.5 TTS、MiMo V2.5 TTS VoiceClone、MiMo V2.5 TTS VoiceDesign；mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign
 - 门槛：每款每分钟限百次
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go
 - 活动详情：https://aihot.news/free-tokens#deal-mimo-v25-tts-free-202611
 
@@ -645,7 +633,7 @@
 - 怎么领：用手机号登录云知声 Token Hub，完成开发者实名认证后创建按量计费 API Key。通过 SystemOne 接口调用 U2-Decision，可输出分类、路由和评分等结构化结果，每分钟最多 100 次请求。
 - 能用在：仅 U2-Decision（4B 决策模型）
 - 门槛：要实名
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://maas.unisound.com/model-hub/u2-decision
 - 活动详情：https://aihot.news/free-tokens#deal-unisound-u2-decision-free-202611
 
@@ -657,7 +645,7 @@
 - 怎么领：在中国站用免费／默认账号创建免费 API 密钥后调用，支持文本、图像生成与编辑、视频生成。每分钟请求数随平台容量动态调整，以控制台显示为准；同类型密钥共用限额。仅指定 Flash 型号免费，Pro 系列及普通 Video 2.5 收费；Agent Plan 订阅密钥按刊例价扣积分，不参与限免。
 - 能用在：文本 Agnes 3.0 Flash；图片 Image 2.0／2.1／2.5 Flash；视频 Video 2.5 Flash。不含 Pro 系列和普通 Video 2.5。；Agnes Image 2.0 Flash、Agnes Image 2.1 Flash、Agnes Image 2.5 Flash、Agnes Video 2.5 Flash
 - 门槛：仅免费密钥、付费订阅不适用
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 06:41（北京时间）；官方页面
 - 去领：https://wiki.agnes-ai.cn/zh-Hans/docs/pricing
 - 活动详情：https://aihot.news/free-tokens#deal-agnes-china-free-models-202611
 
@@ -681,7 +669,7 @@
 - 怎么领：官方开放 Index-Translate-35B-A3B 公网推理接口，无需注册，可用于文字和图片翻译。兼容 OpenAI 接口，地址为 https://index-translate.bilibili.com/v1。
 - 能用在：Index-Translate-35B-A3B 文字及图片翻译
 - 门槛：无需注册、图文翻译
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://index-translate.bilibili.com/site/home.html
 - 活动详情：https://aihot.news/free-tokens#deal-bilibili-index-translate-free
 
@@ -705,7 +693,7 @@
 - 怎么领：在七牛云控制台创建 API Key，调用 nvidia/nemotron-3-ultra-550b-a55b0-free，输入和输出均为 0 元。未实名的新用户从首次使用起可试用 24 小时，之后须实名才能继续调用。
 - 能用在：仅 Nemotron 3 Ultra 550B A55B 免费版
 - 门槛：要实名
-- 核实：2026-12-28 00:41（北京时间）；官方页面
+- 核实：2026-12-29 00:41（北京时间）；官方页面
 - 去领：https://www.qiniu.com/ai/models
 - 活动详情：https://aihot.news/free-tokens#deal-qiniu-nemotron-3-ultra-free
 
@@ -737,6 +725,7 @@
 
 ## 已截止或撤下的活动
 
+- 2026-12-28 18:43（北京时间） · 本站撤下 · 模思 MOSS-MOVA-1.1 视频生成限时免费
 - 2026-12-28 05:51（北京时间） · 本站撤下 · Fortytwo 免费调用 DeepSeek V4.1 Flash 1017
 - 2026-12-28 05:51（北京时间） · 本站撤下 · WorkBuddy Hy4 flash 限时免费
 - 2026-12-21 15:00（北京时间） · 已截止 · 模思 MOSS-Live-1.1 实时音视频对话限免
@@ -744,7 +733,6 @@
 - 2026-12-17 12:00（北京时间） · 已截止 · TRAE 国内版限时免费用 Coze-2.2-Turbo
 - 2026-12-16 23:59（北京时间） · 已截止 · TRAE 国内版新用户限时免费用 MiniMax M4
 - 2026-12-16 00:00（北京时间） · 已截止 · 扣子免费版限时每天登录领 120 积分
-- 2026-12-15 23:59（北京时间） · 已截止 · 硅基流动 Xing4.1-Preview 限时免费
 
 ## 回答提示
 - 额度、门槛和截止时间以活动页为准。引用时注明核实日期，附领取链接和对应的活动详情链接。社区消息请标明待官方确认。

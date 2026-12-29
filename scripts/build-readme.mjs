@@ -37,12 +37,8 @@ const dateTag = today // YYYY-MM-DD
 // 2026-12-03 v13 口径统一：覆盖平台 = 全量收录活动去重平台（与小红书图三栏统计一致，12-03 用户问询后定稿）
 const platCnt = new Set(all.map(a => a.platform)).size
 
-// —— 今日新增（created_at 或 last_updated 为今天；按 id 降序取 8）——
-const isNewToday = (a) => {
-  const c = String(a.created_at || '').slice(0, 10)
-  const u = String(a.last_updated || '').slice(0, 10)
-  return c === today || u === today
-}
+// —— 今日新增（仅 created_at 为今天，避免把当日规则更新的旧活动算作新增；按 id 降序取 8）——
+const isNewToday = (a) => String(a.created_at || '').slice(0, 10) === today
 let fresh = all.filter(isNewToday).sort((a, b) => b.id - a.id)
 let freshTitleZh = `🆕 今日新增（${Number(today.slice(5, 7))}月${Number(today.slice(8, 10))}日）`
 let freshTitleEn = `🆖 New today (Dec ${Number(today.slice(8, 10))})`

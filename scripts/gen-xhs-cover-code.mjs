@@ -24,9 +24,8 @@ const fmt = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
 })
 const dateTag = arg('date') || fmt.format(now)
-const isNewToday = a =>
-  String(a.created_at || '').slice(0, 10) === dateTag ||
-  String(a.last_updated || '').slice(0, 10) === dateTag
+// 仅统计当天真正新增（created_at），避免把当日规则更新的旧活动算作新增
+const isNewToday = a => String(a.created_at || '').slice(0, 10) === dateTag
 const newCnt = arg('new') !== null ? Number(arg('new')) : active.filter(isNewToday).length
 const activeCnt = arg('active') !== null ? Number(arg('active')) : active.length
 const yuan = arg('yuan') !== null ? Number(arg('yuan')) : (val.totalYuan || 0)

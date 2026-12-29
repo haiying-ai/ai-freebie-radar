@@ -3,7 +3,7 @@
 # AI Freebie Radar
 
 <!-- DYNAMIC:HEADLINE START -->
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 156 platforms — one page, expired offers removed automatically.**
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 160 platforms — one page, expired offers removed automatically.**
 <!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -22,24 +22,20 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 157" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 156" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 189" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 12" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 5140M Tokens" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 161" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 160" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 193" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 4" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 5140M Tokens" height="32" valign="middle">
 
-**🆖 New today (Dec 28)**
+**🆖 New today (Dec 29)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **蚂蚁数科 DTMaaS** | 1000 Credit（官方估算约 2000 次对话） | 模型API额度 |
-| **Telnyx** | 5 美元模型推理额度 | 模型API额度 |
-| **金山云星流** | 每模型各 100 万 Tokens | 模型API额度 |
-| **Aion Labs** | 每天 2 万 Tokens | 模型API额度 |
-| **火山方舟 协作奖励计划** | 冷启动资源包 + 每模型每日≤500 万 Tokens 返还 | 模型API额度 |
-| **Liquid AI** | 2 美元 API 额度 | 模型API额度 |
-| **Vaaya** | 每天 20 万对话 Tokens + 100 万向量… | 模型API额度 |
-| **dl.new** | 每周 1000 万 DeepSeek V4.1 Flash… | 模型API额度 |
+| **LG EXAONE** | 免费 API Key（每日 86400 次上限） | 模型API额度 |
+| **Articul8 Bivia** | 10 亿 Bivia Tokens（免订阅免绑卡） | 模型API额度 |
+| **PiRouter** | 12/29-12/31 免费 GPT-6.2 Sol… · 至 2026-12-31 | 模型API额度 |
+| **千问 Go!** | 每邀1人3000积分（1亿Token）· 最高10亿 · 至 2027-01-18 | 对话积分 |
 
-> 📡 **157** active offers · **156** platforms / **189** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **161** active offers · **160** platforms / **193** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-28 09:19 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-29 09:15 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem

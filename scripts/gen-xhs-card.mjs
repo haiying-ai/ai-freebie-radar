@@ -65,6 +65,10 @@ const POS = [
   [/小米|MiMo/, '手机端 AI 助手'],
   [/Qwen\s*Code/i, '开源终端编程 Agent'],
   [/OpenCode/i, '模型池编程客户端'],
+  [/千问 Go!/, '个人AI助理'],
+  [/PiRouter/i, '多协议模型路由'],
+  [/Articul8|Bivia/i, '多模态决策模型'],
+  [/EXAONE|LG AI/i, '海外大模型官方'],
   [/阿里|百炼|DashScope|通义|千问|Qwen|Qoder|云工开物|万相/, '头部云厂商 · 多模型 API'],
   [/腾讯|混元|TokenHub|ADP|Cloud\s*Studio|EdgeOne|元器|WorkBuddy|CodeBuddy|BuddyOne/, '云厂商 · 模型与算力'],
   [/字节|豆包|即梦|Dreamina|火山|方舟|Seedance|Trae/, '云厂商 · 视频生成'],
@@ -749,6 +753,10 @@ picks.forEach((a, i) => {
     ['档每模型每日 100 万~400 万 Tokens', '每模型每日100万~400万Tokens'],
     ['档每周 1000 万 DeepSeek V4.1 Flash', '每周1000万DeepSeek V4.1 Flash'],
     ['Key 每天 20 万 Tokens', '每天20万Tokens+100万Embedding'],
+    // 2026-12-29 新增三条显示级缩短：避免标题截断出省略号与「初次使用」误替换
+    ['邀1初次使用得1亿Token', '年终加油季 · 邀1人得1亿Token'],
+    ['新年3天 GPT-6.2 Sol', '新年3天GPT-6.2 Sol通道'],
+    ['官方落地页送 10 亿 Bivia Tokens', '落地页送10亿Bivia Tokens'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
@@ -799,6 +807,10 @@ picks.forEach((a, i) => {
     ['每月 100 积分（每月1日 UTC 重置）', '每月100积分（月初重置）'],
     // 2026-12-28 新增：避免右侧额度折行孤行「Tokens」
     ['每模型每日 100 万 / 400 万 Tokens', '每模型每日100万/400万'],
+    // 2026-12-29 新增三条显示级缩短：避免右侧额度折行孤行括号
+    ['每邀1人3000积分（1亿Token）· 最高10亿', '每邀1人1亿Token·最高10亿'],
+    ['GPT-6.2 Sol（$0余额）', '12/29-12/31 GPT-6.2 Sol'],
+    ['10 亿 Bivia Tokens（免订阅免绑卡）', '10亿Bivia Tokens'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
@@ -912,8 +924,9 @@ SHOW_REAL = false
 if (!SHOW_NAMES) {
   const short = (p) => String(p || '').trim().replace(/\s+/g, '')
   // 2026-12-26 用户定稿：有新增日须列全当日全部新增（前 6 格对应图上 6 格，其余为未上图的新增）；无新增日仍按图上 6 格列
-  const tableItems = newOnes.length
-    ? [...newOnes].sort((a, b) => new Date(b.last_updated || 0) - new Date(a.last_updated || 0))
+  const tableNew = actives.filter(a => String(a.created_at || '').slice(0, 10) === todayTag)
+  const tableItems = tableNew.length
+    ? [...tableNew].sort((a, b) => new Date(b.last_updated || 0) - new Date(a.last_updated || 0))
     : m2.picks
   const line = tableItems.map((a, i) => `${i + 1}${/^\d/.test(short(a.platform)) ? ' ' : ''}${short(a.platform)}`).join('，')
   // 尾部入群句按 12-07 原版恢复（站内群聊、配合官方关联群卡片、无站外链接）
@@ -930,7 +943,8 @@ if (!SHOW_NAMES) {
 {
   // 12-05：cap 从 300 调为 286——写文件时尾部固定句「规则以官方页面为准。」+换行共 12 字，
   // 原按 300 拆批会让实际 txt 达 307/305 字超出评论区 300 上限；286 保证落盘文件 ≤300。分批算法结构不变。
-  const cap = 286
+  // 12-28：用户明确评论区单条不得超 300 字，286 上限下最高 297 太贴边，收紧到 266 保证落盘 ≤280 留余量。
+  const cap = 266
   const sorted = [...actives].sort((a, b) => a.id - b.id)
 
   // ——人工核对压缩表（2026-12-03 逐条核对）：语义压缩引擎处理不佳的行，按 credit_value 全文精确匹配——

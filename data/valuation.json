@@ -1,10 +1,10 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "totalYuan": 3084,
  "totalExact": 3083.61,
- "activeCount": 157,
+ "activeCount": 161,
  "pricedCount": 37,
- "skippedCount": 120,
+ "skippedCount": 124,
  "unpricedIds": [
   1,
   2,
@@ -878,7 +878,27 @@
    "id": 193,
    "platform": "蚂蚁数科 DTMaaS",
    "reason": "蚂蚁数科 DTMaaS 1000 Credit 为产品内免费档积分、无公示单 Credit 售价，不计价"
+  },
+  {
+   "id": 194,
+   "platform": "千问 Go!",
+   "reason": "千问Go!年终加油季 3000积分加量卡为产品内积分、无公示单积分对外单价，不计价"
+  },
+  {
+   "id": 195,
+   "platform": "PiRouter",
+   "reason": "PiRouter 新年3天 GPT-6.2 Sol 免费通道为按量限免、无固定面值，不计价"
+  },
+  {
+   "id": 196,
+   "platform": "Articul8 Bivia",
+   "reason": "Articul8 Bivia 10亿Tokens 为决策模型按量限免赠额、无公示对应对外单价，不计价"
+  },
+  {
+   "id": 197,
+   "platform": "LG EXAONE",
+   "reason": "LG EXAONE K-EXAONE 2.5 免费 API 按调用次数限免、无赠送固定面值，不计价"
   }
  ],
- "generatedAt": "2026-12-28T01:19:44+00:00"
+ "generatedAt": "2026-12-29T01:15:34+00:00"
 }
