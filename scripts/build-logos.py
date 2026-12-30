@@ -47,6 +47,10 @@ DOMAIN_FALLBACK = {
     '微信小程序成长计划': 'tcb.cloud.tencent.com', 'Kimi开放平台': 'moonshot.cn',
     'AtomCode': 'atomcode.com', 'AtomCode CodingPlan': 'atomcode.com', 'LLMTR': 'llmtr.com',
     'Inferbase': 'inferbase.com', '华为 DevEco Code': 'huawei.com',
+    'Free.ai': 'free.ai', 'DreamPrompting': 'dreamprompting.com',
+    'Scaleway Generative APIs': 'scaleway.com', 'IBM watsonx.ai': 'ibm.com',
+    'Groq': 'groq.com', 'Regolo.ai': 'regolo.ai', 'Vercel AI Gateway': 'vercel.com',
+    'Malibu': 'malibu.tech',
 }
 BRAND = [
     (r'WorkBuddy|CodeBuddy', '#07C160', 'W'), (r'Trae', '#0A0B0D', 'T'),

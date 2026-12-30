@@ -1,10 +1,10 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "totalYuan": 3084,
- "totalExact": 3083.61,
- "activeCount": 161,
- "pricedCount": 37,
- "skippedCount": 124,
+ "totalExact": 3084.39,
+ "activeCount": 168,
+ "pricedCount": 39,
+ "skippedCount": 129,
  "unpricedIds": [
   1,
   2,
@@ -276,6 +276,18 @@
    "platform": "Telnyx",
    "yuan": 33.3,
    "basis": "Telnyx 新账号 5 美元推理额度，按 5×6.66"
+  },
+  {
+   "id": 200,
+   "platform": "Scaleway Generative APIs",
+   "yuan": 0.6,
+   "basis": "Scaleway Generative APIs 新客户 100 万 Tokens 一次性免费额度 × ¥0.6/百万"
+  },
+  {
+   "id": 201,
+   "platform": "IBM watsonx.ai",
+   "yuan": 0.18,
+   "basis": "IBM watsonx.ai Free Toolbox 每月 30 万 Tokens × ¥0.6/百万"
   }
  ],
  "skipped": [
@@ -590,11 +602,6 @@
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
-   "id": 116,
-   "platform": "模思 MOSS",
-   "reason": "实时音视频限免为 ¥0 动态限时价、无公示折算单价，不计价"
-  },
-  {
    "id": 117,
    "platform": "SoMark",
    "reason": "免注册免 Key 文档解析按次动态免费、无公示次数与单价，不计价"
@@ -898,7 +905,37 @@
    "id": 197,
    "platform": "LG EXAONE",
    "reason": "LG EXAONE K-EXAONE 2.5 免费 API 按调用次数限免、无赠送固定面值，不计价"
+  },
+  {
+   "id": 198,
+   "platform": "Free.ai",
+   "reason": "Free.ai 每日 3 万 Token 为动态日额度，不计价"
+  },
+  {
+   "id": 199,
+   "platform": "DreamPrompting",
+   "reason": "DreamPrompting 每 24 小时 50 万 Token 为动态滚动额度，不计价"
+  },
+  {
+   "id": 202,
+   "platform": "Groq",
+   "reason": "Groq 免费档每日 20 万 Token 为动态日额度，不计价"
+  },
+  {
+   "id": 203,
+   "platform": "Regolo.ai",
+   "reason": "Regolo.ai 每日 100 万额度 Token 为按模型倍率扣减的动态日额度池，不计价"
+  },
+  {
+   "id": 204,
+   "platform": "Vercel AI Gateway",
+   "reason": "Vercel AI Gateway Fish Audio S3 Pro / Transcribe 2 Pro 为 $0 按量限免模型、无赠送固定面值，不计价"
+  },
+  {
+   "id": 205,
+   "platform": "Malibu",
+   "reason": "Malibu 每日 100 万 Token 为动态日额度，不计价"
   }
  ],
- "generatedAt": "2026-12-29T01:15:34+00:00"
+ "generatedAt": "2026-12-30T01:18:59+00:00"
 }

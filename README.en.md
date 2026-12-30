@@ -3,7 +3,7 @@
 # AI Freebie Radar
 
 <!-- DYNAMIC:HEADLINE START -->
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 160 platforms — one page, expired offers removed automatically.**
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 167 platforms — one page, expired offers removed automatically.**
 <!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -22,20 +22,24 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 161" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 160" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 193" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 4" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 5140M Tokens" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 168" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 167" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 201" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 8" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 5140M Tokens" height="32" valign="middle">
 
-**🆖 New today (Dec 29)**
+**🆖 New today (Dec 30)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **LG EXAONE** | 免费 API Key（每日 86400 次上限） | 模型API额度 |
-| **Articul8 Bivia** | 10 亿 Bivia Tokens（免订阅免绑卡） | 模型API额度 |
-| **PiRouter** | 12/29-12/31 免费 GPT-6.2 Sol… · 至 2026-12-31 | 模型API额度 |
-| **千问 Go!** | 每邀1人3000积分（1亿Token）· 最高10亿 · 至 2027-01-18 | 对话积分 |
+| **Malibu** | 每日 100 万 Tokens（UTC 重置） | 模型API额度 |
+| **Vercel AI Gateway** | S3 Pro 语音合成 + Transcribe 2… | 模型API额度 |
+| **Regolo.ai** | 每日 100 万额度 Tokens（30 天） | 模型API额度 |
+| **Groq** | 每日 20 万 Tokens（gpt-oss-120b 等） | 模型API额度 |
+| **IBM watsonx.ai** | 每月 30 万 Tokens + 20 CUH + 100… | 模型API额度 |
+| **Scaleway Generative APIs** | 100 万 Tokens（一次性） | 模型API额度 |
+| **DreamPrompting** | 每 24 小时 50 万 Tokens（滚动） | 模型API额度 |
+| **Free.ai** | 每日 3 万 Tokens（网页与 API 共池） | 模型API额度 |
 
-> 📡 **161** active offers · **160** platforms / **193** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **168** active offers · **167** platforms / **201** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-29 09:15 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2026-12-30 09:18 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem
