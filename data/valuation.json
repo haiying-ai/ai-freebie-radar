@@ -1,10 +1,10 @@
 {
- "date": "2026-12-30",
- "totalYuan": 3084,
- "totalExact": 3084.39,
- "activeCount": 168,
- "pricedCount": 39,
- "skippedCount": 129,
+ "date": "2026-12-31",
+ "totalYuan": 3780,
+ "totalExact": 3780.39,
+ "activeCount": 176,
+ "pricedCount": 41,
+ "skippedCount": 135,
  "unpricedIds": [
   1,
   2,
@@ -288,6 +288,18 @@
    "platform": "IBM watsonx.ai",
    "yuan": 0.18,
    "basis": "IBM watsonx.ai Free Toolbox 每月 30 万 Tokens × ¥0.6/百万"
+  },
+  {
+   "id": 206,
+   "platform": "蚂蚁百灵",
+   "yuan": 30.0,
+   "basis": "蚂蚁百灵每月1日10元Token抵扣券（面值）+ 新用户/升级一次性20元Token消费券（面值）"
+  },
+  {
+   "id": 207,
+   "platform": "Viktor",
+   "yuan": 666.0,
+   "basis": "Viktor Free 档最高 $100 Credits × 6.66，按面值上限计"
   }
  ],
  "skipped": [
@@ -935,7 +947,37 @@
    "id": 205,
    "platform": "Malibu",
    "reason": "Malibu 每日 100 万 Token 为动态日额度，不计价"
+  },
+  {
+   "id": 208,
+   "platform": "Genspark",
+   "reason": "Genspark 每天 100 Credits 为有终身总额上限的产品内积分、无公示单积分单价，不计价"
+  },
+  {
+   "id": 209,
+   "platform": "Gesso",
+   "reason": "Gesso 每月 120 Credits 为产品内设计生成额度、无公示单 Credit 单价，不计价"
+  },
+  {
+   "id": 210,
+   "platform": "巨章 DesireCore",
+   "reason": "巨章 DesireCore 动态月度免费 Credits 为按合作伙伴算力浮动的产品内额度、无公示单价，不计价"
+  },
+  {
+   "id": 211,
+   "platform": "Onysoft AI Gateway",
+   "reason": "Onysoft AI Gateway 38 款模型 12-31 前按每日次数限免，按量无面值，不计价"
+  },
+  {
+   "id": 212,
+   "platform": "Openference",
+   "reason": "Openference DeepSeek-V4.1-Flash-1214-Free 为限时免费模型按量、无赠送固定面值，不计价"
+  },
+  {
+   "id": 213,
+   "platform": "Cohere",
+   "reason": "Cohere Trial Key 每月 1000 次调用为按次免费层，不计价"
   }
  ],
- "generatedAt": "2026-12-30T01:18:59+00:00"
+ "generatedAt": "2026-12-31T01:42:05+00:00"
 }

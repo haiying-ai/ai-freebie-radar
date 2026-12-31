@@ -918,5 +918,53 @@
   "color": "#624AFF",
   "glyph": "魔",
   "source": "aihot-css:ft-mark-modelscope"
+ },
+ "蚂蚁百灵": {
+  "file": "蚂蚁百灵.png",
+  "color": "#1677FF",
+  "glyph": "百",
+  "source": "favicon:https://favicon.im/ant-ling.com?larger=true"
+ },
+ "Viktor": {
+  "file": "Viktor.png",
+  "color": "#111827",
+  "glyph": "V",
+  "source": "favicon:https://favicon.im/getviktor.com?larger=true"
+ },
+ "Genspark": {
+  "file": "Genspark.png",
+  "color": "#6C5CE7",
+  "glyph": "G",
+  "source": "favicon:https://favicon.im/genspark.ai?larger=true"
+ },
+ "Gesso": {
+  "file": "Gesso.png",
+  "color": "#1F2937",
+  "glyph": "G",
+  "source": "favicon:https://favicon.im/gesso.build?larger=true"
+ },
+ "巨章 DesireCore": {
+  "file": "巨章_DesireCore.png",
+  "color": "#4F46E5",
+  "glyph": "巨",
+  "source": "favicon:https://favicon.im/desirecore.cn?larger=true"
+ },
+ "Onysoft AI Gateway": {
+  "file": "Onysoft_AI_Gateway.png",
+  "color": "#0EA5E9",
+  "glyph": "O",
+  "source": "favicon:https://favicon.im/api.onysoft.com?larger=true"
+ },
+ "Openference": {
+  "file": "Openference.png",
+  "color": "#22C55E",
+  "glyph": "O",
+  "source": "favicon:https://favicon.im/openference.com?larger=true"
+ },
+ "Cohere": {
+  "file": "Cohere.png",
+  "color": "#1A1A1A",
+  "glyph": "C",
+  "source": "favicon:https://favicon.im/cohere.com?larger=true"
  }
 }

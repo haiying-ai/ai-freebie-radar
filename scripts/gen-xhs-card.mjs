@@ -757,6 +757,10 @@ picks.forEach((a, i) => {
     ['邀1初次使用得1亿Token', '年终加油季 · 邀1人得1亿Token'],
     ['新年3天 GPT-6.2 Sol', '新年3天GPT-6.2 Sol通道'],
     ['官方落地页送 10 亿 Bivia Tokens', '落地页送10亿Bivia Tokens'],
+    // 2026-12-31 新增三条显示级缩短：避免标题截断出省略号与「免」被清洗后残留「版」
+    ['每月1日10元抵扣券', '每月10元券+20元券'],
+    ['版动态月度 Credits', '动态月度Credits+排队池'],
+    ['基础档每天 100 Credits', '每天100Credits·终身额度'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
@@ -811,6 +815,13 @@ picks.forEach((a, i) => {
     ['每邀1人3000积分（1亿Token）· 最高10亿', '每邀1人1亿Token·最高10亿'],
     ['GPT-6.2 Sol（$0余额）', '12/29-12/31 GPT-6.2 Sol'],
     ['10 亿 Bivia Tokens（免订阅免绑卡）', '10亿Bivia Tokens'],
+    // 2026-12-31 新增六条显示级缩短：避免右侧额度折行孤行/孤括号
+    ['每月10元Token抵扣券 + 一次性20元消费券', '每月10元券+20元券'],
+    ['最高 $100 免费 Credits（免绑卡、不过期）', '最高$100Credits（不过期）'],
+    ['每天 100 Credits（终身总额上限）+ 1GB AI Drive', '每天100Credits+1GB Drive'],
+    ['每月 120 Credits（最多约 40 次生成）', '每月120Credits（约40次）'],
+    ['动态月度免费 Credits + 排队池（软件 ¥0 永久）', '动态月度Credits+排队池'],
+    ['38 款模型 $0 调用（每账号每天 50 次）', '38款模型$0（每天50次）'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)
