@@ -107,6 +107,12 @@
   "glyph": "AI",
   "source": "favicon:codegeex.cn"
  },
+ "Cohere": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "C",
+  "source": "badge-only（无可用图标，出图画品牌色徽章）"
+ },
  "Coze 扣子": {
   "file": "Coze_扣子.png",
   "color": "#228BE6",
@@ -149,12 +155,6 @@
   "glyph": "E",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
- "Fish Audio": {
-  "file": null,
-  "color": "#5B6B9E",
-  "glyph": "F",
-  "source": "badge-only（无可用图标，出图画品牌色徽章）"
- },
  "Fortytwo": {
   "file": null,
   "color": "#5B6B9E",
@@ -168,6 +168,18 @@
   "source": "favicon:free.ai"
  },
  "Gamma": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "G",
+  "source": "badge-only（无可用图标，出图画品牌色徽章）"
+ },
+ "Genspark": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "G",
+  "source": "badge-only（无可用图标，出图画品牌色徽章）"
+ },
+ "Gesso": {
   "file": null,
   "color": "#5B6B9E",
   "glyph": "G",
@@ -220,12 +232,6 @@
   "color": "#5B6B9E",
   "glyph": "AI",
   "source": "favicon:inferbase.com"
- },
- "JetBrains Junie": {
-  "file": null,
-  "color": "#5B6B9E",
-  "glyph": "J",
-  "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
  "JigsawStack": {
   "file": null,
@@ -353,6 +359,12 @@
   "glyph": "O",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
+ "Openference": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "O",
+  "source": "badge-only（无可用图标，出图画品牌色徽章）"
+ },
  "Oracle Cloud": {
   "file": "Oracle_Cloud.png",
   "color": "#F80000",
@@ -364,12 +376,6 @@
   "color": "#6C5CE7",
   "glyph": "P",
   "source": "aihot:https://code.phanthy.com/work/apple-icon.png"
- },
- "PiRouter": {
-  "file": null,
-  "color": "#5B6B9E",
-  "glyph": "P",
-  "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
  "Plugsky": {
   "file": null,
@@ -420,12 +426,6 @@
   "glyph": "S",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
- "ScaleDown": {
-  "file": null,
-  "color": "#5B6B9E",
-  "glyph": "S",
-  "source": "badge-only（无可用图标，出图画品牌色徽章）"
- },
  "Scaleway Generative APIs": {
   "file": "Scaleway_Generative_APIs.png",
   "color": "#5B6B9E",
@@ -437,6 +437,18 @@
   "color": "#5B6B9E",
   "glyph": "S",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
+ },
+ "Speechmatics": {
+  "file": "Speechmatics.png",
+  "color": "#5B6B9E",
+  "glyph": "S",
+  "source": "favicon:speechmatics.com"
+ },
+ "Spro (HridaAI)": {
+  "file": "Spro_HridaAI.png",
+  "color": "#5B6B9E",
+  "glyph": "S",
+  "source": "favicon:spro.hridaai.com"
  },
  "Sybil": {
   "file": null,
@@ -474,6 +486,12 @@
   "glyph": "U",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
+ "Unstructured": {
+  "file": "Unstructured.png",
+  "color": "#5B6B9E",
+  "glyph": "U",
+  "source": "favicon:unstructured.io"
+ },
  "VLM Run": {
   "file": null,
   "color": "#5B6B9E",
@@ -499,6 +517,12 @@
   "source": "favicon:vercel.com"
  },
  "Vikasit AI": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "V",
+  "source": "badge-only（无可用图标，出图画品牌色徽章）"
+ },
+ "Viktor": {
   "file": null,
   "color": "#5B6B9E",
   "glyph": "V",
@@ -540,16 +564,16 @@
   "glyph": "V",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
+ "xKiro": {
+  "file": "xKiro.png",
+  "color": "#5B6B9E",
+  "glyph": "X",
+  "source": "favicon:xkiro.com"
+ },
  "七牛云": {
   "file": null,
   "color": "#5B6B9E",
   "glyph": "七",
-  "source": "badge-only（无可用图标，出图画品牌色徽章）"
- },
- "中国电信 AI STORE": {
-  "file": null,
-  "color": "#5B6B9E",
-  "glyph": "中",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
  "中国电信 天翼AI开放平台": {
@@ -594,14 +618,8 @@
   "glyph": "阿",
   "source": "favicon:qwen.ai"
  },
- "华为 CodeArts Agent": {
-  "file": "华为_CodeArts_Agent.png",
-  "color": "#C7000B",
-  "glyph": "华",
-  "source": "aihot:https://www.huaweicloud.com/favicon.ico"
- },
  "华为 DevEco Code": {
-  "file": "华为_DevEco_Code.svg",
+  "file": "华为_DevEco_Code.png",
   "color": "#C7000B",
   "glyph": "华",
   "source": "favicon:huawei.com"
@@ -636,6 +654,12 @@
   "glyph": "商",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
+ "国家超算互联网 SCNet": {
+  "file": "国家超算互联网_SCNet.png",
+  "color": "#5B6B9E",
+  "glyph": "国",
+  "source": "favicon:scnet.cn"
+ },
  "小米 MiMo": {
   "file": null,
   "color": "#5B6B9E",
@@ -646,6 +670,12 @@
   "file": null,
   "color": "#5B6B9E",
   "glyph": "小",
+  "source": "badge-only（无可用图标，出图画品牌色徽章）"
+ },
+ "巨章 DesireCore": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "巨",
   "source": "badge-only（无可用图标，出图画品牌色徽章）"
  },
  "微信小程序成长计划": {
@@ -751,12 +781,6 @@
   "glyph": "百",
   "source": "favicon:aistudio.baidu.com"
  },
- "硅基流动": {
-  "file": "硅基流动.svg",
-  "color": "#5C7CFA",
-  "glyph": "硅",
-  "source": "aihot-asset:/assets/siliconflow-DgKo4-o3.svg"
- },
  "秒悟 Meoo（阿里云）": {
   "file": "秒悟_Meoo_阿里云.png",
   "color": "#FF6A00",
@@ -768,18 +792,6 @@
   "color": "#2B5AED",
   "glyph": "秘",
   "source": "favicon:metaso.cn"
- },
- "移动云 MoMA": {
-  "file": "移动云_MoMA.svg",
-  "color": "#0091D4",
-  "glyph": "移",
-  "source": "favicon:ecloud.10086.cn"
- },
- "移动云 MobileClaw": {
-  "file": "移动云_MobileClaw.png",
-  "color": "#0091D4",
-  "glyph": "移",
-  "source": "aihot:https://ecloud.eos-guangzhou-1.cmecloud.cn/fe/favicon.ico"
  },
  "美团 LongCat": {
   "file": "美团_LongCat.svg",
@@ -811,12 +823,6 @@
   "glyph": "腾",
   "source": "aihot:https://pages.edgeone.ai/128.png"
  },
- "腾讯云 TokenHub": {
-  "file": "腾讯云_TokenHub.png",
-  "color": "#006EFF",
-  "glyph": "腾",
-  "source": "favicon:cloud.tencent.com"
- },
  "腾讯云开发 CloudBase": {
   "file": "腾讯云开发_CloudBase.png",
   "color": "#006EFF",
@@ -836,6 +842,12 @@
   "source": "favicon:nvidia.com"
  },
  "蚂蚁数科 DTMaaS": {
+  "file": null,
+  "color": "#5B6B9E",
+  "glyph": "蚂",
+  "source": "badge-only（无可用图标，出图画品牌色徽章）"
+ },
+ "蚂蚁百灵": {
   "file": null,
   "color": "#5B6B9E",
   "glyph": "蚂",
@@ -918,53 +930,5 @@
   "color": "#624AFF",
   "glyph": "魔",
   "source": "aihot-css:ft-mark-modelscope"
- },
- "蚂蚁百灵": {
-  "file": "蚂蚁百灵.png",
-  "color": "#1677FF",
-  "glyph": "百",
-  "source": "favicon:https://favicon.im/ant-ling.com?larger=true"
- },
- "Viktor": {
-  "file": "Viktor.png",
-  "color": "#111827",
-  "glyph": "V",
-  "source": "favicon:https://favicon.im/getviktor.com?larger=true"
- },
- "Genspark": {
-  "file": "Genspark.png",
-  "color": "#6C5CE7",
-  "glyph": "G",
-  "source": "favicon:https://favicon.im/genspark.ai?larger=true"
- },
- "Gesso": {
-  "file": "Gesso.png",
-  "color": "#1F2937",
-  "glyph": "G",
-  "source": "favicon:https://favicon.im/gesso.build?larger=true"
- },
- "巨章 DesireCore": {
-  "file": "巨章_DesireCore.png",
-  "color": "#4F46E5",
-  "glyph": "巨",
-  "source": "favicon:https://favicon.im/desirecore.cn?larger=true"
- },
- "Onysoft AI Gateway": {
-  "file": "Onysoft_AI_Gateway.png",
-  "color": "#0EA5E9",
-  "glyph": "O",
-  "source": "favicon:https://favicon.im/api.onysoft.com?larger=true"
- },
- "Openference": {
-  "file": "Openference.png",
-  "color": "#22C55E",
-  "glyph": "O",
-  "source": "favicon:https://favicon.im/openference.com?larger=true"
- },
- "Cohere": {
-  "file": "Cohere.png",
-  "color": "#1A1A1A",
-  "glyph": "C",
-  "source": "favicon:https://favicon.im/cohere.com?larger=true"
  }
 }

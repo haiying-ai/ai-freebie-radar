@@ -3,7 +3,7 @@
 # AI Freebie Radar
 
 <!-- DYNAMIC:HEADLINE START -->
-**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 174 platforms — one page, expired offers removed automatically.**
+**A daily-verified index of free AI credits, GPU compute, API tokens and video-generation quotas across 178 platforms — one page, expired offers removed automatically.**
 <!-- DYNAMIC:HEADLINE END -->
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-visit-7c5cff)](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)
@@ -22,24 +22,24 @@
 <!-- DYNAMIC:STATS START -->
 ### 📊 Live stats (auto-verified daily at 09:10 CST)
 
-<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 176" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 174" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 209" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 8" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 6300M Tokens" height="32" valign="middle">
+<img src="assets/readme-badges/badge-6-en-active.svg" alt="Active offers: 166" height="32" valign="middle"> <img src="assets/readme-badges/badge-7-en-plat.svg" alt="Platforms: 178" height="32" valign="middle"> <img src="assets/readme-badges/badge-8-en-total.svg" alt="Total listings: 217" height="32" valign="middle"> <img src="assets/readme-badges/badge-9-en-new.svg" alt="New today: 8" height="32" valign="middle"> <img src="assets/readme-badges/badge-10-en-val.svg" alt="Free credits: 9023M Tokens" height="32" valign="middle">
 
-**🆖 New today (Dec 31)**
+**🆖 New today (Dec 1)**
 
 | Platform | Credits | Category |
 |---|---|---|
-| **Cohere** | 每月 1000 次 API 调用（Trial Key） | 模型API额度 |
-| **Openference** | DeepSeek-V4.1-Flash-1214-Free… · 至 2027-01-31 | 模型API额度 |
-| **Onysoft AI Gateway** | 38 款模型 $0 调用（每账号每天 50 次） · 至 2027-01-01 | 模型API额度 |
-| **巨章 DesireCore** | 动态月度免费 Credits + 排队池（软件 ¥0 永久） | Agent搭建额度 |
-| **Gesso** | 每月 120 Credits（最多约 40 次生成） | 图片生成 |
-| **Genspark** | 每天 100 Credits（终身总额上限）+ 1GB… · 至 2027-06-30 | 对话积分 |
-| **Viktor** | 最高 $100 免费 Credits（免绑卡、不过期） | Agent搭建额度 |
-| **蚂蚁百灵** | 每月10元Token抵扣券 + 一次性20元消费券 | 模型API额度 |
+| **Spro (HridaAI)** | 每月 10,000 次请求（$0/月、免绑卡、2 RPM） | 模型API额度 |
+| **xKiro** | 每日 100 万 Token + 一次性 3000 万… | 模型API额度 |
+| **Unstructured** | 一次性 $150 免费额度（免绑卡，约 15000 页… | 模型API额度 |
+| **Speechmatics** | 免费 $100 Credits（1 credit = $1… | 模型API额度 |
+| **国家超算互联网 SCNet** | 每日 1000 万 Tokens（1月1日~31日… · 至 2027-01-31 | 模型API额度 |
+| **WorkBuddy** | 每日赠送免费额度（两款模型限时免费至 1月14日） · 至 2027-01-14 | 对话积分 |
+| **腾讯云开发 CloudBase** | 14亿Token 视频生成额度（pixverse-video… · 至 2027-06-30 | 视频生成 |
+| **腾讯云开发 CloudBase** | 10亿Token + 10万张生图（三期，申请后6个月有效） · 至 2027-06-30 | 模型API额度 |
 
-> 📡 **176** active offers · **174** platforms / **209** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
+> 📡 **166** active offers · **178** platforms / **217** listings in total, each with credits / validity / how-to-get, auto-delisted on expiry → **[Browse all](https://ai-credit-hub-44763.app.workbuddy.host/?sharecode=RIOZLFZCRN)**
 
-<sub>Data snapshot: 2026-12-31 09:40 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
+<sub>Data snapshot: 2027-01-01 09:15 (UTC) · Est. value is our own estimate from official unit prices, for reference only · Terms apply per each platform</sub>
 <!-- DYNAMIC:STATS END -->
 
 ## The problem

@@ -761,6 +761,10 @@ picks.forEach((a, i) => {
     ['每月1日10元抵扣券', '每月10元券+20元券'],
     ['版动态月度 Credits', '动态月度Credits+排队池'],
     ['基础档每天 100 Credits', '每天100Credits·终身额度'],
+    // 2027-01-01 新增三条显示级缩短：避免标题截断出省略号
+    ['小程序成长计划三期', '三期·10亿Token+10万张图'],
+    ['新年限定期内', '两款Flash新年限免两周'],
+    ['绑定 Telegram 每日100万', '绑Telegram每日100万+3000万'],
   ]
   const titleFinal = TITLE_DISPLAY.find(([k]) => titleShown.includes(k))?.[1] || titleShown
   ctx.fillText(clipW(ctx, titleFinal, 480), 158, mid + 8)
@@ -822,6 +826,13 @@ picks.forEach((a, i) => {
     ['每月 120 Credits（最多约 40 次生成）', '每月120Credits（约40次）'],
     ['动态月度免费 Credits + 排队池（软件 ¥0 永久）', '动态月度Credits+排队池'],
     ['38 款模型 $0 调用（每账号每天 50 次）', '38款模型$0（每天50次）'],
+    // 2027-01-01 新增六条显示级缩短：避免右侧额度折行孤括号/过长
+    ['10亿Token + 10万张生图（三期，申请后6个月有效）', '10亿Token+10万张图（6个月）'],
+    ['每日赠送免费额度（两款模型限时免费至 1月14日）', '两款Flash每日赠送免费额度'],
+    ['每日 1000 万 Tokens（1月1日~31日，每账号每天1次）', '每日1000万Tokens（1月限定）'],
+    ['免费 $100 Credits（1 credit = $1，免绑卡、12个月有效）', '$100Credits（免绑卡·12个月）'],
+    ['一次性 $150 免费额度（免绑卡，约 15000 页 Balanced 解析）', '一次性$150（免绑卡）'],
+    ['每日 100 万 Token + 一次性 3000 万 Token（30天）', '每日100万+3000万Token'],
   ]
   const creditRaw = String(a.credit_value || '免费').replace(/\s+/g, ' ').trim()
   const credit = sanitize(CREDIT_DISPLAY.find(([k]) => creditRaw === k || creditRaw.includes(k))?.[1] || creditRaw)

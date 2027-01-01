@@ -1,10 +1,10 @@
 {
- "date": "2026-12-31",
- "totalYuan": 3780,
- "totalExact": 3780.39,
- "activeCount": 176,
- "pricedCount": 41,
- "skippedCount": 135,
+ "date": "2027-01-01",
+ "totalYuan": 5414,
+ "totalExact": 5413.79,
+ "activeCount": 166,
+ "pricedCount": 40,
+ "skippedCount": 126,
  "unpricedIds": [
   1,
   2,
@@ -13,9 +13,7 @@
   7,
   8,
   9,
-  10,
   11,
-  12,
   13,
   25,
   26,
@@ -68,18 +66,6 @@
    "basis": "火山引擎 500 万 Tokens × ¥0.6/百万"
   },
   {
-   "id": 22,
-   "platform": "腾讯云 TokenHub",
-   "yuan": 0.6,
-   "basis": "腾讯云 TokenHub 各 100 万 Tokens（1 年），按 100 万计"
-  },
-  {
-   "id": 29,
-   "platform": "硅基流动",
-   "yuan": 16.0,
-   "basis": "硅基流动实名认证 16 元代金券，按面值"
-  },
-  {
    "id": 30,
    "platform": "智谱AI BigModel",
    "yuan": 12.0,
@@ -126,12 +112,6 @@
    "platform": "腾讯云 ADP",
    "yuan": 30.0,
    "basis": "腾讯云 ADP 5000 万 Tokens × ¥0.6/百万"
-  },
-  {
-   "id": 55,
-   "platform": "移动云 MoMA",
-   "yuan": 15.0,
-   "basis": "移动云 MoMA 2500 万 Tokens（30 天）× ¥0.6/百万"
   },
   {
    "id": 58,
@@ -300,6 +280,18 @@
    "platform": "Viktor",
    "yuan": 666.0,
    "basis": "Viktor Free 档最高 $100 Credits × 6.66，按面值上限计"
+  },
+  {
+   "id": 218,
+   "platform": "Speechmatics",
+   "yuan": 666.0,
+   "basis": "Speechmatics Free 新账号 $100 Credits × 6.66，按面值"
+  },
+  {
+   "id": 219,
+   "platform": "Unstructured",
+   "yuan": 999.0,
+   "basis": "Unstructured Personal 一次性 $150 免费额度 × 6.66，按面值"
   }
  ],
  "skipped": [
@@ -339,18 +331,8 @@
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
-   "id": 10,
-   "platform": "千问办公 QwenWork",
-   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
-  },
-  {
    "id": 11,
    "platform": "豆包工作",
-   "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
-  },
-  {
-   "id": 12,
-   "platform": "华为 CodeArts Agent",
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
@@ -367,11 +349,6 @@
    "id": 23,
    "platform": "魔搭社区",
    "reason": "魔搭 GPU 36 小时/月为算力时长，本站口径暂不折价"
-  },
-  {
-   "id": 24,
-   "platform": "魔搭社区",
-   "reason": "魔搭 AMD GPU 100~1000 小时为算力时长，本站口径暂不折价"
   },
   {
    "id": 25,
@@ -407,11 +384,6 @@
    "id": 37,
    "platform": "商汤 SenseNova",
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
-  },
-  {
-   "id": 38,
-   "platform": "七牛云",
-   "reason": "每日 1 亿 Token 为动态日额度（充值可升 10 亿），按动态日额度口径不折价"
   },
   {
    "id": 39,
@@ -489,11 +461,6 @@
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
-   "id": 76,
-   "platform": "讯飞星火",
-   "reason": "8 个限免位为 ¥0 长期能力，不折价"
-  },
-  {
    "id": 78,
    "platform": "OpenCode",
    "reason": "零价格模型为动态名单，不折价"
@@ -549,11 +516,6 @@
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
   },
   {
-   "id": 95,
-   "platform": "千问办公 QwenWork",
-   "reason": "千问办公 1 个月会员为会员权益，暂不折价"
-  },
-  {
    "id": 96,
    "platform": "千问办公 QwenWork",
    "reason": "千问办公 30 天会员为会员权益，暂不折价"
@@ -572,11 +534,6 @@
    "id": 99,
    "platform": "秘塔AI 全民开机",
    "reason": "无公示单价 / 按次赠送 / 动态权益，暂不计价"
-  },
-  {
-   "id": 100,
-   "platform": "移动云 MobileClaw",
-   "reason": "每日 100 万 Token 仅限产品内使用，官方明确不按 API 价折价"
   },
   {
    "id": 101,
@@ -602,11 +559,6 @@
    "id": 105,
    "platform": "智谱 GLM Coding Plan",
    "reason": "智谱 GLM Coding Plan 2000 积分 7 天卡无公示单价，不折价"
-  },
-  {
-   "id": 106,
-   "platform": "腾讯云开发 CloudBase",
-   "reason": "10 亿 Token + 10 万张生图为 6 个月限期大额包，不折价"
   },
   {
    "id": 107,
@@ -639,19 +591,9 @@
    "reason": "AutoClaw 新用户注册 2亿 Tokens 为客户端内积分、官网自标120元非本站计价口径，无公示对外单价，不计价"
   },
   {
-   "id": 125,
-   "platform": "JetBrains Junie",
-   "reason": "JetBrains Junie Lite 为产品内免费模型档、无额度数字与公示单价，不计价"
-  },
-  {
    "id": 126,
    "platform": "v0（Vercel）",
    "reason": "v0 新用户5美元为产品内一次性额度、不可提现、无对外公示折算单价，不计价"
-  },
-  {
-   "id": 127,
-   "platform": "Fish Audio",
-   "reason": "Fish Audio 每月8000积分为产品内额度、按次生成、无公示对外单价，不计价"
   },
   {
    "id": 128,
@@ -672,11 +614,6 @@
    "id": 131,
    "platform": "Meldport",
    "reason": "Meldport 每月300万Token为:free模型共享池、无公示对外折算单价，不计价"
-  },
-  {
-   "id": 132,
-   "platform": "ScaleDown",
-   "reason": "ScaleDown 5款模型12月按调用量限免、无赠送固定面值，不计价"
   },
   {
    "id": 133,
@@ -744,19 +681,9 @@
    "reason": "MOSS-MOVA-1.1 视频生成限时免费按量调用、无赠送固定面值，不计价"
   },
   {
-   "id": 149,
-   "platform": "Vercel AI Gateway",
-   "reason": "langchain/raven-1 限时免费决策模型、按量无面值，不计价"
-  },
-  {
    "id": 151,
    "platform": "中国电信 天翼AI开放平台",
    "reason": "TeleChat3-438B-A24B 1 亿 Tokens 免费试用无公示对外单价、模型未收录于模型榜，按 aihot 口径不折价"
-  },
-  {
-   "id": 152,
-   "platform": "中国电信 AI STORE",
-   "reason": "星辰体验月为共享池不限单用户额度、无个人固定面值，不计价"
   },
   {
    "id": 160,
@@ -904,11 +831,6 @@
    "reason": "千问Go!年终加油季 3000积分加量卡为产品内积分、无公示单积分对外单价，不计价"
   },
   {
-   "id": 195,
-   "platform": "PiRouter",
-   "reason": "PiRouter 新年3天 GPT-6.2 Sol 免费通道为按量限免、无固定面值，不计价"
-  },
-  {
    "id": 196,
    "platform": "Articul8 Bivia",
    "reason": "Articul8 Bivia 10亿Tokens 为决策模型按量限免赠额、无公示对应对外单价，不计价"
@@ -964,11 +886,6 @@
    "reason": "巨章 DesireCore 动态月度免费 Credits 为按合作伙伴算力浮动的产品内额度、无公示单价，不计价"
   },
   {
-   "id": 211,
-   "platform": "Onysoft AI Gateway",
-   "reason": "Onysoft AI Gateway 38 款模型 12-31 前按每日次数限免，按量无面值，不计价"
-  },
-  {
    "id": 212,
    "platform": "Openference",
    "reason": "Openference DeepSeek-V4.1-Flash-1214-Free 为限时免费模型按量、无赠送固定面值，不计价"
@@ -977,7 +894,37 @@
    "id": 213,
    "platform": "Cohere",
    "reason": "Cohere Trial Key 每月 1000 次调用为按次免费层，不计价"
+  },
+  {
+   "id": 214,
+   "platform": "腾讯云开发 CloudBase",
+   "reason": "10亿Token+10万张生图为小程序申请制、6个月限期且仅限云开发内使用，不折价"
+  },
+  {
+   "id": 215,
+   "platform": "腾讯云开发 CloudBase",
+   "reason": "14亿Token视频模型额度为申请制、仅限云开发内使用，不折价"
+  },
+  {
+   "id": 216,
+   "platform": "WorkBuddy",
+   "reason": "WorkBuddy 客户端每日赠送免费额度，无公示固定面值，不计价"
+  },
+  {
+   "id": 217,
+   "platform": "国家超算互联网 SCNet",
+   "reason": "超算互联网客户端每日1000万Tokens为1月限时日额度，不计价"
+  },
+  {
+   "id": 220,
+   "platform": "xKiro",
+   "reason": "xKiro 每日100万+一次性3000万Token为免费模型池限免额度、无公示单价，不计价"
+  },
+  {
+   "id": 221,
+   "platform": "Spro (HridaAI)",
+   "reason": "Spro Free 每月1万次免费模型请求为按次免费层，不计价"
   }
  ],
- "generatedAt": "2026-12-31T01:42:05+00:00"
+ "generatedAt": "2027-01-01T01:06:08+00:00"
 }

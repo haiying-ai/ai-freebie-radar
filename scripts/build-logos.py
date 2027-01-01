@@ -51,6 +51,8 @@ DOMAIN_FALLBACK = {
     'Scaleway Generative APIs': 'scaleway.com', 'IBM watsonx.ai': 'ibm.com',
     'Groq': 'groq.com', 'Regolo.ai': 'regolo.ai', 'Vercel AI Gateway': 'vercel.com',
     'Malibu': 'malibu.tech',
+    '国家超算互联网 SCNet': 'scnet.cn', 'Speechmatics': 'speechmatics.com',
+    'Unstructured': 'unstructured.io', 'xKiro': 'xkiro.com', 'Spro (HridaAI)': 'spro.hridaai.com',
 }
 BRAND = [
     (r'WorkBuddy|CodeBuddy', '#07C160', 'W'), (r'Trae', '#0A0B0D', 'T'),
