@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本周盘点 · AI资源白嫖雷达</title>
+<meta name="description" content="AI资源白嫖雷达每周盘点：本周新增免费 AI 资源、即将截止活动、高价值推荐与平台分布。">
+<link rel="icon" type="image/png" href="favicon-96.png">
+<link rel="canonical" href="https://ai-credit-hub-44763.app.workbuddy.host/weekly">
+<style>
+  :root {
+    --bg: #0b0f1a; --bg-soft: #111827; --card: #151c2c; --card-hover: #1a2338;
+    --border: #26304a; --text: #e6eaf2; --text-dim: #93a0b8;
+    --accent: #6366f1; --accent2: #22d3ee; --green: #34d399; --orange: #fbbf24; --red: #f87171;
+    --header-bg: rgba(11,15,26,.85); --hero-g1: #a5b4fc; --hero-g2: #22d3ee; --hero-g3: #34d399;
+  }
+  body.light {
+    --bg: #f4f6fb; --bg-soft: #fff; --card: #fff; --card-hover: #f0f3fa;
+    --border: #dfe4ee; --text: #1a2233; --text-dim: #5a677d;
+    --accent: #4f46e5; --accent2: #0e7490; --green: #059669; --orange: #b45309; --red: #dc2626;
+    --header-bg: rgba(255,255,255,.88); --hero-g1: #4338ca; --hero-g2: #0e7490; --hero-g3: #059669;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; line-height: 1.6; min-height: 100vh; }
+  a { color: var(--accent2); text-decoration: none; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; white-space: nowrap; }
+  .logo .radar { width: 32px; height: 32px; border-radius: 50%; background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .btn { border: none; cursor: pointer; border-radius: 10px; padding: 9px 16px; font-size: 14px; font-weight: 600; transition: all .2s; white-space: nowrap; }
+  .btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+  .hero { padding: 40px 0 20px; text-align: center; }
+  .hero h1 { font-size: 32px; font-weight: 800; background: linear-gradient(120deg, var(--hero-g1), var(--hero-g2) 55%, var(--hero-g3)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--text-dim); margin-top: 10px; font-size: 15px; }
+  .week-range { display: inline-block; margin-top: 12px; padding: 5px 14px; border-radius: 999px; background: rgba(99,102,241,.12); border: 1px solid var(--accent); color: var(--accent2); font-size: 13px; font-weight: 600; }
+  .stats { display: flex; justify-content: center; gap: 36px; margin-top: 26px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat b { display: block; font-size: 30px; color: var(--accent2); }
+  .stat span { font-size: 13px; color: var(--text-dim); }
+  .section { margin: 28px 0; }
+  .section h2 { font-size: 19px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section h2 small { font-size: 12px; font-weight: 400; color: var(--text-dim); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; transition: all .2s; }
+  .item:hover { background: var(--card-hover); transform: translateY(-2px); }
+  .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .platform { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(99,102,241,.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,.35); }
+  .value { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(251,191,36,.14); color: #fcd34d; border: 1px solid rgba(251,191,36,.35); }
+  .item h3 { font-size: 15px; margin: 8px 0 4px; line-height: 1.45; }
+  .item h3 a { color: var(--text); }
+  .item h3 a:hover { color: var(--accent2); }
+  .credit { font-size: 13px; font-weight: 700; color: var(--accent2); }
+  .sum { font-size: 12.5px; color: var(--text-dim); margin-top: 6px; }
+  .meta { font-size: 11.5px; color: var(--text-dim); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; }
+  .due { color: var(--orange); font-weight: 600; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bar-row .name { width: 110px; flex: 0 0 110px; font-size: 13px; text-align: right; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { flex: 1; height: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 6px; }
+  .bar-row .num { width: 32px; text-align: right; font-size: 13px; font-weight: 600; color: var(--text); }
+  .empty { color: var(--text-dim); font-size: 14px; padding: 24px; text-align: center; background: var(--card); border: 1px dashed var(--border); border-radius: 14px; }
+  footer { border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--text-dim); font-size: 12.5px; text-align: center; margin-top: 40px; }
+  #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--toast-bg,#1f2937); color: #fff; padding: 12px 22px; border-radius: 12px; font-size: 14px; border: 1px solid var(--border); opacity: 0; pointer-events: none; transition: all .3s; z-index: 200; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  body.light .platform { color: #4338ca; background: rgba(79,70,229,.1); border-color: rgba(79,70,229,.28); }
+  body.light .value { color: #b45309; background: rgba(217,119,6,.12); border-color: rgba(217,119,6,.35); }
+  body.light .credit, body.light .bar-fill { color: #0e7490; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 25px; }
+    .logo span.txt { display: none; }
+    .stats { gap: 22px; }
+    .stat b { font-size: 24px; }
+    .week-range { font-size: 12px; }
+    .bar-row .name { width: 84px; flex-basis: 84px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo"><div class="radar">📡</div><span class="txt">AI资源白嫖雷达</span></div>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="/">← 返回首页</a>
+      <button class="btn btn-ghost" id="themeBtn" type="button" title="切换主题" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <h1>📊 本周 AI 资源盘点</h1>
+    <p>每周一更新 · 自动汇总本周新增、即将截止与最值得领的免费 AI 资源</p>
+    <div class="week-range" id="weekRange">加载中…</div>
+    <div class="stats">
+      <div class="stat"><b id="sActive">–</b><span>进行中</span></div>
+      <div class="stat"><b id="sNew">–</b><span>本周更新</span></div>
+      <div class="stat"><b id="sDue">–</b><span>即将截止</span></div>
+      <div class="stat"><b id="sPlat">–</b><span>覆盖平台</span></div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section">
+      <h2>🆕 本周更新 <small>最近 7 天内有更新的活动</small></h2>
+      <div class="grid" id="newGrid"></div>
+    </section>
+    <section class="section">
+      <h2>⏰ 即将截止 <small>14 天内到期，先领先用</small></h2>
+      <div class="grid" id="dueGrid"></div>
+    </section>
+    <section class="section">
+      <h2>🔥 高价值 TOP 10 <small>额度 / 门槛 / 时效综合评分</small></h2>
+      <div class="grid" id="topGrid"></div>
+    </section>
+    <section class="section">
+      <h2>🏢 平台分布 <small>收录活动数量</small></h2>
+      <div id="platBars"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>数据每日 09:30 自动更新 · 活动以各平台官方页面为准 · 本站不售卖账号、不代充</p>
+    <p>AI资源白嫖雷达 · <a href="/">返回首页</a> · <a href="/daily">每日日报</a> · <a href="/feed.xml">RSS</a></p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  /* ---------- 主题 ---------- */
+  const THEME_KEY = 'radar_theme'
+  function applyTheme(t) {
+    document.body.classList.toggle('light', t === 'light')
+    const b = document.getElementById('themeBtn')
+    if (b) b.textContent = t === 'light' ? '☀️' : '🌙'
+  }
+  function toggleTheme() {
+    const next = document.body.classList.contains('light') ? 'dark' : 'light'
+    applyTheme(next)
+    try { localStorage.setItem(THEME_KEY, next) } catch (e) {}
+  }
+  try { applyTheme(localStorage.getItem(THEME_KEY) || 'dark') } catch (e) {}
+
+  function toast(m) {
+    const t = document.getElementById('toast')
+    t.textContent = m; t.className = 'show'
+    setTimeout(() => t.className = '', 2400)
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) }
+  function liveStatus(a) {
+    if (a.status === 'offline') return 'offline'
+    if (a.expires_at && new Date(a.expires_at) < new Date()) return 'expired'
+    return 'active'
+  }
+  function valueScore(a) {
+    if (liveStatus(a) !== 'active') return -1
+    let score = 0
+    const raw = String(a.credit_value || '').replace(/,/g, '')
+    const m = raw.match(/(\d+(?:\.\d+)?)\s*(亿|万|[kKwW])?/)
+    if (m) {
+      let n = Number(m[1]); const u = m[2]
+      if (u === '亿') n *= 1e8
+      else if (u === '万' || u === 'w' || u === 'W') n *= 1e4
+      else if (u === 'k' || u === 'K') n *= 1e3
+      if (n >= 1e8) score += 40
+      else if (n >= 1e7) score += 36
+      else if (n >= 1e6) score += 32
+      else if (n >= 1e5) score += 27
+      else if (n >= 1e4) score += 22
+      else if (n >= 1000) score += 16
+      else if (n >= 100) score += 10
+      else score += 5
+    }
+    const rules = String(a.rules || '') + String(a.summary || '')
+    if (/无需|免注册|免绑卡|不限制|免费领|零门槛|一键/.test(rules)) score += 18
+    else if (/签到|每日|每天/.test(rules)) score += 14
+    else if (/新人|首次|新用户|注册/.test(rules)) score += 10
+    else score += 5
+    const exp = a.expires_at ? new Date(a.expires_at) : null
+    if (!exp || isNaN(exp)) score += 15
+    else {
+      const d = (exp.getTime() - Date.now()) / 86400000
+      if (d <= 0) return -1
+      else if (d >= 30) score += 12
+      else if (d >= 7) score += 8
+      else score += 4
+    }
+    const cat = String(a.category || '')
+    if (/算力|服务器|GPU|云/.test(cat)) score += 15
+    else if (/API|模型|token/i.test(cat)) score += 13
+    else if (/视频|生图|绘画|图像/.test(cat)) score += 10
+    else if (/积分/.test(cat)) score += 6
+    else score += 4
+    const upd = new Date(a.last_updated).getTime()
+    if (!isNaN(upd)) {
+      const d = (Date.now() - upd) / 86400000
+      if (d <= 7) score += 12
+      else if (d <= 30) score += 7
+      else score += 3
+    }
+    return Math.min(100, Math.round(score))
+  }
+  function dueText(a) {
+    if (!a.expires_at) return ''
+    const d = Math.ceil((new Date(a.expires_at).getTime() - Date.now()) / 86400000)
+    if (isNaN(d)) return ''
+    return d <= 0 ? '已到期' : d === 1 ? '明天截止' : d + ' 天后截止'
+  }
+  function timeAgo(iso) {
+    const d = new Date(iso), diff = Date.now() - d.getTime()
+    if (isNaN(d)) return ''
+    const day = Math.floor(diff / 86400000)
+    if (day <= 0) return '今天更新'
+    if (day < 30) return day + ' 天前更新'
+    return d.toLocaleDateString('zh-CN')
+  }
+
+  function mondayOf(d) {
+    const x = new Date(d)
+    x.setHours(0, 0, 0, 0)
+    const day = (x.getDay() + 6) % 7 // 周一=0
+    x.setDate(x.getDate() - day)
+    return x
+  }
+  const fmt = d => `${d.getMonth() + 1}月${d.getDate()}日`
+  const monday = mondayOf(new Date())
+  const sunday = new Date(monday.getTime() + 6 * 86400000)
+  document.getElementById('weekRange').textContent = `本周 ${fmt(monday)} — ${fmt(sunday)}`
+
+  function itemHtml(a, tag) {
+    const due = dueText(a)
+    return `<div class="item">
+      <div class="item-top">
+        <span class="platform">${esc(a.platform)}</span>
+        <span class="value">🔥 ${valueScore(a)}</span>
+      </div>
+      <h3><a href="/a/${a.id}${location.search}" target="_blank">${esc(a.title)}</a></h3>
+      <div class="credit">🎁 ${esc(a.credit_value || '见规则')}</div>
+      <div class="sum">${esc(a.summary || '')}</div>
+      <div class="meta">
+        <span>${tag || timeAgo(a.last_updated)}</span>
+        ${due ? `<span class="due">⏰ ${esc(due)}</span>` : ''}
+      </div>
+    </div>`
+  }
+  function renderGrid(id, list, tagFn, emptyMsg) {
+    const el = document.getElementById(id)
+    if (!list.length) { el.innerHTML = `<div class="empty">${emptyMsg}</div>`; return }
+    el.innerHTML = list.slice(0, 12).map(a => itemHtml(a, tagFn ? tagFn(a) : '')).join('')
+  }
+
+  async function load() {
+    let j = null
+    try {
+      const r = await fetch('data/activities.json', { cache: 'no-store' })
+      const b = await r.json()
+      if (r.ok && Array.isArray(b.data)) j = b
+    } catch (e) {}
+    if (!j) {
+      document.getElementById('weekRange').textContent = '数据加载失败，请稍后刷新重试'
+      return
+    }
+    const all = j.data
+    const active = all.filter(a => liveStatus(a) === 'active')
+    const weekMs = monday.getTime()
+    const updated = all.filter(a => {
+      const t = new Date(a.last_updated).getTime()
+      return !isNaN(t) && t >= weekMs
+    }).sort((a, b) => new Date(b.last_updated) - new Date(a.last_updated))
+    // 若本周无更新，回退为「最近更新」的前若干条，保证周报有内容
+    const newList = updated.length ? updated
+      : [...all].sort((a, b) => new Date(b.last_updated) - new Date(a.last_updated)).slice(0, 8)
+    const due = active.filter(a => {
+      if (!a.expires_at) return false
+      const d = (new Date(a.expires_at).getTime() - Date.now()) / 86400000
+      return d > 0 && d <= 14
+    }).sort((a, b) => new Date(a.expires_at) - new Date(b.expires_at))
+    const top = [...active].sort((a, b) => (valueScore(b) - valueScore(a)) || (new Date(b.last_updated) - new Date(a.last_updated))).slice(0, 10)
+    const platMap = {}
+    all.forEach(a => { platMap[a.platform] = (platMap[a.platform] || 0) + 1 })
+    const plats = Object.entries(platMap).sort((a, b) => b[1] - a[1]).slice(0, 12)
+
+    document.getElementById('sActive').textContent = active.length
+    document.getElementById('sNew').textContent = updated.length
+    document.getElementById('sDue').textContent = due.length
+    document.getElementById('sPlat').textContent = Object.keys(platMap).length
+
+    renderGrid('newGrid', newList, a => timeAgo(a.last_updated), '本周暂无更新活动')
+    renderGrid('dueGrid', due, a => dueText(a), '近 14 天没有到期活动，都是长期可领 👍')
+    renderGrid('topGrid', top, null, '暂无进行中活动')
+
+    const max = plats.length ? plats[0][1] : 1
+    document.getElementById('platBars').innerHTML = plats.map(([name, n]) =>
+      `<div class="bar-row"><span class="name">${esc(name)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(n / max * 100)}%"></div></div><span class="num">${n}</span></div>`
+    ).join('') || '<div class="empty">暂无数据</div>'
+  }
+  load()
+</script>
+</body>
+</html>
